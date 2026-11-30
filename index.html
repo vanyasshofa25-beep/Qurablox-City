@@ -6021,6 +6021,10 @@
 
           parsed.activePlayerIndex = (typeof parsed.activePlayerIndex === 'number' && parsed.activePlayerIndex >= 0 && parsed.activePlayerIndex < parsed.players.length) ? parsed.activePlayerIndex : 0;
           parsed.gameMode = parsed.gameMode || 'solo';
+          // Mode Solo selalu memakai Pemain 1. Tanpa ini, sisa giliran Co-op
+          // (mis. Pemain 3) membuat koin/XP masuk ke pemain lain, sementara HUD
+          // dan Lemari Gaya menampilkan Pemain 1 dengan saldo 0.
+          if (parsed.gameMode !== 'coop') parsed.activePlayerIndex = 0;
           parsed.coopPlayerCount = (typeof parsed.coopPlayerCount === 'number' && parsed.coopPlayerCount >= 2 && parsed.coopPlayerCount <= 4) ? parsed.coopPlayerCount : 2;
           parsed.history = Array.isArray(parsed.history) ? parsed.history : [];
           parsed.purchasedOrnaments = Array.isArray(parsed.purchasedOrnaments) ? parsed.purchasedOrnaments : ["lamp1"];
@@ -11965,6 +11969,9 @@ ${errMsg}`);
 
         const data = StorageManager.getData();
         const p = data.players[wardrobeTargetPlayerIdx] || data.players[0];
+        const coins = Number(p.coins) || 0;
+        const balanceEl = document.getElementById("wardrobeCoinBalance");
+        if (balanceEl) balanceEl.textContent = coins;
         const inventory = p.inventory || [];
         const equipped = p.equipped || {};
         const items = WARDROBE_CATALOG[currentCategory] || [];
@@ -11990,7 +11997,7 @@ ${errMsg}`);
 
           const isOwned = inventory.includes(item.id) || item.cost === 0;
           const isEquipped = equipped[currentCategory] === item.id;
-          const canAfford = p.coins >= item.cost;
+          const canAfford = coins >= item.cost;
 
           const card = document.createElement("div");
           card.className = `p-3 rounded-2xl border transition flex flex-col justify-between ${
@@ -14719,7 +14726,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         if (!isCoop) {
           StorageManager.setActivePlayerIndex(pIdx);
           document.getElementById("modalQuestBoard").classList.remove("hidden");
-          renderQuestBoard();
+          QuestEngine.switchTab("all");
         } else {
           renderViewportQuestBoard(pIdx, 'all');
         }
