@@ -20614,8 +20614,16 @@ module.exports = QRCode;
     const BackendConfig = (() => {
       const KEY = "qurablox_backend_config";
       let fileConfig = null;
+      // Repositori berganti nama (Qurablox-City → Tuntasia): perbarui alamat verifikasi lama yang tersimpan di perangkat
+      function migrateVerifyUrl(cfg) {
+        if (cfg && typeof cfg.verifyPageUrl === "string" && /\.github\.io\/Qurablox-City(\/|$)/i.test(cfg.verifyPageUrl)) {
+          cfg.verifyPageUrl = cfg.verifyPageUrl.replace(/\/Qurablox-City(\/|$)/i, "/Tuntasia$1");
+          try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {}
+        }
+        return cfg;
+      }
       function read() {
-        try { return JSON.parse(localStorage.getItem(KEY) || "null") || null; } catch (e) { return null; }
+        try { return migrateVerifyUrl(JSON.parse(localStorage.getItem(KEY) || "null") || null); } catch (e) { return null; }
       }
       function decodeJwtRole(key) {
         try {
