@@ -5035,6 +5035,123 @@
         };
       }
 
+      // ---- Tuntasia: paket contoh lintas mapel untuk dunia Kota Sekolah ----
+      // ID gedung b11–b15 (bukan b1–b5) agar hadiah ujian & misi tidak tercampur dengan paket Tajwid.
+      const SEKOLAH_PACK_ID = "sekolah_umum";
+      function createSekolahSamplePack() {
+        const Q = (q, opts, ansIdx, exp, difficulty) => ({ q, opts, ansIdx, exp, difficulty: difficulty || "sedang", category: "pg", source: "bawaan_sekolah" });
+        const sec = (title, text, example) => ({ title, subtitle: "", text, arabic: "", example: example || "", videoUrl: "" });
+        const B = (id, slot, order, f) => Object.assign({
+          id, slot, order, enabled: true, arabic: "", cardArabic: "", videoUrl: "", materi: "", accentText: "", quiz: null
+        }, f, { displayName: f.name });
+        const buildings = {
+          b11: B("b11", "s1", 1, {
+            name: "Gedung Matematika", academyName: "Akademi Matematika", chapter: "Bab 1", subtitle: "Bilangan, Pecahan, dan Persamaan",
+            color: 0x2563EB, icon: "fa-calculator", style: "academy",
+            bullets: ["Operasi bilangan bulat", "KPK dan FPB", "Pecahan dan persen", "Persamaan linear satu variabel"],
+            materiSections: [
+              sec("Bilangan Bulat, KPK, dan FPB", "Bilangan bulat terdiri atas bilangan negatif, nol, dan positif. Mengurangkan bilangan negatif sama dengan menambahkan lawannya.\n\nKPK (Kelipatan Persekutuan Terkecil) adalah kelipatan bersama yang paling kecil, sedangkan FPB (Faktor Persekutuan Terbesar) adalah faktor bersama yang paling besar.", "5 − (−3) = 5 + 3 = 8 • KPK 4 dan 6 = 12 • FPB 12 dan 18 = 6"),
+              sec("Pecahan, Persen, dan Persamaan", "Untuk menjumlahkan pecahan, samakan dulu penyebutnya. Persen berarti per seratus. Pada persamaan linear, lakukan operasi yang sama di kedua ruas sampai variabel berdiri sendiri.", "1/2 + 1/3 = 3/6 + 2/6 = 5/6 • 20% dari 50 = 10 • x + 4 = 9 → x = 5")
+            ],
+            questions: [
+              Q("Hasil dari −8 + 15 − (−3) adalah …", ["4", "10", "−20", "26"], 1, "−8 + 15 = 7, lalu 7 − (−3) = 7 + 3 = 10.", "mudah"),
+              Q("KPK dari 12 dan 18 adalah …", ["6", "36", "72", "216"], 1, "Kelipatan 12: 12, 24, 36 … Kelipatan 18: 18, 36 … Kelipatan bersama terkecil adalah 36."),
+              Q("FPB dari 24 dan 36 adalah …", ["6", "12", "72", "4"], 1, "Faktor bersama 24 dan 36 adalah 1, 2, 3, 4, 6, 12. Yang terbesar adalah 12."),
+              Q("Hasil dari 3/4 + 1/6 adalah …", ["4/10", "11/12", "1/3", "5/6"], 1, "3/4 = 9/12 dan 1/6 = 2/12, sehingga jumlahnya 11/12."),
+              Q("Jika 2x + 5 = 17, maka nilai x adalah …", ["6", "11", "8,5", "12"], 0, "2x = 17 − 5 = 12, sehingga x = 12 : 2 = 6.", "mudah"),
+              Q("25% dari 240 adalah …", ["6", "48", "60", "96"], 2, "25% = 1/4, dan 1/4 × 240 = 60.", "mudah"),
+              Q("Luas persegi panjang dengan panjang 12 cm dan lebar 7 cm adalah …", ["38 cm²", "84 cm²", "19 cm²", "96 cm²"], 1, "Luas = panjang × lebar = 12 × 7 = 84 cm²."),
+              Q("Perbandingan uang Ani dan Budi adalah 2 : 3. Jika jumlah uang mereka Rp50.000, uang Budi adalah …", ["Rp20.000", "Rp25.000", "Rp30.000", "Rp33.000"], 2, "Bagian Budi = 3/(2+3) × 50.000 = 3/5 × 50.000 = Rp30.000.", "sulit")
+            ]
+          }),
+          b12: B("b12", "s2", 2, {
+            name: "Gedung Bahasa Inggris", academyName: "Akademi Bahasa Inggris", chapter: "Bab 2", subtitle: "Simple Present, Simple Past, and Vocabulary",
+            color: 0xDB2777, icon: "fa-language", style: "hall",
+            bullets: ["To be: am, is, are", "Simple present tense", "Simple past tense", "Everyday expressions"],
+            materiSections: [
+              sec("To Be and Simple Present", "Gunakan am untuk I, is untuk he/she/it, dan are untuk you/we/they. Pada simple present, kata kerja untuk he/she/it mendapat akhiran -s atau -es.", "I am a student. • She goes to school every day. • They play football."),
+              sec("Simple Past and Expressions", "Simple past dipakai untuk kejadian di masa lalu. Kata kerja beraturan mendapat akhiran -ed, sedangkan kata kerja tidak beraturan berubah bentuk.", "eat → ate • go → went • play → played • Thank you! — You're welcome.")
+            ],
+            questions: [
+              Q("I ___ a student.", ["is", "am", "are", "be"], 1, "Subjek I selalu berpasangan dengan am.", "mudah"),
+              Q("The plural form of \"child\" is …", ["childs", "childes", "children", "childrens"], 2, "Child adalah kata benda tidak beraturan; bentuk jamaknya children."),
+              Q("She ___ to school every day.", ["go", "goes", "going", "gone"], 1, "Simple present dengan subjek she memakai kata kerja + es: goes."),
+              Q("The opposite of \"big\" is …", ["tall", "small", "long", "wide"], 1, "Lawan kata big (besar) adalah small (kecil).", "mudah"),
+              Q("It is 7:30. In words, we say it is …", ["half past seven", "half past six", "quarter to seven", "seven fifteen"], 0, "7:30 dibaca half past seven (setengah jam lewat dari pukul tujuh)."),
+              Q("Someone says \"Thank you!\" The best reply is …", ["Good night.", "You're welcome.", "See you.", "I'm sorry."], 1, "Jawaban sopan untuk ucapan terima kasih adalah You're welcome.", "mudah"),
+              Q("The past tense of \"eat\" is …", ["eated", "eaten", "ate", "eats"], 2, "Eat adalah kata kerja tidak beraturan: eat – ate – eaten."),
+              Q("Yesterday they ___ football in the park.", ["play", "plays", "played", "playing"], 2, "Yesterday menandakan masa lampau, sehingga memakai simple past: played.", "sulit")
+            ]
+          }),
+          b13: B("b13", "s3", 3, {
+            name: "Gedung Bahasa Indonesia", academyName: "Akademi Bahasa Indonesia", chapter: "Bab 3", subtitle: "Paragraf, Jenis Teks, dan Ejaan",
+            color: 0xDC2626, icon: "fa-pen-nib", style: "castle",
+            bullets: ["Paragraf deduktif dan induktif", "Teks persuasi", "Penulisan kata depan di", "Sinonim, antonim, dan kata baku"],
+            materiSections: [
+              sec("Paragraf dan Jenis Teks", "Paragraf deduktif menempatkan kalimat utama di awal, sedangkan paragraf induktif di akhir. Teks persuasi berisi ajakan, sedangkan teks eksposisi memaparkan gagasan dengan fakta.", "Contoh ajakan: \"Mari kita jaga kebersihan kelas!\""),
+              sec("Ejaan dan Kosakata", "Kata depan di ditulis terpisah dari kata yang mengikutinya (di kantor), sedangkan awalan di- ditulis serangkai (ditendang). Gunakan kata baku dalam tulisan resmi.", "di sekolah • dikirim • aktivitas (baku) • aktifitas (tidak baku)")
+            ],
+            questions: [
+              Q("Paragraf yang kalimat utamanya terletak di awal disebut paragraf …", ["induktif", "deduktif", "campuran", "naratif"], 1, "Kalimat utama di awal paragraf menandakan paragraf deduktif.", "mudah"),
+              Q("Teks yang berisi ajakan kepada pembaca disebut teks …", ["persuasi", "deskripsi", "prosedur", "narasi"], 0, "Teks persuasi bertujuan mengajak atau membujuk pembaca."),
+              Q("Penulisan kata di yang benar terdapat pada kalimat …", ["Adik sedang belajar dikamar.", "Surat itu di kirim kemarin.", "Ayah bekerja di kantor.", "Bola itu di tendang Rudi."], 2, "Kata depan di sebelum tempat ditulis terpisah (di kantor); awalan di- pada kata kerja ditulis serangkai (dikirim, ditendang)."),
+              Q("Antonim kata \"rajin\" adalah …", ["tekun", "malas", "giat", "pandai"], 1, "Antonim adalah lawan kata. Lawan kata rajin adalah malas.", "mudah"),
+              Q("Sinonim kata \"cerdas\" adalah …", ["pandai", "bodoh", "lambat", "lelah"], 0, "Sinonim adalah persamaan kata. Cerdas bermakna sama dengan pandai.", "mudah"),
+              Q("Unsur intrinsik cerita yang menunjukkan tempat, waktu, dan suasana disebut …", ["tokoh", "alur", "latar", "amanat"], 2, "Latar (setting) menjelaskan tempat, waktu, dan suasana terjadinya cerita."),
+              Q("Kata baku di bawah ini adalah …", ["aktifitas", "aktivitas", "praktek", "nasehat"], 1, "Bentuk baku: aktivitas, praktik, nasihat."),
+              Q("Kalimat \"Siapa yang membawa buku itu\" seharusnya diakhiri dengan tanda …", ["titik (.)", "koma (,)", "seru (!)", "tanya (?)"], 3, "Kalimat tanya diakhiri dengan tanda tanya.", "mudah")
+            ]
+          }),
+          b14: B("b14", "s4", 4, {
+            name: "Gedung IPA", academyName: "Akademi Ilmu Pengetahuan Alam", chapter: "Bab 4", subtitle: "Zat, Gaya, Tata Surya, dan Makhluk Hidup",
+            color: 0x16A34A, icon: "fa-flask", style: "tower",
+            bullets: ["Besaran dan satuan", "Perubahan wujud zat", "Gaya gravitasi", "Fotosintesis dan rantai makanan"],
+            materiSections: [
+              sec("Zat dan Gaya", "Satuan SI untuk massa adalah kilogram. Zat dapat berubah wujud, misalnya mencair, membeku, menguap, dan mengembun. Benda jatuh ke bumi karena gaya gravitasi.", "Es → air: mencair • air → uap: menguap • Air mendidih pada 100 °C (tekanan 1 atm)"),
+              sec("Makhluk Hidup dan Tata Surya", "Tumbuhan berfotosintesis di kloroplas dan menyerap air melalui akar. Hewan pemakan tumbuhan disebut herbivora. Merkurius adalah planet terdekat dari Matahari.", "Rantai makanan: rumput → kelinci → elang")
+            ],
+            questions: [
+              Q("Satuan SI untuk massa adalah …", ["gram", "kilogram", "newton", "liter"], 1, "Dalam Sistem Internasional, satuan massa adalah kilogram (kg).", "mudah"),
+              Q("Perubahan wujud dari cair menjadi gas disebut …", ["membeku", "mencair", "menguap", "mengembun"], 2, "Cair menjadi gas disebut menguap; gas menjadi cair disebut mengembun.", "mudah"),
+              Q("Organel tempat berlangsungnya fotosintesis adalah …", ["mitokondria", "kloroplas", "nukleus", "vakuola"], 1, "Fotosintesis berlangsung di kloroplas yang mengandung klorofil."),
+              Q("Planet yang paling dekat dengan Matahari adalah …", ["Venus", "Bumi", "Mars", "Merkurius"], 3, "Urutan planet dari Matahari: Merkurius, Venus, Bumi, Mars, dan seterusnya.", "mudah"),
+              Q("Bagian tumbuhan yang berfungsi menyerap air dan mineral dari tanah adalah …", ["daun", "batang", "akar", "bunga"], 2, "Akar menyerap air dan mineral dari tanah."),
+              Q("Gaya yang menyebabkan buah jatuh dari pohon ke tanah adalah gaya …", ["magnet", "gesek", "pegas", "gravitasi"], 3, "Gaya gravitasi bumi menarik benda ke arah pusat bumi."),
+              Q("Pada tekanan 1 atmosfer, air murni mendidih pada suhu …", ["0 °C", "50 °C", "100 °C", "212 °C"], 2, "Titik didih air murni pada tekanan 1 atm adalah 100 °C (setara 212 °F)."),
+              Q("Pada rantai makanan rumput → kelinci → elang, kelinci berperan sebagai …", ["produsen", "konsumen tingkat I", "konsumen tingkat II", "pengurai"], 1, "Rumput adalah produsen, kelinci (herbivora) konsumen tingkat I, dan elang konsumen tingkat II.", "sulit")
+            ]
+          }),
+          b15: B("b15", "s5", 5, {
+            name: "Gedung IPS", academyName: "Akademi Ilmu Pengetahuan Sosial", chapter: "Bab 5", subtitle: "Sejarah, Geografi, dan Ekonomi",
+            color: 0xB45309, icon: "fa-earth-asia", style: "museum",
+            bullets: ["Proklamasi kemerdekaan", "Letak geografis Indonesia", "Kegiatan ekonomi", "Jenis kebutuhan manusia"],
+            materiSections: [
+              sec("Sejarah dan Geografi", "Proklamasi kemerdekaan Indonesia dibacakan pada 17 Agustus 1945. Indonesia terletak di antara Benua Asia dan Australia serta dilalui garis khatulistiwa.", "ASEAN didirikan pada 8 Agustus 1967 di Bangkok."),
+              sec("Ekonomi", "Produksi adalah kegiatan menghasilkan barang atau jasa. Kebutuhan primer adalah kebutuhan pokok seperti makanan, pakaian, dan tempat tinggal. Pekerja menerima upah sebagai balas jasa.", "Petani menanam padi → produksi • Membeli beras → konsumsi")
+            ],
+            questions: [
+              Q("Proklamasi kemerdekaan Indonesia dibacakan pada tanggal …", ["20 Mei 1908", "28 Oktober 1928", "17 Agustus 1945", "1 Juni 1945"], 2, "Proklamasi dibacakan oleh Soekarno–Hatta pada 17 Agustus 1945.", "mudah"),
+              Q("Kegiatan menghasilkan atau menambah nilai guna barang dan jasa disebut …", ["konsumsi", "distribusi", "produksi", "investasi"], 2, "Produksi adalah kegiatan menghasilkan atau menambah nilai guna barang/jasa."),
+              Q("Garis khayal yang membagi bumi menjadi belahan utara dan selatan adalah …", ["garis bujur", "khatulistiwa", "garis balik utara", "meridian"], 1, "Khatulistiwa (ekuator) membagi bumi menjadi belahan utara dan selatan."),
+              Q("Secara geografis, Indonesia terletak di antara dua benua, yaitu …", ["Asia dan Afrika", "Asia dan Australia", "Australia dan Amerika", "Asia dan Eropa"], 1, "Indonesia diapit Benua Asia dan Australia serta Samudra Hindia dan Pasifik."),
+              Q("ASEAN didirikan pada tahun 1967 di kota …", ["Jakarta", "Kuala Lumpur", "Bangkok", "Manila"], 2, "ASEAN didirikan melalui Deklarasi Bangkok pada 8 Agustus 1967."),
+              Q("Balas jasa yang diterima pekerja atas tenaga yang diberikan disebut …", ["sewa", "bunga", "laba", "upah"], 3, "Tenaga kerja mendapat upah; pemilik modal mendapat bunga; pemilik tanah mendapat sewa."),
+              Q("Makanan, pakaian, dan tempat tinggal termasuk kebutuhan …", ["primer", "sekunder", "tersier", "rohani"], 0, "Kebutuhan pokok untuk bertahan hidup disebut kebutuhan primer.", "mudah"),
+              Q("Peta yang menggambarkan tinggi rendahnya permukaan bumi disebut peta …", ["politik", "topografi", "kependudukan", "iklim"], 1, "Peta topografi menggambarkan relief permukaan bumi, misalnya gunung dan lembah.", "sulit")
+            ]
+          })
+        };
+        return {
+          id: SEKOLAH_PACK_ID,
+          subjectName: "Semua Mapel",
+          gradeLabel: "Paket Contoh SMP",
+          description: "Paket contoh bawaan dunia Kota Sekolah: Matematika, Bahasa Inggris, Bahasa Indonesia, IPA, dan IPS. Guru dapat mengubah, menambah, atau menghapusnya di Teacher Studio.",
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          buildings
+        };
+      }
+
       // Old (v3) default outfits — used only to migrate untouched avatars to the official poster look
       const LEGACY_DEFAULT_OUTFITS = {
         raja_blox: { atasan: "top_jubah_amir", bawahan: "bot_sirwal_dark", rambut: "hair_sisir_samping", warna_rambut: "hcol_hitam", topi_peci: "head_kopiah_emas", wajah: "face_ceria", jilbab: "hijab_none", aksesori: "acc_pin_bintang", sepatu: "shoe_pantofel", tas: "bag_none" },
@@ -5076,8 +5193,21 @@
         const pf = data.platform;
         if (!pf.packs || typeof pf.packs !== "object") pf.packs = {};
         if (!pf.packs[DEFAULT_PACK_ID]) pf.packs[DEFAULT_PACK_ID] = createDefaultPack(data);
+        // Tuntasia: paket contoh Kota Sekolah ditambahkan sekali saja (bila guru menghapusnya, tidak dibuat ulang)
+        if (!pf.sekolahSampleAdded) {
+          if (!pf.packs[SEKOLAH_PACK_ID]) pf.packs[SEKOLAH_PACK_ID] = createSekolahSamplePack();
+          pf.sekolahSampleAdded = true;
+        }
         Object.keys(pf.packs).forEach(id => { pf.packs[id] = normalizePack(pf.packs[id], id); });
         if (!pf.activePackId || !pf.packs[pf.activePackId]) pf.activePackId = DEFAULT_PACK_ID;
+        // Tuntasia: setiap dunia punya paket mapel sendiri. Paket aktif = paket milik dunia yang sedang dibuka.
+        if (!pf.worldPacks || typeof pf.worldPacks !== "object") {
+          pf.worldPacks = { qurani: pf.activePackId, sekolah: pf.packs[SEKOLAH_PACK_ID] ? SEKOLAH_PACK_ID : pf.activePackId };
+        }
+        Object.keys(pf.worldPacks).forEach(w => { if (!pf.packs[pf.worldPacks[w]]) delete pf.worldPacks[w]; });
+        const curWorld = (typeof QBWorld !== "undefined") ? QBWorld.currentId() : "qurani";
+        if (pf.worldPacks[curWorld]) pf.activePackId = pf.worldPacks[curWorld];
+        else pf.worldPacks[curWorld] = pf.activePackId;
         data.quizSettings = normalizeQuizSettings(data.quizSettings);
         if (!Array.isArray(data.history)) data.history = [];
         if (fromVersion < 4) migrateAvatarOutfits(data);
@@ -5260,6 +5390,13 @@
         StorageManager.setData(data);
         applyActivePack(data);
         return { success: true };
+      }
+
+      // Tuntasia: dunia mana saja yang memakai paket ini
+      function worldsForPack(packId) {
+        const data = StorageManager.getData();
+        const wp = (data.platform && data.platform.worldPacks) || {};
+        return Object.keys(wp).filter(w => wp[w] === packId).map(w => QBWorld.get(w));
       }
 
       function listPacks() {
@@ -5493,7 +5630,7 @@
         saveBuildingRecord, saveQuestions, addBuilding, deleteBuilding, moveBuilding,
         listPacks, setActivePack, updatePackMeta, createPack, deletePack, resetDefaultBuilding, syncDefaultQuestions,
         getDefaultBuildingRecord, renderMateriHtml, renderSectionsHtml, sectionsFromLegacyHtml, getQuestList,
-        buildExport, validateImport, slotPosition
+        buildExport, validateImport, slotPosition, SEKOLAH_PACK_ID, worldsForPack
       };
     })();
     if (typeof window !== "undefined") window.ContentManager = ContentManager;
@@ -6342,6 +6479,11 @@
           // Tuntasia: simpan busana dunia aktif ke catatan per dunia
           try {
             const wid = QBWorld.currentId();
+            // Paket yang aktif sekarang menjadi paket milik dunia ini
+            if (data && data.platform && data.platform.activePackId) {
+              if (!data.platform.worldPacks || typeof data.platform.worldPacks !== "object") data.platform.worldPacks = {};
+              data.platform.worldPacks[wid] = data.platform.activePackId;
+            }
             (data && Array.isArray(data.players) ? data.players : []).forEach(pl => {
               if (!pl || !pl.equipped) return;
               if (!pl.equippedByWorld || typeof pl.equippedByWorld !== "object") pl.equippedByWorld = {};
@@ -14306,9 +14448,9 @@ Silakan berikan perangkat kepada ${p.name}.`);
         const title = document.getElementById("landingZoneTitle");
         if (title) title.textContent = `Jelajahi ${numberWordId(count)} Zona Pembelajaran ${sub.name.replace(/^Ilmu\s+/i, "")}`;
         const ts = document.getElementById("tsActivePackLabel");
-        if (ts) ts.textContent = `Paket aktif: ${sub.full}`;
+        if (ts) ts.textContent = `Paket aktif di ${QBWorld.current().name}: ${sub.full}`;
         const matLbl = document.getElementById("sessionTabMateriLabel");
-        if (matLbl) matLbl.textContent = `Materi ${sub.name.replace(/^Ilmu\s+/i, "")}`;
+        if (matLbl) matLbl.textContent = /^semua mapel$/i.test(sub.name.trim()) ? "Materi" : `Materi ${sub.name.replace(/^Ilmu\s+/i, "")}`;
       }
 
       function renderLandingZones() {
@@ -17280,13 +17422,14 @@ Silakan berikan perangkat kepada ${p.name}.`);
               <div>
                 <h4 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-layer-group text-[#D5A94F]"></i> Paket Mata Pelajaran (Template Pembelajaran Universal)</h4>
                 <p class="text-[11px] text-[#D9BE96]">Satu paket = satu mapel lengkap (gedung, materi, bank soal, pengaturan ujian). Paket bawaan Ilmu Tajwid selalu tersimpan.</p>
+                <p class="text-[11px] text-[#6ee7b7] mt-1"><i class="fa-solid fa-map"></i> Setiap dunia memakai paketnya sendiri. Anda sedang mengatur dunia <b>${esc(QBWorld.current().name)}</b>; untuk mengatur dunia lain, pilih dunia tersebut di layar awal lalu buka Panel Guru lagi.</p>
               </div>
-              <span class="ts-badge"><i class="fa-solid fa-circle-check"></i> Aktif: ${esc((packs.find(p => p.id === activeId) || {}).subjectName || "-")}</span>
+              <span class="ts-badge"><i class="fa-solid fa-circle-check"></i> Aktif di ${esc(QBWorld.current().name)}: ${esc((packs.find(p => p.id === activeId) || {}).subjectName || "-")}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div><label class="ts-label" for="tsPackSelect">Pilih Paket</label>
                 <select id="tsPackSelect" class="ts-input" onchange="TeacherStudioPro.onPackSelect(this.value)">
-                  ${packs.map(p => `<option value="${esc(p.id)}" ${p.id === st.packSelectId ? "selected" : ""}>${esc(p.subjectName)}${p.gradeLabel ? " • " + esc(p.gradeLabel) : ""}${p.id === activeId ? " (aktif)" : ""}${p.id === def ? " [bawaan]" : ""}</option>`).join("")}
+                  ${packs.map(p => `<option value="${esc(p.id)}" ${p.id === st.packSelectId ? "selected" : ""}>${esc(p.subjectName)}${p.gradeLabel ? " • " + esc(p.gradeLabel) : ""}${(() => { const ws = ContentManager.worldsForPack(p.id).map(w => w.name); return ws.length ? " — dipakai di " + esc(ws.join(" & ")) : ""; })()}${p.id === def ? " [bawaan]" : ""}</option>`).join("")}
                 </select></div>
               <div><label class="ts-label" for="tsPackSubject">Nama Mata Pelajaran</label><input id="tsPackSubject" class="ts-input" maxlength="80" value="${esc(sel ? sel.subjectName : "")}"></div>
               <div><label class="ts-label" for="tsPackGrade">Kelas / Jenjang</label><input id="tsPackGrade" class="ts-input" maxlength="60" value="${esc(sel ? sel.gradeLabel : "")}"></div>
@@ -17294,7 +17437,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
             <div><label class="ts-label" for="tsPackDesc">Deskripsi Paket</label><input id="tsPackDesc" class="ts-input" maxlength="400" value="${esc(sel ? sel.description : "")}"></div>
             <div><label class="ts-label" for="tsPackCp">Capaian Pembelajaran (CP) paket ini — tampil di Panduan Kurikulum</label><textarea id="tsPackCp" rows="4" maxlength="2000" class="ts-input" placeholder="Contoh: Peserta didik mampu memahami hukum bacaan Ra' (tafkhim, tarqiq, jawazul wajhain), mengidentifikasi contohnya pada ayat Al-Qur'an, serta menerapkannya dengan tartil.">${esc(sel ? (sel.cp || "") : "")}</textarea></div>
             <div class="ts-row">
-              <button type="button" class="ts-btn gold" onclick="TeacherStudioPro.activateSelectedPack()" ${sel && sel.id === activeId ? "disabled" : ""}><i class="fa-solid fa-power-off"></i> Aktifkan Paket Ini</button>
+              <button type="button" class="ts-btn gold" onclick="TeacherStudioPro.activateSelectedPack()" ${sel && sel.id === activeId ? "disabled" : ""}><i class="fa-solid fa-power-off"></i> Pakai di ${esc(QBWorld.current().name)}</button>
               <button type="button" class="ts-btn" onclick="TeacherStudioPro.savePackMeta()"><i class="fa-solid fa-floppy-disk"></i> Simpan Info Paket</button>
               <button type="button" class="ts-btn emerald" onclick="TeacherStudioPro.toggleNewPackForm()"><i class="fa-solid fa-plus"></i> Paket Mapel Baru</button>
               <button type="button" class="ts-btn" onclick="TeacherStudioPro.exportActivePack()"><i class="fa-solid fa-file-export"></i> Ekspor Paket Aktif</button>
@@ -19678,7 +19821,11 @@ module.exports = QRCode;
       }
       function getConfig(packId, data) {
         const pack = getPack(data, packId);
-        return normalizeConfig(pack ? pack.completion : null);
+        const cfg = normalizeConfig(pack ? pack.completion : null);
+        // Gelar bawaan mengikuti paket: "Tajwid" hanya untuk paket Ilmu Tajwid
+        const custom = pack && pack.completion && pack.completion.award && pack.completion.award.title;
+        if (!custom && pack && pack.id !== ContentManager.DEFAULT_PACK_ID) cfg.award.title = "Penjaga Cahaya Ilmu";
+        return cfg;
       }
       function saveConfig(packId, cfg) {
         const d = StorageManager.getData();
@@ -21761,7 +21908,7 @@ module.exports = QRCode;
               ${state.created && a.rewardNote ? `<p class="gf-reward muted">${esc(a.rewardNote)}</p>` : ""}${state.created && !a.rewardNote ? `<p class="gf-reward"><i class="fa-solid fa-coins"></i> +${a.rewards.coins} koin • <i class="fa-solid fa-star"></i> +${a.rewards.xp} XP${a.rewards.medal ? ' • <i class="fa-solid fa-medal"></i> Medali Grand Finale' : ""}</p>` : ""}${!state.created ? `<p class="gf-reward muted">Putar ulang Grand Finale — hadiah sudah diterima sebelumnya.</p>` : ""}
             </div>`;
         } else if (sc.id === "gate") {
-          html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 2</p><h3 class="gf-title">Gerbang ${QBWorld.isSekolah() ? "Gedung Wisuda" : "Istana Emas"} Terbuka</h3><p class="gf-sub">Kamera terbang melewati Gerbang Kota menuju ${QBWorld.finaleVenue()}. Pintu istana terbuka menyambut sang pejuang ilmu tajwid.</p></div>`;
+          html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 2</p><h3 class="gf-title">Gerbang ${QBWorld.isSekolah() ? "Gedung Wisuda" : "Istana Emas"} Terbuka</h3><p class="gf-sub">Kamera terbang melewati Gerbang Kota menuju ${QBWorld.finaleVenue()}. Pintu istana terbuka menyambut sang pejuang ilmu.</p></div>`;
         } else if (sc.id === "celebrate") {
           html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 3</p><h3 class="gf-title">Perayaan Agung</h3><p class="gf-sub">Enam sahabat resmi Tuntasia menyambutmu:</p>
             <div class="gf-chips">${AVATARS_DATA.slice(0, 6).map(av => `<span class="gf-chip">${esc(av.name)}</span>`).join("")}</div></div>`;
