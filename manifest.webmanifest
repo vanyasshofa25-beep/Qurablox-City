@@ -1,7 +1,7 @@
 {
-  "name": "Qurablox City — Petualangan 3D Al-Qur'an & Ilmu Tajwid",
-  "short_name": "Qurablox City",
-  "description": "Game edukasi 3D pembelajaran Al-Qur'an dan Ilmu Tajwid Kelas IX SMP. Berjalan offline; sinkronisasi online opsional.",
+  "name": "Tuntasia — Petualangan Belajar 3D Semua Mapel",
+  "short_name": "Tuntasia",
+  "description": "Game edukasi 3D untuk semua mata pelajaran. Pilih dunia (Kota Qurani atau Kota Sekolah), taklukkan gedung mapel, dan tuntaskan ujiannya. Berjalan offline; sinkronisasi online opsional.",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
@@ -9,10 +9,26 @@
   "orientation": "any",
   "background_color": "#101D38",
   "theme_color": "#101D38",
-  "categories": ["education", "games"],
+  "categories": [
+    "education",
+    "games"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

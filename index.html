@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>QURABLOX CITY — Petualangan 3D Pembelajaran Al-Qur'an & Ilmu Tajwid Kelas IX SMP | Karya Vanytrihazhiyah, S.Ag</title>
-  <meta name="description" content="Qurablox City v4 — Educational 3D Game Platform: Ilmu Tajwid Kelas IX SMP, bank soal acak, Teacher Studio multi-mapel.">
+  <title>TUNTASIA — Petualangan Belajar 3D untuk Semua Mata Pelajaran | Karya Vanytrihazhiyah, S.Ag</title>
+  <meta name="description" content="Tuntasia — game edukasi 3D untuk semua mata pelajaran: pilih dunia, jelajahi kota, taklukkan gedung mapel, dan tuntaskan ujiannya. Bank soal acak dan Teacher Studio multi-mapel.">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -822,7 +822,20 @@
     #showcaseHint.hidden { display: none !important; }
     /* Petunjuk keyboard tidak relevan di HP/tablet sentuh dan menutupi HUD */
     @media (max-width: 639px), (pointer: coarse) { #hudControlsGuideBadge { display: none !important; } }
-  </style>
+  
+    /* ===== Tuntasia: kartu pilih dunia ===== */
+    .qb-world-picker-title { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #D5A94F; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .qb-world-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .qb-world-card { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 16px; background: rgba(11,19,36,0.72); border: 1.5px solid #203858; color: #EDE3D0; transition: border-color .2s, transform .2s, background .2s; min-width: 0; }
+    .qb-world-card:hover { border-color: #D5A94F; transform: translateY(-1px); }
+    .qb-world-card.is-active { border-color: #6ee7b7; background: rgba(36,123,105,0.25); box-shadow: 0 0 0 2px rgba(110,231,183,0.25); }
+    .qb-world-ico { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .qb-world-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .qb-world-txt b { font-size: 14px; color: #fff; }
+    .qb-world-txt small { font-size: 10.5px; color: #D9BE96; line-height: 1.35; }
+    .qb-world-state { font-size: 10.5px; font-weight: 800; color: #D5A94F; white-space: nowrap; flex-shrink: 0; }
+    .qb-world-card.is-active .qb-world-state { color: #6ee7b7; }
+</style>
 </head>
 <body class="relative min-h-screen bg-[#0b1324] text-[#EDE3D0] overflow-x-hidden">
 
@@ -837,7 +850,7 @@
   <div id="showcaseHint" class="fixed bottom-4 right-4 z-20 pointer-events-none transition-opacity duration-500 opacity-95 hidden sm:flex items-center gap-2.5 bg-[#101D38]/90 backdrop-blur-md border border-[#D5A94F]/40 px-4 py-2 rounded-full text-xs text-[#D5A94F] font-bold shadow-2xl">
     <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#247B69] animate-ping"></span>
     <i class="fa-solid fa-cube text-[#D5A94F]"></i>
-    <span>360° Arabian City View Active (Drag to Pan)</span>
+    <span>360° City View Active (Drag to Pan)</span>
     <div class="pointer-events-auto flex items-center gap-1.5 ml-2 border-l border-[#D5A94F]/30 pl-2">
       <button onclick="World3D.toggleShowcaseSpeed()" class="px-2 py-0.5 rounded bg-[#203858] hover:bg-[#2c4c78] text-[10px] text-white">Speed</button>
       <button onclick="World3D.resetShowcaseCamera()" class="px-2 py-0.5 rounded bg-[#203858] hover:bg-[#2c4c78] text-[10px] text-white">Reset</button>
@@ -856,12 +869,12 @@
         <!-- Brand Logo & Identity -->
         <a href="#hero" class="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
           <div class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-2xl bg-gradient-to-tr from-[#D5A94F] via-[#EDE3D0] to-[#247B69] flex items-center justify-center text-[#101D38] font-black shadow-lg shadow-[#D5A94F]/30 group-hover:scale-105 transition-transform">
-            <i class="fa-solid fa-mosque text-xl text-[#101D38]"></i>
+            <i class="fa-solid fa-graduation-cap text-xl text-[#101D38]"></i>
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-display text-base sm:text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#D5A94F] via-[#EDE3D0] to-[#247B69]">
-                QURABLOX CITY
+                TUNTASIA
               </span>
               <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#D5A94F]/20 text-[#D5A94F] border border-[#D5A94F]/40">3D</span>
             </div>
@@ -882,7 +895,7 @@
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <!-- Button Teacher PIN -->
           <button type="button" data-net-status onclick="OnlineUI.openSyncModal()" class="qb-net-pill hidden xl:inline-flex" aria-label="Status koneksi dan sinkronisasi"></button>
-          <button type="button" data-pwa-install onclick="PwaManager.promptInstall()" class="hidden px-3 py-2 rounded-xl bg-[#247B69]/30 text-[#6ee7b7] border border-[#247B69]/60 text-xs font-bold" title="Pasang Qurablox City sebagai aplikasi"><i class="fa-solid fa-download"></i><span class="hidden sm:inline"> Pasang</span></button>
+          <button type="button" data-pwa-install onclick="PwaManager.promptInstall()" class="hidden px-3 py-2 rounded-xl bg-[#247B69]/30 text-[#6ee7b7] border border-[#247B69]/60 text-xs font-bold" title="Pasang Tuntasia sebagai aplikasi"><i class="fa-solid fa-download"></i><span class="hidden sm:inline"> Pasang</span></button>
           <button onclick="GameApp.openTeacherPinPrompt()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-[#203858] hover:bg-[#2c4c78] text-[#D5A94F] border border-[#D5A94F]/40 text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm" title="Buka Panel Guru & Asesmen" aria-label="Panel Guru">
             <i class="fa-solid fa-lock text-[#D5A94F]"></i>
             <span class="hidden sm:inline">Panel Guru</span>
@@ -922,8 +935,8 @@
 
             <div class="flex flex-wrap items-center gap-2 mb-4">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-[#D5A94F]/20 border border-[#D5A94F]/40 text-[#D5A94F]">
-                <i class="fa-solid fa-moon text-[#D5A94F]"></i>
-                ISLAMIC ARABIAN ADVENTURE CITY
+                <i class="fa-solid fa-earth-asia text-[#D5A94F]"></i>
+                <span data-world-label="tagline">DUNIA KOTA QURANI • NUANSA TIMUR TENGAH</span>
               </span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#247B69]/25 border border-[#247B69]/40 text-[#6ee7b7]">
                 <i class="fa-solid fa-book-quran text-[#247B69]"></i>
@@ -961,6 +974,10 @@
               </div>
             </div>
 
+            <div class="qb-world-picker-wrap mb-5">
+              <p class="qb-world-picker-title"><i class="fa-solid fa-map"></i> Pilih Dunia Petualangan</p>
+              <div class="qb-world-picker" data-world-picker="landing"></div>
+            </div>
             <div data-landing-extra class="hidden pt-6 border-t border-[#203858] grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div class="p-2.5 rounded-xl bg-[#101D38]/80 border border-[#203858]">
                 <p class="text-lg sm:text-xl font-black text-[#D5A94F] font-display"><span data-zone-count>5</span> Zona</p>
@@ -1013,7 +1030,7 @@
             Jelajahi Lima Zona Pembelajaran Tajwid
           </h2>
           <p class="text-[#D9BE96] text-sm sm:text-base leading-relaxed">
-            Setiap gedung di Qurablox City mewakili bab ilmu tajwid resmi Kelas IX SMP. Temukan materi mendalam, latihan interaktif, dan tantangan ujian pada masing-masing akademi.
+            Setiap gedung di Tuntasia mewakili satu bab mata pelajaran dari paket gurumu. Temukan materi, latihan interaktif, dan tantangan ujian di masing-masing gedung.
           </p>
         </div>
 
@@ -1030,13 +1047,13 @@
         
         <div class="text-center max-w-3xl mx-auto mb-14">
           <span class="inline-block px-3.5 py-1 rounded-full text-xs font-black bg-[#247B69]/20 text-[#6ee7b7] border border-[#247B69]/40 uppercase tracking-widest mb-3">
-            Inspirasi Eduverse • Identitas Islami
+            Belajar Seru • Semua Mapel
           </span>
           <h2 class="font-display text-3xl sm:text-4xl font-black text-white tracking-tight mb-4">
             Fitur Permainan Unggulan
           </h2>
           <p class="text-[#D9BE96] text-sm sm:text-base leading-relaxed">
-            Dirancang dengan memadukan keindahan visual dunia 3D voxel Roblox, ketelitian kaidah tajwid Al-Qur'an, sistem wardrobe interaktif, dan instrumen Teacher Studio mutakhir.
+            Dirancang dengan memadukan keindahan visual dunia 3D voxel Roblox, materi dan bank soal dari guru, sistem wardrobe interaktif, dan instrumen Teacher Studio mutakhir.
           </p>
         </div>
 
@@ -1046,9 +1063,9 @@
             <div class="w-12 h-12 rounded-2xl bg-[#D5A94F]/20 text-[#D5A94F] flex items-center justify-center text-xl mb-4">
               <i class="fa-solid fa-city"></i>
             </div>
-            <h4 class="font-display text-lg font-bold text-white mb-2">Eksplorasi Kota 3D Arab</h4>
+            <h4 class="font-display text-lg font-bold text-white mb-2">Pilih Dunia 3D</h4>
             <p class="text-xs text-[#D9BE96] leading-relaxed">
-              Jalan raya, trotoar, marka zebra cross, masjid kubah emas, air mancur, pasar tradisional, dan pohon kurma yang memukau.
+              Kota Qurani bernuansa Timur Tengah atau Kota Sekolah modern: jalan raya, taman, alun-alun, dan gedung-gedung mapel yang siap ditaklukkan.
             </p>
           </div>
 
@@ -1058,7 +1075,7 @@
             </div>
             <h4 class="font-display text-lg font-bold text-white mb-2">Lemari Gaya 10 Kategori</h4>
             <p class="text-xs text-[#D9BE96] leading-relaxed">
-              Kumpulkan koin emas dan kenakan atasan, peci, jilbab syar'i, kacamata, tasbih, dan sepatu dengan preview 3D langsung!
+              Kumpulkan koin emas dan kenakan busana sesuai dunia: busana Islami di Kota Qurani, seragam sekolah di Kota Sekolah, lengkap dengan preview 3D!
             </p>
           </div>
 
@@ -1136,7 +1153,7 @@
             Langkah Mudah
           </span>
           <h2 class="font-display text-3xl sm:text-4xl font-black text-white tracking-tight mb-4">
-            Cara Bermain di Qurablox City
+            Cara Bermain di Tuntasia
           </h2>
           <p class="text-[#D9BE96] text-sm sm:text-base leading-relaxed">
             Hanya butuh empat langkah sederhana untuk memulai petualangan menaklukkan ilmu <span data-subject-label="short">Tajwid</span> di kota impianmu.
@@ -1164,7 +1181,7 @@
             </div>
             <h3 class="font-display text-lg font-bold text-white mb-2">Jelajahi Kota 3D</h3>
             <p class="text-xs text-[#D9BE96] leading-relaxed mb-4">
-              Gunakan tombol W/A/S/D atau Virtual Joystick untuk menjelajahi jalanan Qurablox City. Sapa warga, cari 5 kitab tersembunyi, dan ikuti panah emas serta minimap untuk menemukan pintu gedung.
+              Gunakan tombol W/A/S/D atau Virtual Joystick untuk menjelajahi jalanan kota. Sapa warga, cari 5 kitab tersembunyi, dan ikuti panah emas serta minimap untuk menemukan pintu gedung.
             </p>
             <div class="p-2.5 rounded-xl bg-[#0b1324] border border-[#203858] text-[11px] text-[#6ee7b7] font-semibold flex items-center gap-2">
               <i class="fa-solid fa-person-walking"></i> Bebas Berkeliling Kota
@@ -1221,7 +1238,7 @@
             Panduan Kontrol Permainan
           </h2>
           <p class="text-[#D9BE96] text-sm sm:text-base leading-relaxed">
-            Qurablox City dioptimalkan untuk dimainkan di Laptop/PC maupun Layar Sentuh Smartphone dan Tablet.
+            Tuntasia dioptimalkan untuk dimainkan di Laptop/PC maupun Layar Sentuh Smartphone dan Tablet.
           </p>
         </div>
 
@@ -1413,7 +1430,7 @@
             Tanya Jawab (FAQ)
           </h2>
           <p class="text-[#D9BE96] text-sm sm:text-base leading-relaxed">
-            Jawaban lengkap seputar penggunaan game Qurablox City di kelas maupun di rumah.
+            Jawaban lengkap seputar penggunaan game Tuntasia di kelas maupun di rumah.
           </p>
         </div>
 
@@ -1425,7 +1442,7 @@
               Apakah game ini memerlukan instalasi aplikasi khusus?
             </h4>
             <p class="text-xs sm:text-sm text-[#D9BE96] leading-relaxed">
-              Tidak. Qurablox City berjalan langsung di peramban web modern (Google Chrome, Microsoft Edge, Safari, Mozilla Firefox) tanpa perlu memasang aplikasi tambahan apapun.
+              Tidak. Tuntasia berjalan langsung di peramban web modern (Google Chrome, Microsoft Edge, Safari, Mozilla Firefox) tanpa perlu memasang aplikasi tambahan apapun.
             </p>
           </div>
 
@@ -1480,11 +1497,11 @@
         
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#D5A94F] to-[#247B69] flex items-center justify-center text-[#101D38] font-black shadow-md">
-            <i class="fa-solid fa-mosque text-lg"></i>
+            <i class="fa-solid fa-graduation-cap text-lg"></i>
           </div>
           <div>
-            <h4 class="font-display font-bold text-base text-white">QURABLOX CITY 3D</h4>
-            <p class="text-xs text-[#D9BE96]">Belajar Tajwid Menyenangkan, Berkah, dan Interaktif</p>
+            <h4 class="font-display font-bold text-base text-white">TUNTASIA 3D</h4>
+            <p class="text-xs text-[#D9BE96]">Belajar Semua Mapel: Menyenangkan, Berkah, dan Interaktif</p>
           </div>
         </div>
 
@@ -2096,7 +2113,7 @@
 
       <div class="text-center mb-6">
         <span class="px-3.5 py-1 rounded-full text-xs font-black bg-[#D5A94F]/20 text-[#D5A94F] border border-[#D5A94F]/40 uppercase tracking-widest">
-          Persiapan Petualangan Qurablox
+          Persiapan Petualangan Tuntasia
         </span>
         <h3 class="font-display text-2xl sm:text-3xl font-black text-white mt-2">
           Pilih Mode & Karakter Resmi
@@ -2104,6 +2121,12 @@
         <p class="text-xs text-[#D9BE96] mt-1">
           Bisa dimainkan Sendiri (Solo) atau Bersama 2–4 Teman Sekelas (Co-op P1–P4 Serentak)
         </p>
+      </div>
+
+      <!-- Tuntasia: Pilih Dunia -->
+      <div class="qb-world-picker-wrap mb-4">
+        <p class="qb-world-picker-title"><i class="fa-solid fa-map"></i> Dunia Petualangan</p>
+        <div class="qb-world-picker" data-world-picker="setup"></div>
       </div>
 
       <!-- Mode Selector: Solo vs Co-op -->
@@ -2179,7 +2202,7 @@
         <div class="lg:col-span-7 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-2.5">
             <span class="text-xs font-bold text-[#D9BE96] uppercase tracking-wider">
-              Pilih 1 dari 6 Karakter Resmi Qurablox City:
+              Pilih 1 dari 6 Karakter Resmi Tuntasia:
             </span>
             <span class="text-[10px] text-[#D5A94F]/80"><i class="fa-solid fa-hand-pointer mr-1"></i>Geser karakter 3D untuk putar</span>
           </div>
@@ -2204,7 +2227,7 @@
       <div class="pt-2">
         <button onclick="GameApp.startAdventure()" class="w-full btn-3d btn-3d-gold py-4 rounded-2xl font-display font-bold text-lg flex items-center justify-center gap-3 shadow-2xl tracking-wide uppercase">
           <i class="fa-solid fa-play text-xl text-[#101D38]"></i>
-          <span>Masuk Kota Qurablox Sekarang!</span>
+          <span>Mulai Petualangan Sekarang!</span>
         </button>
       </div>
 
@@ -2267,7 +2290,7 @@
             <i class="fa-solid fa-chalkboard-user"></i>
           </div>
           <div>
-            <h3 class="font-display text-lg sm:text-xl font-bold text-white">Teacher Studio Qurablox City</h3>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white">Teacher Studio Tuntasia</h3>
             <p class="text-[11px] text-[#D9BE96]">Pusat pengelolaan gedung, mapel, materi, bank soal acak, ujian, rekap nilai &amp; backup — <span id="tsActivePackLabel" class="text-[#D5A94F] font-bold">Ilmu Tajwid</span></p>
           </div>
         </div>
@@ -2771,8 +2794,8 @@
             <i class="fa-solid fa-shirt"></i>
           </div>
           <div>
-            <h3 class="font-display text-lg sm:text-xl font-bold text-white">Lemari Gaya Qurablox City</h3>
-            <p class="text-[11px] text-[#D9BE96]">Pilih, beli, dan pasang busana santri Islami 3D impianmu!</p>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white">Lemari Gaya Tuntasia</h3>
+            <p class="text-[11px] text-[#D9BE96]">Pilih, beli, dan pasang busana 3D impianmu • <span data-world-label="wardrobeNote">Busana Islami khas Kota Qurani</span></p>
           </div>
         </div>
         <div class="flex items-center gap-3">
@@ -2849,7 +2872,7 @@
             <i class="fa-solid fa-scroll"></i>
           </div>
           <div>
-            <h3 class="font-display text-lg sm:text-xl font-bold text-white">Papan Misi Qurablox City</h3>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white">Papan Misi Tuntasia</h3>
             <p class="text-[11px] text-[#D9BE96]">Selesaikan tantangan belajar dan bantu warga untuk klaim hadiah!</p>
           </div>
         </div>
@@ -2892,8 +2915,8 @@
           <i class="fa-solid fa-map-location-dot"></i>
         </div>
         <div>
-          <h3 class="font-display text-lg font-bold text-white">Peta Navigasi Kota Qurablox</h3>
-          <p class="text-[11px] text-[#D9BE96]">Panduan lokasi 5 akademi tajwid, masjid agung, pasar, dan plaza.</p>
+          <h3 class="font-display text-lg font-bold text-white">Peta Navigasi <span data-world-label="name">Kota Qurani</span></h3>
+          <p class="text-[11px] text-[#D9BE96]"><span data-world-label="mapDesc">Panduan lokasi gedung mapel, masjid agung, pasar, dan alun-alun.</span></p>
         </div>
       </div>
 
@@ -2912,14 +2935,14 @@
           <!-- Central Marble Plaza & Fountain -->
           <circle cx="0" cy="0" r="22" fill="#D9BE96" opacity="0.5"/>
           <circle cx="0" cy="0" r="11" fill="#155E63" stroke="#D5A94F" stroke-width="1.2" opacity="0.9"/>
-          <text x="0" y="3.5" fill="#ffffff" font-size="3.5" font-weight="bold" text-anchor="middle">Air Mancur</text>
+          <text x="0" y="3.5" fill="#ffffff" font-size="3.5" font-weight="bold" text-anchor="middle" data-world-label="plazaLabel">Air Mancur</text>
           
           <!-- Grand Mosque at Northern Horizon (Z = -105, Boundary Landmark) -->
           <g transform="translate(0, -105)">
             <rect x="-21" y="-15" width="42" height="30" rx="4" fill="#101D38" stroke="#D5A94F" stroke-width="1.5"/>
             <circle cx="0" cy="0" r="8" fill="#D5A94F" opacity="0.8"/>
-            <text x="0" y="-1" fill="#101D38" font-size="4" font-weight="bold" text-anchor="middle">MASJID</text>
-            <text x="0" y="4" fill="#101D38" font-size="3" font-weight="bold" text-anchor="middle">AGUNG</text>
+            <text x="0" y="-1" fill="#101D38" font-size="3.3" font-weight="bold" text-anchor="middle" data-world-label="landmark1">MASJID</text>
+            <text x="0" y="4" fill="#101D38" font-size="3" font-weight="bold" text-anchor="middle" data-world-label="landmark2">AGUNG</text>
             <text x="0" y="20" fill="#D5A94F" font-size="3.5" font-weight="bold" text-anchor="middle">Landmark Utara (Z: -105)</text>
           </g>
 
@@ -2931,7 +2954,7 @@
             <rect x="-14" y="-3" width="6" height="6" rx="1.5" fill="#EDE3D0" stroke="#D5A94F" stroke-width="0.8"/>
             <rect x="8" y="-3" width="6" height="6" rx="1.5" fill="#EDE3D0" stroke="#D5A94F" stroke-width="0.8"/>
             <path d="M -8 0 Q 0 -7 8 0" stroke="#D5A94F" stroke-width="1.6" fill="none"/>
-            <text y="9" fill="#F3E5AB" font-size="3.2" font-weight="bold" text-anchor="middle">Gerbang Kota</text>
+            <text y="9" fill="#F3E5AB" font-size="3.2" font-weight="bold" text-anchor="middle" data-world-label="gateLabel">Gerbang Kota</text>
           </g>
 
           <!-- 7 Citizen NPC Markers on Map -->
@@ -3001,7 +3024,7 @@
           <i class="fa-solid fa-store"></i>
         </div>
         <div>
-          <h3 class="font-display text-lg font-bold text-white">Toko Ornamen Qurablox City</h3>
+          <h3 class="font-display text-lg font-bold text-white">Toko Ornamen Tuntasia</h3>
           <p class="text-[11px] text-[#D9BE96]"><span class="font-bold text-[#6ee7b7] bg-[#247B69]/30 px-2 py-0.5 rounded-md border border-[#247B69]/50 mr-1.5">Dekorasi Kota Bersama</span> Beli ornamen kota menggunakan koin emas hasil belajarmu!</p>
         </div>
       </div>
@@ -3326,7 +3349,7 @@
           <i class="fa-solid fa-triangle-exclamation"></i>
         </div>
         <div>
-          <h3 class="font-display font-bold text-lg text-white">QURABLOX CITY STARTUP DIAGNOSTICS</h3>
+          <h3 class="font-display font-bold text-lg text-white">TUNTASIA STARTUP DIAGNOSTICS</h3>
           <p class="text-xs text-[#D9BE96]">Status Pelacakan WebGL &amp; Engine Grafis 3D</p>
         </div>
       </div>
@@ -3504,9 +3527,9 @@
       {
         id: "raja_blox",
         name: "Raja Blox Ceria",
-        role: "Pemimpin Qurablox City",
+        role: "Pemimpin Tuntasia",
         gender: "putra",
-        desc: "Pemimpin Qurablox City yang ceria, berani, dan penuh semangat dalam menjelajahi ilmu tajwid. Peci putih bermahkota emas.",
+        desc: "Pemimpin Tuntasia yang ceria, berani, dan penuh semangat dalam menjelajahi ilmu. Peci putih bermahkota emas.",
         skinColor: 0xfcd9b6,
         hairColor: 0x1f2937,
         eyeColor: "#5b3a1e",
@@ -3617,7 +3640,7 @@
       {
         id: "putri_anggun",
         name: "Putri Blox Anggun",
-        role: "Putri Qurablox City",
+        role: "Putri Tuntasia",
         gender: "putri",
         desc: "Penyayang, ramah, dan anggun. Bersemangat belajar Ilmu Tajwid dan mengajak teman mencintai Al-Qur'an. Jilbab pink bermahkota bunga.",
         skinColor: 0xffe4cc,
@@ -3726,7 +3749,7 @@
        ======================================================================= */
     const WARDROBE_CATALOG = {
       atasan: [
-        { id: "top_gamis_navy", name: "Gamis Santri Royal Navy", cost: 0, color: 0x203858, icon: "fa-shirt", desc: "Busana gamis resmi santri Qurablox City beraksen navy." },
+        { id: "top_gamis_navy", name: "Gamis Santri Royal Navy", cost: 0, color: 0x203858, icon: "fa-shirt", desc: "Busana gamis resmi santri Kota Qurani beraksen navy." },
         { id: "top_koko_emerald", name: "Baju Koko Hijau Zamrud", cost: 30, color: 0x247B69, icon: "fa-shirt", desc: "Koko elegan berbahan sutra lembut khas Timur Tengah." },
         { id: "top_jubah_amir", name: "Jubah Kehormatan Amir", cost: 60, color: 0x101D38, icon: "fa-vest", desc: "Jubah agung dengan sulaman benang emas di kerah." },
         { id: "top_rompi_kesatria", name: "Rompi Kesatria Sandstone", cost: 45, color: 0xB96F4C, icon: "fa-shield", desc: "Rompi petualang tahan angin untuk menjelajah kota." },
@@ -3796,7 +3819,7 @@
     };
 
     /* =======================================================================
-       MODULE 2B: OFFICIAL CHARACTER OUTFITS (Sesuai Poster Resmi Qurablox City)
+       MODULE 2B: OFFICIAL CHARACTER OUTFITS (Sesuai Poster Resmi Tuntasia)
        Item tambahan — katalog lama tetap dipertahankan.
        ======================================================================= */
     (function extendWardrobeCatalog() {
@@ -3827,7 +3850,7 @@
       ]);
       add("aksesori", [
         { id: "acc_lencana_emas", name: "Lencana Kepemimpinan Emas", cost: 45, color: 0xF5C542, icon: "fa-certificate", desc: "Lencana emas berpermata hijau di dada sang pemimpin." },
-        { id: "acc_medali_grand_finale", name: "Medali Grand Finale", cost: 0, awardOnly: true, color: 0xF5C542, icon: "fa-medal", desc: "Medali kehormatan bagi siswa yang menuntaskan Grand Finale Istana Emas Qurablox." }
+        { id: "acc_medali_grand_finale", name: "Medali Grand Finale", cost: 0, awardOnly: true, color: 0xF5C542, icon: "fa-medal", desc: "Medali kehormatan bagi siswa yang menuntaskan Grand Finale Istana Emas Tuntasia." }
       ]);
       add("sepatu", [
         { id: "shoe_sneakers_putih_emas", name: "Sneakers Putih Emas Royal", cost: 40, color: 0xFFFFFF, accent: 0xF5C542, icon: "fa-shoe-prints", desc: "Sepatu putih berlis emas ala Raja Blox." },
@@ -3841,6 +3864,207 @@
         { id: "bag_kitab_tajwid", name: "Kitab Bersampul Emas (Dibawa)", cost: 40, color: 0x0F2A6B, style: "held_book", icon: "fa-book-quran", desc: "Kitab bersampul navy dengan ornamen emas yang dibawa di tangan." },
         { id: "bag_tas_bunga", name: "Tas Selempang Bunga", cost: 40, color: 0xFFF7E1, strapColor: 0xFFFFFF, charm: "flower", charmColor: 0xF78FB3, style: "satchel", icon: "fa-bag-shopping", desc: "Tas selempang krem dengan hiasan bunga pink." },
         { id: "bag_tas_bintang", name: "Tas Selempang Bintang", cost: 40, color: 0xFFF7E1, strapColor: 0xFFFFFF, charm: "star", charmColor: 0xF5C542, style: "satchel", icon: "fa-bag-shopping", desc: "Tas selempang krem dengan bintang emas." }
+      ]);
+    })();
+
+    /* =======================================================================
+       MODULE 2C: DUNIA TUNTASIA (Kota Qurani & Kota Sekolah)
+       - Pilihan dunia disimpan di perangkat (localStorage "qurablox_world").
+       - Tata letak kota sama di semua dunia (posisi gedung, jalan, warga, buku),
+         hanya wujud bangunan, warga, dan isi Lemari Gaya yang berganti.
+       - Busana yang dipakai disimpan per dunia (player.equippedByWorld).
+       ======================================================================= */
+    const QBWorld = (() => {
+      const KEY = "qurablox_world";
+      const REOPEN_KEY = "qurablox_reopen_setup";
+      const DEFAULT_ID = "qurani";
+      const WORLDS = {
+        qurani: {
+          id: "qurani", name: "Kota Qurani", icon: "fa-mosque", emoji: "🕌",
+          tagline: "DUNIA KOTA QURANI • NUANSA TIMUR TENGAH",
+          desc: "Masjid kubah emas, pasar tradisional, dan pohon kurma. Cocok untuk PAI, Al-Qur'an, dan Bahasa Arab.",
+          gateText: "KOTA QURANI", landmark: "Masjid Agung", landmark1: "MASJID", landmark2: "AGUNG", plazaLabel: "Air Mancur", gateLabel: "Gerbang Kota",
+          mapDesc: "Panduan lokasi gedung mapel, masjid agung, pasar, dan alun-alun.",
+          greeting: "Assalamu'alaikum", wardrobeNote: "Busana Islami khas Kota Qurani",
+          minimap: { bg: "#e9d6a8", road: "#c9a96a", plaza: "#7fc8c0", landmark: "#D5A94F" }
+        },
+        sekolah: {
+          id: "sekolah", name: "Kota Sekolah", icon: "fa-school", emoji: "🏫",
+          tagline: "DUNIA KOTA SEKOLAH • COCOK UNTUK SEMUA MAPEL",
+          desc: "Kota sekolah modern Indonesia: lapangan upacara, kantin, taman, dan gedung-gedung kelas. Cocok untuk semua mata pelajaran.",
+          gateText: "KOTA SEKOLAH", landmark: "Gedung Sekolah Utama", landmark1: "SEKOLAH", landmark2: "UTAMA", plazaLabel: "Bendera", gateLabel: "Gerbang Sekolah",
+          mapDesc: "Panduan lokasi gedung mapel, gedung sekolah utama, kantin, dan lapangan upacara.",
+          greeting: "Halo", wardrobeNote: "Seragam & gaya pelajar Kota Sekolah",
+          minimap: { bg: "#d4ebc6", road: "#9aa5b1", plaza: "#f1f5f9", landmark: "#2563eb" }
+        }
+      };
+
+      function storageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function storageSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+      function currentId() { const v = storageGet(KEY); return WORLDS[v] ? v : DEFAULT_ID; }
+      function current() { return WORLDS[currentId()]; }
+      function get(id) { return WORLDS[id] || WORLDS[DEFAULT_ID]; }
+      function list() { return Object.values(WORLDS); }
+      function isSekolah() { return currentId() === "sekolah"; }
+
+      // Item tanpa daftar `worlds` boleh dipakai di semua dunia
+      function itemAllowed(item, worldId) {
+        if (!item) return false;
+        const w = worldId || currentId();
+        return !Array.isArray(item.worlds) || item.worlds.includes(w);
+      }
+      function itemAllowedById(cat, id, worldId) {
+        if (typeof id === "string" && id.endsWith("_none")) return true;
+        const it = (WARDROBE_CATALOG[cat] || []).find(x => x.id === id);
+        return !!it && itemAllowed(it, worldId);
+      }
+
+      const SEKOLAH_DEFAULT = {
+        putra: { atasan: "top_seragam_smp", bawahan: "bot_celana_biru", rambut: "hair_cepak_pelajar", warna_rambut: "hcol_hitam", topi_peci: "head_none", wajah: "face_ceria", jilbab: "hijab_none", aksesori: "acc_none", sepatu: "shoe_pantofel", tas: "bag_ransel_biru" },
+        putri: { atasan: "top_seragam_smp", bawahan: "bot_rok_biru", rambut: "hair_none", warna_rambut: "hcol_hitam", topi_peci: "head_none", wajah: "face_ceria", jilbab: "hijab_sekolah_putih", aksesori: "acc_none", sepatu: "shoe_pantofel", tas: "bag_ransel_biru" }
+      };
+      // Busana bawaan sebuah karakter untuk dunia tertentu
+      function defaultOutfit(avDef, gender, worldId) {
+        const w = worldId || currentId();
+        const g = gender || (avDef && avDef.gender) || "putra";
+        if (w === "sekolah") {
+          const base = Object.assign({}, SEKOLAH_DEFAULT[g === "putri" ? "putri" : "putra"]);
+          // Pertahankan wajah & warna rambut khas karakter
+          if (avDef && avDef.defaultOutfit) {
+            ["wajah", "warna_rambut"].forEach(k => { if (avDef.defaultOutfit[k]) base[k] = avDef.defaultOutfit[k]; });
+          }
+          return base;
+        }
+        return Object.assign({}, (avDef && avDef.defaultOutfit) || SEKOLAH_DEFAULT.putra);
+      }
+      // Ganti slot yang tidak cocok dengan dunia ini dengan busana bawaan dunia
+      function sanitizeOutfit(eq, avDef, gender, worldId) {
+        const w = worldId || currentId();
+        const def = defaultOutfit(avDef, gender, w);
+        const out = Object.assign({}, def, eq || {});
+        Object.keys(WARDROBE_CATALOG).forEach(cat => {
+          if (!itemAllowedById(cat, out[cat], w)) out[cat] = def[cat] || (cat === "jilbab" ? "hijab_none" : (cat === "topi_peci" ? "head_none" : (WARDROBE_CATALOG[cat][0] || {}).id));
+        });
+        return out;
+      }
+
+      function select(id, opts) {
+        if (!WORLDS[id]) return false;
+        if (id === currentId()) { renderPickers(); return false; }
+        storageSet(KEY, id);
+        if (opts && opts.reopenSetup) { try { sessionStorage.setItem(REOPEN_KEY, "1"); } catch (e) {} }
+        try { if (typeof GameAudio !== "undefined" && GameAudio.playClick) GameAudio.playClick(); } catch (e) {}
+        // Dunia 3D dibangun sekali saat halaman dimuat, jadi muat ulang untuk berganti dunia.
+        setTimeout(() => { try { window.location.reload(); } catch (e) {} }, 60);
+        return true;
+      }
+      function consumeReopenSetup() {
+        try { const v = sessionStorage.getItem(REOPEN_KEY); if (v) sessionStorage.removeItem(REOPEN_KEY); return v === "1"; } catch (e) { return false; }
+      }
+
+      function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+      function renderPickers() {
+        if (typeof document === "undefined") return;
+        const cur = currentId();
+        document.querySelectorAll("[data-world-picker]").forEach(box => {
+          const reopen = box.getAttribute("data-world-picker") === "setup";
+          box.innerHTML = list().map(w => {
+            const active = w.id === cur;
+            return `<button type="button" class="qb-world-card${active ? " is-active" : ""}" data-world-id="${w.id}" aria-pressed="${active}" onclick="QBWorld.select('${w.id}', { reopenSetup: ${reopen} })">
+              <span class="qb-world-ico" aria-hidden="true">${w.emoji}</span>
+              <span class="qb-world-txt"><b>${esc(w.name)}</b><small>${esc(w.desc)}</small></span>
+              <span class="qb-world-state">${active ? '<i class="fa-solid fa-circle-check"></i> Dipilih' : 'Pilih'}</span>
+            </button>`;
+          }).join("");
+        });
+      }
+      function applyLabels() {
+        if (typeof document === "undefined") return;
+        const w = current();
+        document.querySelectorAll("[data-world-label]").forEach(el => {
+          const k = el.getAttribute("data-world-label");
+          if (w[k] !== undefined && typeof w[k] === "string") el.textContent = w[k];
+        });
+        try { document.documentElement.setAttribute("data-world", w.id); } catch (e) {}
+        renderPickers();
+      }
+
+      function finaleVenue() { return isSekolah() ? "Gedung Wisuda Tuntasia" : "Istana Emas Tuntasia"; }
+
+      return { WORLDS, currentId, current, get, list, isSekolah, finaleVenue, itemAllowed, itemAllowedById, defaultOutfit, sanitizeOutfit, select, consumeReopenSetup, applyLabels, renderPickers };
+    })();
+    if (typeof window !== "undefined") window.QBWorld = QBWorld;
+
+    /* -----------------------------------------------------------------------
+       MODULE 2D: KATALOG PER DUNIA
+       Busana lama → khusus Kota Qurani. Seragam & gaya pelajar → Kota Sekolah.
+       Rambut, warna rambut, wajah, dan beberapa item netral tetap di semua dunia.
+       ----------------------------------------------------------------------- */
+    (function tagWardrobeByWorld() {
+      const QURANI_ONLY = {
+        atasan: "*", bawahan: "*", topi_peci: "*", jilbab: "*",
+        aksesori: ["acc_tasbih", "acc_selempang", "acc_pin_bintang", "acc_medali"],
+        sepatu: ["shoe_sandal"],
+        tas: ["bag_ransel", "bag_slempang", "bag_tabung", "bag_kitab_tajwid"]
+      };
+      Object.keys(QURANI_ONLY).forEach(cat => {
+        const rule = QURANI_ONLY[cat];
+        (WARDROBE_CATALOG[cat] || []).forEach(it => {
+          if (it.id.endsWith("_none")) return;
+          if (rule === "*" || rule.includes(it.id)) it.worlds = ["qurani"];
+        });
+      });
+
+      const S = ["sekolah"];
+      const add = (cat, items) => items.forEach(it => { if (!WARDROBE_CATALOG[cat].some(x => x.id === it.id)) WARDROBE_CATALOG[cat].push(Object.assign({ worlds: S }, it)); });
+      add("atasan", [
+        { id: "top_seragam_smp", name: "Seragam SMP Putih", cost: 0, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0x1E3A8A, badge: 0x1E3A8A }, icon: "fa-shirt", desc: "Kemeja putih berdasi biru dongker khas SMP." },
+        { id: "top_seragam_sd", name: "Seragam SD Putih", cost: 20, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0xB91C1C, badge: 0xB91C1C }, icon: "fa-shirt", desc: "Kemeja putih berdasi merah khas SD." },
+        { id: "top_seragam_sma", name: "Seragam SMA Putih", cost: 20, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0x6B7280, badge: 0x6B7280 }, icon: "fa-shirt", desc: "Kemeja putih berdasi abu-abu khas SMA." },
+        { id: "top_pramuka", name: "Seragam Pramuka", cost: 35, color: 0xC8A46E, uniform: { collar: 0xC8A46E, pocket: 0xA9874F, scarf: true }, icon: "fa-campground", desc: "Seragam cokelat muda lengkap dengan hasduk merah putih." },
+        { id: "top_batik", name: "Kemeja Batik Sekolah", cost: 40, color: 0x8A4B1E, uniform: { collar: 0x8A4B1E, batik: 0xE7B864 }, icon: "fa-shirt", desc: "Kemeja batik bermotif emas untuk hari Kamis/Jumat." },
+        { id: "top_olahraga", name: "Kaos Olahraga", cost: 25, color: 0x2563EB, uniform: { collar: 0xFFFFFF, sport: 0xFFFFFF }, icon: "fa-person-running", desc: "Kaos olahraga biru bergaris putih yang lincah." },
+        { id: "top_almamater", name: "Jas Almamater Biru", cost: 50, color: 0x1D4ED8, uniform: { collar: 0x1D4ED8, blazer: 0xFFFFFF, tie: 0xB91C1C, badge: 0xF5C542 }, icon: "fa-user-tie", desc: "Jas almamater dengan kemeja putih dan dasi merah." }
+      ]);
+      add("bawahan", [
+        { id: "bot_celana_biru", name: "Celana Biru Dongker (SMP)", cost: 0, color: 0x1E3A8A, genderOnly: "putra", icon: "fa-socks", desc: "Celana panjang biru dongker seragam SMP." },
+        { id: "bot_celana_merah", name: "Celana Merah (SD)", cost: 15, color: 0xB91C1C, genderOnly: "putra", icon: "fa-socks", desc: "Celana merah seragam SD." },
+        { id: "bot_celana_abu", name: "Celana Abu-Abu (SMA)", cost: 15, color: 0x6B7280, genderOnly: "putra", icon: "fa-socks", desc: "Celana panjang abu-abu seragam SMA." },
+        { id: "bot_celana_pramuka", name: "Celana Pramuka Cokelat", cost: 20, color: 0x6B4F2A, genderOnly: "putra", icon: "fa-socks", desc: "Celana cokelat tua pasangan seragam pramuka." },
+        { id: "bot_celana_training", name: "Celana Training Hitam", cost: 20, color: 0x1F2937, trim: 0xFFFFFF, genderOnly: "putra", icon: "fa-socks", desc: "Celana olahraga bergaris putih." },
+        { id: "bot_rok_biru", name: "Rok Biru Dongker (SMP)", cost: 0, color: 0x1E3A8A, genderOnly: "putri", icon: "fa-person-dress", desc: "Rok panjang biru dongker seragam SMP." },
+        { id: "bot_rok_merah", name: "Rok Merah (SD)", cost: 15, color: 0xB91C1C, genderOnly: "putri", icon: "fa-person-dress", desc: "Rok panjang merah seragam SD." },
+        { id: "bot_rok_abu", name: "Rok Abu-Abu (SMA)", cost: 15, color: 0x6B7280, genderOnly: "putri", icon: "fa-person-dress", desc: "Rok panjang abu-abu seragam SMA." },
+        { id: "bot_rok_pramuka", name: "Rok Pramuka Cokelat", cost: 20, color: 0x6B4F2A, genderOnly: "putri", icon: "fa-person-dress", desc: "Rok cokelat tua pasangan seragam pramuka." }
+      ]);
+      add("topi_peci", [
+        { id: "head_topi_smp", name: "Topi Upacara SMP", cost: 20, color: 0x1E3A8A, hatStyle: "cap", emblemColor: 0xF5C542, genderOnly: "putra", icon: "fa-hat-cowboy", desc: "Topi upacara biru dongker berlogo sekolah." },
+        { id: "head_topi_sd", name: "Topi Upacara SD", cost: 20, color: 0xB91C1C, hatStyle: "cap", emblemColor: 0xF5C542, genderOnly: "putra", icon: "fa-hat-cowboy", desc: "Topi upacara merah berlogo Tut Wuri Handayani." },
+        { id: "head_topi_sma", name: "Topi Upacara SMA", cost: 20, color: 0x6B7280, hatStyle: "cap", emblemColor: 0xF5C542, genderOnly: "putra", icon: "fa-hat-cowboy", desc: "Topi upacara abu-abu berlogo sekolah." },
+        { id: "head_baret_pramuka", name: "Baret Pramuka", cost: 30, color: 0x3F2A14, hatStyle: "beret", emblemColor: 0xF5C542, genderOnly: "putra", icon: "fa-campground", desc: "Baret cokelat tua dengan lencana tunas kelapa." },
+        { id: "head_toga", name: "Topi Toga Wisuda", cost: 60, color: 0x111827, hatStyle: "toga", emblemColor: 0xF5C542, genderOnly: "putra", icon: "fa-graduation-cap", desc: "Toga hitam berumbai emas untuk sang juara." }
+      ]);
+      add("jilbab", [
+        { id: "hijab_sekolah_putih", name: "Jilbab Sekolah Putih", cost: 0, color: 0xFFFFFF, icon: "fa-user-nurse", desc: "Jilbab putih rapi untuk seragam sekolah." },
+        { id: "hijab_sekolah_abu", name: "Jilbab Abu-Abu", cost: 15, color: 0x9CA3AF, icon: "fa-user-nurse", desc: "Jilbab abu-abu pasangan seragam SMA." },
+        { id: "hijab_sekolah_biru", name: "Jilbab Biru Dongker", cost: 15, color: 0x1E3A8A, icon: "fa-user-nurse", desc: "Jilbab biru dongker yang serasi dengan rok SMP." },
+        { id: "hijab_pramuka", name: "Jilbab Pramuka Cokelat", cost: 20, color: 0x5B4126, icon: "fa-campground", desc: "Jilbab cokelat tua untuk kegiatan pramuka." },
+        { id: "hijab_olahraga", name: "Jilbab Olahraga Biru", cost: 20, color: 0x2563EB, icon: "fa-person-running", desc: "Jilbab instan biru yang nyaman untuk berolahraga." }
+      ]);
+      add("aksesori", [
+        { id: "acc_lencana_osis", name: "Lencana OSIS", cost: 25, color: 0xF59E0B, accStyle: "pin", icon: "fa-certificate", desc: "Lencana OSIS kebanggaan pengurus sekolah." },
+        { id: "acc_papan_nama", name: "Papan Nama Siswa", cost: 15, color: 0xFFFFFF, accStyle: "nametag", icon: "fa-id-badge", desc: "Papan nama hitam bertuliskan namamu." },
+        { id: "acc_selempang_ketua", name: "Selempang Ketua Kelas", cost: 40, color: 0x2563EB, accStyle: "sash", icon: "fa-ribbon", desc: "Selempang biru untuk ketua kelas yang bertanggung jawab." },
+        { id: "acc_medali_juara", name: "Medali Juara Kelas", cost: 75, color: 0xF5C542, accStyle: "medal", ribbon: 0xDC2626, icon: "fa-medal", desc: "Medali emas berpita merah putih untuk juara kelas." }
+      ]);
+      add("sepatu", [
+        { id: "shoe_olahraga", name: "Sepatu Olahraga Putih Biru", cost: 25, color: 0xFFFFFF, accent: 0x2563EB, icon: "fa-shoe-prints", desc: "Sepatu lari ringan untuk pelajaran olahraga." }
+      ]);
+      add("tas", [
+        { id: "bag_ransel_biru", name: "Ransel Sekolah Biru", cost: 0, color: 0x2563EB, flap: 0x1E3A8A, bagStyle: "backpack", icon: "fa-briefcase", desc: "Ransel sekolah biru dengan saku depan." },
+        { id: "bag_ransel_merah", name: "Ransel Sekolah Merah", cost: 25, color: 0xDC2626, flap: 0x991B1B, bagStyle: "backpack", icon: "fa-briefcase", desc: "Ransel sekolah merah yang ceria." },
+        { id: "bag_ransel_hijau", name: "Ransel Petualang Hijau", cost: 30, color: 0x16A34A, flap: 0x14532D, bagStyle: "backpack", icon: "fa-briefcase", desc: "Ransel hijau untuk kemah dan karyawisata." },
+        { id: "bag_buku_pelajaran", name: "Buku Pelajaran (Dibawa)", cost: 20, color: 0x2563EB, style: "held_book", icon: "fa-book", desc: "Buku pelajaran bersampul biru yang dibawa di tangan." }
       ]);
     })();
 
@@ -4193,7 +4417,7 @@
 
       ornaments: [
         { id: "lamp1", name: "Lampu Taman Arab", cost: 30, icon: "fa-lightbulb", color: "text-[#D5A94F]", desc: "Lampu lentera antik khas kota Baghdad pembawa cahaya malam." },
-        { id: "tree1", name: "Pohon Kurma Berkah", cost: 50, icon: "fa-tree", color: "text-[#247B69]", desc: "Pohon kurma rindang penghias jalanan plaza kota Qurablox." },
+        { id: "tree1", name: "Pohon Kurma Berkah", cost: 50, icon: "fa-tree", color: "text-[#247B69]", desc: "Pohon kurma rindang penghias jalanan plaza kota." },
         { id: "fountain1", name: "Air Mancur Marmer", cost: 100, icon: "fa-water", color: "text-[#155E63]", desc: "Pancuran air marmer bertingkat penyejuk suasana kota." },
         { id: "tower1", name: "Menara Azan Mini", cost: 150, icon: "fa-monument", color: "text-[#8B5CF6]", desc: "Menara hias indah berornamen geometris kaligrafi Arab." }
       ]
@@ -4532,11 +4756,11 @@
       const DEFAULT_SLOT_BY_ID = { b1: "s1", b2: "s2", b3: "s3", b4: "s4", b5: "s5" };
       const STYLE_BY_ID = { b1: "academy", b2: "hall", b3: "castle", b4: "tower", b5: "museum" };
       const STYLE_OPTIONS = [
-        { id: "academy", label: "Akademi Kubah Zamrud" },
-        { id: "hall", label: "Aula Warisan Emas" },
-        { id: "castle", label: "Benteng Kerajaan" },
+        { id: "academy", label: "Akademi Kubah Zamrud (Kota Sekolah: Gedung Kelas)" },
+        { id: "hall", label: "Aula Warisan Emas (Kota Sekolah: Aula)" },
+        { id: "castle", label: "Benteng Kerajaan (Kota Sekolah: Perpustakaan)" },
         { id: "tower", label: "Menara Observatorium" },
-        { id: "museum", label: "Museum Manuskrip" }
+        { id: "museum", label: "Museum Manuskrip (Kota Sekolah: Museum)" }
       ];
       const ICON_OPTIONS = ["fa-book-open", "fa-landmark", "fa-chess-rook", "fa-tower-broadcast", "fa-scroll", "fa-mosque", "fa-book-quran", "fa-star-and-crescent", "fa-calculator", "fa-flask", "fa-atom", "fa-earth-asia", "fa-language", "fa-pen-nib", "fa-feather-pointed", "fa-landmark-dome", "fa-brain", "fa-leaf", "fa-palette", "fa-music", "fa-people-group", "fa-scale-balanced"];
 
@@ -4803,7 +5027,7 @@
           id: DEFAULT_PACK_ID,
           subjectName: "Ilmu Tajwid",
           gradeLabel: "Kelas IX SMP",
-          description: "Paket bawaan Qurablox City: 5 bab Ilmu Tajwid Kelas IX karya Vanytrihazhiyah, S.Ag.",
+          description: "Paket bawaan Tuntasia: 5 bab Ilmu Tajwid Kelas IX karya Vanytrihazhiyah, S.Ag.",
           builtIn: true,
           createdAt: Date.now(),
           updatedAt: Date.now(),
@@ -5251,7 +5475,7 @@
 
       function validateImport(obj, expectedType) {
         if (!obj || typeof obj !== "object") return "File bukan JSON yang valid.";
-        if (obj.app !== APP_SIGNATURE) return "File ini bukan file cadangan Qurablox City.";
+        if (obj.app !== APP_SIGNATURE) return "File ini bukan file cadangan Tuntasia.";
         if (expectedType && obj.type !== expectedType) return `Jenis file tidak sesuai (diharapkan "${expectedType}", ditemukan "${obj.type}").`;
         if (!obj.payload || typeof obj.payload !== "object") return "Isi file cadangan kosong atau rusak.";
         if (obj.type === "full" && (!Array.isArray(obj.payload.players) || !obj.payload.players.length)) return "Data pemain pada file cadangan tidak valid.";
@@ -5474,7 +5698,7 @@
         id: "misi_buku",
         category: "side",
         title: "Kolektor Kitab Tajwid",
-        desc: "Temukan 5 Buku Ilmu Tajwid yang tersebar di sudut-sudut jalanan kota Qurablox.",
+        desc: "Temukan 5 Buku Ilmu Tajwid yang tersebar di sudut-sudut jalanan kota.",
         target: 5,
         rewardXp: 150,
         rewardCoins: 60,
@@ -5484,11 +5708,11 @@
         id: "misi_bantu_warga",
         category: "side",
         title: "Bantu 7 Warga Kota",
-        desc: "Jawab kuis tajwid dan bantu seluruh 7 warga kota Qurablox (Ustaz Ahmad, Ustazah Maryam, Syekh Mansur, Muadzin Bilal, Kurator Hasan, Pustakawan Amira, Pedagang Salim).",
+        desc: "Jawab kuis tajwid dan bantu seluruh 7 warga kota (Ustaz Ahmad, Ustazah Maryam, Syekh Mansur, Muadzin Bilal, Kurator Hasan, Pustakawan Amira, Pedagang Salim).",
         target: 7,
         rewardXp: 150,
         rewardCoins: 70,
-        npc: "Warga Qurablox"
+        npc: "Warga Kota"
       },
       {
         id: "misi_npc_ahmad",
@@ -5986,6 +6210,16 @@
               }
             }
 
+            // Tuntasia: busana disimpan per dunia. `p.equipped` selalu = busana dunia yang aktif.
+            const worldId = QBWorld.currentId();
+            if (!p.equippedByWorld || typeof p.equippedByWorld !== 'object') {
+              // Data lama (sebelum ada pilihan dunia) adalah busana Kota Qurani
+              p.equippedByWorld = { qurani: Object.assign({}, p.equipped) };
+            }
+            const savedForWorld = p.equippedByWorld[worldId];
+            p.equipped = QBWorld.sanitizeOutfit(savedForWorld || null, avDef, p.gender, worldId);
+            p.equippedByWorld[worldId] = Object.assign({}, p.equipped);
+
             p.questProgress = (p.questProgress && typeof p.questProgress === 'object') ? p.questProgress : {};
             p.booksFound = Array.isArray(p.booksFound) ? p.booksFound : [];
             
@@ -6105,6 +6339,15 @@
       function saveData(data) {
         try {
           try { if (data && typeof data === "object") data.__savedAt = Date.now(); } catch (stampErr) {}
+          // Tuntasia: simpan busana dunia aktif ke catatan per dunia
+          try {
+            const wid = QBWorld.currentId();
+            (data && Array.isArray(data.players) ? data.players : []).forEach(pl => {
+              if (!pl || !pl.equipped) return;
+              if (!pl.equippedByWorld || typeof pl.equippedByWorld !== "object") pl.equippedByWorld = {};
+              pl.equippedByWorld[wid] = Object.assign({}, pl.equipped);
+            });
+          } catch (wErr) {}
           const jsonStr = JSON.stringify(data);
           localStorage.setItem(STORAGE_KEY, jsonStr);
           peekCache = null;
@@ -6586,6 +6829,12 @@ ${errMsg}`);
         return WARDROBE_CATALOG[cat][0];
       }
 
+      function darkenColor(hexNum, f) {
+        const n = Number(hexNum) || 0;
+        const r = Math.round(((n >> 16) & 255) * f), g = Math.round(((n >> 8) & 255) * f), b = Math.round((n & 255) * f);
+        return (r << 16) | (g << 8) | b;
+      }
+
       function createAvatarMesh(config = {}) {
         const group = new THREE.Group();
 
@@ -6660,6 +6909,98 @@ ${errMsg}`);
           const placket = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.4, 1.34), goldMat);
           placket.position.set(0, 0.45, 0);
           torsoGroup.add(placket);
+        }
+
+        // --- TUNTASIA: SERAGAM SEKOLAH (Kota Sekolah) ---
+        const uni = itemAtasan && itemAtasan.uniform ? itemAtasan.uniform : null;
+        if (uni) {
+          const mat = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r === undefined ? 0.55 : r });
+          if (uni.blazer !== undefined) {
+            // Jas almamater: kemeja putih di tengah + kerah jas
+            const shirt = new THREE.Mesh(new THREE.BoxGeometry(0.78, 2.4, 0.06), mat(uni.blazer));
+            shirt.position.set(0, 0.02, 0.665);
+            torsoGroup.add(shirt);
+            [-1, 1].forEach(sd => {
+              const lapel = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.5, 0.08), mat(darkenColor(colorAtasan, 0.75)));
+              lapel.position.set(sd * 0.48, 0.45, 0.69); lapel.rotation.z = sd * 0.22;
+              torsoGroup.add(lapel);
+            });
+          } else {
+            // Kerah kemeja (dua segitiga) + kancing
+            [-1, 1].forEach(sd => {
+              const flap = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.36, 0.08), mat(uni.collar !== undefined ? uni.collar : 0xFFFFFF, 0.5));
+              flap.position.set(sd * 0.3, 1.08, 0.66); flap.rotation.z = sd * -0.45;
+              torsoGroup.add(flap);
+            });
+            if (uni.sport === undefined) {
+              const btnMat = mat(0xE5E7EB, 0.4);
+              [0.55, 0.05, -0.45].forEach(y => {
+                const bt = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), btnMat);
+                bt.position.set(0, y, 0.68);
+                torsoGroup.add(bt);
+              });
+            }
+          }
+          if (uni.tie !== undefined) {
+            const tieMat = mat(uni.tie, 0.45);
+            const knot = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.2, 0.1), tieMat);
+            knot.position.set(0, 0.92, 0.7);
+            const tieBody = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.05, 0.06), tieMat);
+            tieBody.position.set(0, 0.32, 0.7);
+            const tieTip = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.28, 4), tieMat);
+            tieTip.position.set(0, -0.32, 0.7); tieTip.rotation.set(Math.PI, Math.PI / 4, 0); tieTip.scale.set(1, 1, 0.35);
+            torsoGroup.add(knot, tieBody, tieTip);
+          }
+          if (uni.badge !== undefined) {
+            // Badge OSIS / logo sekolah di saku kiri
+            const pocket = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.5, 0.05), mat(darkenColor(colorAtasan, 0.94)));
+            pocket.position.set(-0.6, 0.45, 0.68);
+            const logo = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.04, 12), mat(uni.badge, 0.4));
+            logo.rotation.x = Math.PI / 2; logo.position.set(-0.6, 0.5, 0.72);
+            torsoGroup.add(pocket, logo);
+          }
+          if (uni.pocket !== undefined) {
+            const pm = mat(uni.pocket);
+            [-0.58, 0.58].forEach(x => {
+              const pk = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.05), pm);
+              pk.position.set(x, 0.35, 0.68);
+              const flp = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.14, 0.07), pm);
+              flp.position.set(x, 0.64, 0.7);
+              torsoGroup.add(pk, flp);
+            });
+          }
+          if (uni.scarf) {
+            // Hasduk merah-putih pramuka
+            const red = mat(0xDC2626, 0.6), white = mat(0xFFFFFF, 0.6);
+            const back = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.3, 0.1), red);
+            back.position.set(0, 1.08, -0.66);
+            const fold = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.9, 3), red);
+            fold.position.set(0, 0.62, 0.7); fold.rotation.set(Math.PI, 0, 0); fold.scale.set(1, 1, 0.25);
+            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.1, 0.06), white);
+            stripe.position.set(0, 1.0, 0.72);
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.045, 6, 12), mat(0x6B4F2A, 0.6));
+            ring.position.set(0, 0.86, 0.75);
+            torsoGroup.add(back, fold, stripe, ring);
+          }
+          if (uni.batik !== undefined) {
+            const bm = mat(uni.batik, 0.45);
+            for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+              const dot = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.04), bm);
+              dot.position.set(-0.68 + c * 0.68, 0.75 - r * 0.55, 0.67); dot.rotation.z = Math.PI / 4;
+              torsoGroup.add(dot);
+            }
+          }
+          if (uni.sport !== undefined) {
+            const sm = mat(uni.sport, 0.5);
+            [-1.02, 1.02].forEach(x => {
+              const st = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.4, 1.34), sm);
+              st.position.set(x, 0, 0);
+              torsoGroup.add(st);
+            });
+            const chest = new THREE.Mesh(new THREE.BoxGeometry(2.14, 0.16, 1.34), sm);
+            chest.position.y = 0.55;
+            torsoGroup.add(chest);
+          }
         }
 
         // --- OFFICIAL CHARACTER GARMENT STYLES (Raja / Pangeran / Kesatria / Putri) ---
@@ -6740,7 +7081,7 @@ ${errMsg}`);
           }
 
           // Golden hem trim at bottom of tunic/skirt
-          const hemTrim = new THREE.Mesh(new THREE.CylinderGeometry(1.37, 1.38, 0.12, 14), isOfficialLong ? trimMat : goldMat);
+          const hemTrim = new THREE.Mesh(new THREE.CylinderGeometry(1.37, 1.38, 0.12, 14), isOfficialLong ? trimMat : (uni ? new THREE.MeshStandardMaterial({ color: darkenColor(colorBawahan, 0.7), roughness: 0.6 }) : goldMat));
           hemTrim.position.y = isOfficialLong ? -2.1 : -2.22;
           hemTrim.scale.set(1.0, 1.0, 0.72);
           torsoGroup.add(hemTrim);
@@ -6752,20 +7093,47 @@ ${errMsg}`);
         torsoGroup.add(neckMesh);
 
         const collarGeo = new THREE.CylinderGeometry(0.62, 0.68, 0.32, 12);
-        const collarMesh = new THREE.Mesh(collarGeo, goldMat);
+        const collarMesh = new THREE.Mesh(collarGeo, uni ? new THREE.MeshStandardMaterial({ color: uni.collar !== undefined ? uni.collar : colorAtasan, roughness: 0.55 }) : goldMat);
         collarMesh.position.y = 1.22;
         torsoGroup.add(collarMesh);
 
         // Waist Belt with Ornate Buckle
         const beltGeo = new THREE.BoxGeometry(2.16, 0.32, 1.36);
-        const beltMesh = new THREE.Mesh(beltGeo, goldMat);
+        const beltMesh = new THREE.Mesh(beltGeo, uni ? new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.5 }) : goldMat);
         beltMesh.position.y = -1.05;
-        const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.42, 1.42), new THREE.MeshStandardMaterial({ color: 0xfef08a, metalness: 0.9, roughness: 0.15 }));
+        const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.42, 1.42), new THREE.MeshStandardMaterial({ color: uni ? 0xCBD5E1 : 0xfef08a, metalness: 0.9, roughness: 0.15 }));
         buckle.position.y = -1.05;
         torsoGroup.add(beltMesh, buckle);
 
         // Aksesori on Torso
-        if (equipped.aksesori === "acc_selempang") {
+        const accStyle = itemAcc && itemAcc.accStyle;
+        if (accStyle) {
+          const accMat = new THREE.MeshStandardMaterial({ color: itemAcc.color || 0xF5C542, metalness: accStyle === "medal" ? 0.85 : 0.2, roughness: 0.3 });
+          if (accStyle === "pin") {
+            const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.08, 6), accMat);
+            pin.rotation.x = Math.PI / 2; pin.position.set(0.6, 0.62, 0.72);
+            torsoGroup.add(pin);
+          } else if (accStyle === "nametag") {
+            const tag = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.2, 0.05), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 }));
+            tag.position.set(0.58, 0.62, 0.7);
+            const txt = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.06, 0.06), accMat);
+            txt.position.set(0.58, 0.62, 0.72);
+            torsoGroup.add(tag, txt);
+          } else if (accStyle === "sash") {
+            const sash = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.34, 1.42), accMat);
+            sash.rotation.z = Math.PI / 4;
+            torsoGroup.add(sash);
+          } else if (accStyle === "medal") {
+            const ribMat = new THREE.MeshStandardMaterial({ color: itemAcc.ribbon || 0xDC2626, roughness: 0.6 });
+            const ribL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.62, 0.05), ribMat);
+            ribL.position.set(-0.12, 0.62, 0.7); ribL.rotation.z = 0.3;
+            const ribR = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.62, 0.05), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.6 }));
+            ribR.position.set(0.12, 0.62, 0.7); ribR.rotation.z = -0.3;
+            const medal = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.08, 18), accMat);
+            medal.rotation.x = Math.PI / 2; medal.position.set(0, 0.22, 0.74);
+            torsoGroup.add(ribL, ribR, medal);
+          }
+        } else if (equipped.aksesori === "acc_selempang") {
           const sashGeo = new THREE.BoxGeometry(2.26, 0.36, 1.42);
           const sash = new THREE.Mesh(sashGeo, goldMat);
           sash.rotation.z = Math.PI / 4;
@@ -6797,7 +7165,25 @@ ${errMsg}`);
         }
 
         // Back / Side Gear: Tas / Ransel / Selempang / Tabung
-        if (equipped.tas === "bag_ransel") {
+        if (itemTas && itemTas.bagStyle === "backpack") {
+          const bagGroup = new THREE.Group();
+          bagGroup.position.set(0, 0.1, -0.88);
+          const bagBody = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.85, 0.68), new THREE.MeshStandardMaterial({ color: itemTas.color || 0x2563EB, roughness: 0.6 }));
+          bagBody.castShadow = true;
+          const flapMat = new THREE.MeshStandardMaterial({ color: itemTas.flap || darkenColor(itemTas.color || 0x2563EB, 0.7), roughness: 0.6 });
+          const bagFlap = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.55, 0.72), flapMat);
+          bagFlap.position.y = 0.68;
+          const frontPocket = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.7, 0.2), flapMat);
+          frontPocket.position.set(0, -0.35, -0.42);
+          bagGroup.add(bagBody, bagFlap, frontPocket);
+          const strapMat = new THREE.MeshStandardMaterial({ color: 0x1F2937, roughness: 0.6 });
+          [-0.55, 0.55].forEach(x => {
+            const strap = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.9, 0.08), strapMat);
+            strap.position.set(x, 0.1, 0.7);
+            torsoGroup.add(strap);
+          });
+          torsoGroup.add(bagGroup);
+        } else if (equipped.tas === "bag_ransel") {
           const bagGroup = new THREE.Group();
           bagGroup.position.set(0, 0.1, -0.88);
           const bagBody = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.85, 0.68), new THREE.MeshStandardMaterial({ color: 0x155E63, roughness: 0.6 }));
@@ -6981,7 +7367,48 @@ ${errMsg}`);
             const peciColor = itemPeci ? itemPeci.color : 0x18181b;
             const peciMat = new THREE.MeshStandardMaterial({ color: peciColor, roughness: 0.5 });
 
-            if (equipped.topi_peci === "head_sorban_arab") {
+            const hatStyle = itemPeci && itemPeci.hatStyle;
+            if (hatStyle) {
+              const embMat = new THREE.MeshStandardMaterial({ color: (itemPeci && itemPeci.emblemColor) || 0xF5C542, metalness: 0.7, roughness: 0.25 });
+              if (hatStyle === "cap") {
+                const crown = new THREE.Mesh(new THREE.SphereGeometry(0.95, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), peciMat);
+                crown.position.y = 0.62; crown.scale.set(1, 0.72, 1);
+                crown.castShadow = true;
+                const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.08, 16, 1, false, -Math.PI / 2, Math.PI), peciMat);
+                brim.position.set(0, 0.66, 0.78); brim.scale.set(1.25, 1, 1);
+                const emb = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.05, 10), embMat);
+                emb.rotation.x = Math.PI / 2; emb.position.set(0, 0.95, 0.83);
+                headGroup.add(crown, brim, emb);
+              } else if (hatStyle === "beret") {
+                const beret = new THREE.Mesh(new THREE.SphereGeometry(0.98, 16, 10), peciMat);
+                beret.position.set(0.12, 0.88, -0.05); beret.scale.set(1.05, 0.34, 1.0); beret.rotation.z = -0.18;
+                beret.castShadow = true;
+                const band = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.06, 6, 20), peciMat);
+                band.rotation.x = Math.PI / 2; band.position.y = 0.72;
+                const emb = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 8), embMat);
+                emb.rotation.x = Math.PI / 2; emb.rotation.z = 0.3; emb.position.set(-0.45, 0.88, 0.75);
+                headGroup.add(beret, band, emb);
+              } else if (hatStyle === "toga") {
+                const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.92, 0.5, 14), peciMat);
+                cap.position.y = 0.88;
+                const board = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.1, 2.0), peciMat);
+                board.position.y = 1.16; board.rotation.y = Math.PI / 4;
+                board.castShadow = true;
+                const btn = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), embMat);
+                btn.position.y = 1.24;
+                const tassel = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.95), embMat);
+                tassel.position.set(0.32, 1.22, 0.42); tassel.rotation.y = -0.6;
+                const tasselEnd = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, 0.5, 8), embMat);
+                tasselEnd.position.set(0.62, 0.95, 0.82);
+                headGroup.add(cap, board, btn, tassel, tasselEnd);
+              }
+              // Rambut di bawah topi tetap terlihat di samping & belakang
+              if (equipped.rambut !== "hair_none") {
+                const fringe = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.22, 0.36), hairMat);
+                fringe.position.set(0, 0.5, 0.66);
+                headGroup.add(fringe);
+              }
+            } else if (equipped.topi_peci === "head_sorban_arab") {
               // Authentic Arabian Ghutra & Double Black Agal Cord
               const ghutraCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 1.02, 0.82, 12), peciMat);
               ghutraCrown.position.y = 0.82;
@@ -7066,7 +7493,9 @@ ${errMsg}`);
 
         // --- 3. ARTICULATED ARMS WITH CUFFS & ROUNDED HANDS ---
         const armMat = new THREE.MeshStandardMaterial({ color: colorAtasan, roughness: 0.55 });
-        const cuffMat = new THREE.MeshStandardMaterial({ color: 0xD5A94F, metalness: 0.65, roughness: 0.3 });
+        const cuffMat = uni
+          ? new THREE.MeshStandardMaterial({ color: darkenColor(colorAtasan, 0.88), roughness: 0.55 })
+          : new THREE.MeshStandardMaterial({ color: 0xD5A94F, metalness: 0.65, roughness: 0.3 });
 
         function buildSingleArm(isRight) {
           const pivot = new THREE.Group();
@@ -7356,6 +7785,11 @@ ${errMsg}`);
 
       let sunLightRef = null;
 
+      // Tuntasia: dunia aktif (dibaca sekali saat dunia 3D dibangun)
+      const WORLD_ID = (typeof QBWorld !== "undefined") ? QBWorld.currentId() : "qurani";
+      const IS_SEKOLAH = WORLD_ID === "sekolah";
+      let flagCloth = null;
+
       function init() {
         const canvas = document.getElementById("threeCanvas");
         
@@ -7519,14 +7953,14 @@ ${errMsg}`);
         fillLight.position.set(-65, 85, -65);
         scene.add(fillLight);
 
-        // 5. Build Comprehensive City Environment
+        // 5. Build Comprehensive City Environment (tata letak sama, wujud mengikuti dunia)
         buildArabianSkyAndHorizon();
         buildGroundPlazaAndRoads();
-        buildGrandMosque();
+        if (IS_SEKOLAH) buildMainSchool(); else buildGrandMosque();
         build5Academies();
-        buildPlazaFountain();
-        buildArabianHouses();
-        buildTraditionalBazaar();
+        if (IS_SEKOLAH) buildFlagPlaza(); else buildPlazaFountain();
+        if (IS_SEKOLAH) buildModernHouses(); else buildArabianHouses();
+        if (IS_SEKOLAH) buildSchoolCanteen(); else buildTraditionalBazaar();
         buildPerimeterAndTrees();
         buildStreetLamps();
         try { buildCityGateAndDecor(); } catch (decorErr) { console.warn("QURABLOX: decor build notice", decorErr); }
@@ -7628,7 +8062,7 @@ ${errMsg}`);
           grad.addColorStop(0.32, "#5cb0ee");
           grad.addColorStop(0.6, "#a8dcfb");
           grad.addColorStop(0.8, "#e3f5ff");
-          grad.addColorStop(1.0, "#f6e8cc");
+          grad.addColorStop(1.0, IS_SEKOLAH ? "#e6f4ea" : "#f6e8cc");
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
         });
@@ -7674,6 +8108,7 @@ ${errMsg}`);
         }
         scene.add(cloudsGroup);
 
+        if (IS_SEKOLAH) { buildSchoolHorizon(); return; }
         // Distant desert dunes outside the city boundary
         const duneMat = new THREE.MeshStandardMaterial({ color: 0xe2c79a, roughness: 0.95 });
         for (let i = 0; i < 16; i++) {
@@ -7710,20 +8145,35 @@ ${errMsg}`);
             ctx.fillStyle = "#56606f"; ctx.fillRect(0, 0, w, h);
             speckle(ctx, w, h, 700, ["rgba(30,36,46,0.45)", "rgba(140,150,165,0.35)"], 0.5, 1.3);
           }, 30, 2),
+          field: makeCanvasTexture(256, 256, (ctx, w, h) => {
+            ctx.fillStyle = "#7dbb6f"; ctx.fillRect(0, 0, w, h);
+            for (let i = 0; i < 1600; i++) {
+              ctx.strokeStyle = (i % 3 === 0) ? "rgba(52,120,60,0.4)" : (i % 3 === 1 ? "rgba(170,220,140,0.35)" : "rgba(96,160,90,0.35)");
+              const x = Math.random() * w, y = Math.random() * h;
+              ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (Math.random() - 0.5) * 3, y - 3 - Math.random() * 4); ctx.stroke();
+            }
+          }, 48, 48),
           paverNS: makeCanvasTexture(64, 64, (ctx, w, h) => {
-            ctx.fillStyle = "#ecd6ae"; ctx.fillRect(0, 0, w, h);
-            ctx.strokeStyle = "#c9ab7d"; ctx.lineWidth = 2;
+            ctx.fillStyle = IS_SEKOLAH ? "#d9dee5" : "#ecd6ae"; ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = IS_SEKOLAH ? "#aab3bf" : "#c9ab7d"; ctx.lineWidth = 2;
             ctx.strokeRect(1, 1, w - 2, h / 2 - 2); ctx.strokeRect(1, h / 2 + 1, w / 2 - 2, h / 2 - 2); ctx.strokeRect(w / 2 + 1, h / 2 + 1, w / 2 - 2, h / 2 - 2);
           }, 1, 70),
           paverEW: makeCanvasTexture(64, 64, (ctx, w, h) => {
-            ctx.fillStyle = "#ecd6ae"; ctx.fillRect(0, 0, w, h);
-            ctx.strokeStyle = "#c9ab7d"; ctx.lineWidth = 2;
+            ctx.fillStyle = IS_SEKOLAH ? "#d9dee5" : "#ecd6ae"; ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = IS_SEKOLAH ? "#aab3bf" : "#c9ab7d"; ctx.lineWidth = 2;
             ctx.strokeRect(1, 1, w / 2 - 2, h - 2); ctx.strokeRect(w / 2 + 1, 1, w / 2 - 2, h / 2 - 2); ctx.strokeRect(w / 2 + 1, h / 2 + 1, w / 2 - 2, h / 2 - 2);
           }, 70, 1),
           plaza: makeCanvasTexture(256, 256, (ctx, w, h) => {
-            ctx.fillStyle = "#f5ecd9"; ctx.fillRect(0, 0, w, h);
+            ctx.fillStyle = IS_SEKOLAH ? "#e8edf3" : "#f5ecd9"; ctx.fillRect(0, 0, w, h);
             const n = 8, s = w / n;
             for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+              if (IS_SEKOLAH) {
+                ctx.fillStyle = ((i + j) % 2 === 0) ? "#eef2f7" : "#dfe5ee";
+                ctx.fillRect(i * s, j * s, s, s);
+                ctx.strokeStyle = "rgba(148,163,184,0.7)"; ctx.lineWidth = 1.2;
+                ctx.strokeRect(i * s + 1, j * s + 1, s - 2, s - 2);
+                continue;
+              }
               ctx.fillStyle = ((i + j) % 2 === 0) ? "#f8f1e2" : "#efe2c8";
               ctx.fillRect(i * s, j * s, s, s);
               ctx.strokeStyle = "rgba(213,169,79,0.55)"; ctx.lineWidth = 1.4;
@@ -7741,6 +8191,32 @@ ${errMsg}`);
         // 1. Grand South City Gate "Bab Al-Madinah" spanning the main boulevard
         const gate = new THREE.Group();
         gate.position.set(0, 0, 84);
+        if (IS_SEKOLAH) {
+          // Gerbang sekolah: dua pilar bata + balok papan nama
+          const brickMat = new THREE.MeshStandardMaterial({ color: 0xB45309, roughness: 0.7 });
+          const capMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.5 });
+          [-11, 11].forEach(x => {
+            const pillar = new THREE.Mesh(new THREE.BoxGeometry(4.4, 14, 4.4), brickMat);
+            pillar.position.set(x, 7, 0);
+            pillar.castShadow = true;
+            const cap = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1, 5.2), capMat);
+            cap.position.set(x, 14.5, 0);
+            const lampTop = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 10), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: 0xFDE68A, emissiveIntensity: 0.6 }));
+            lampTop.position.set(x, 15.6, 0);
+            gate.add(pillar, cap, lampTop);
+          });
+          const beamS = new THREE.Mesh(new THREE.BoxGeometry(18, 2.8, 1.6), new THREE.MeshStandardMaterial({ color: 0x1E3A8A, roughness: 0.5 }));
+          beamS.position.set(0, 12.2, 0);
+          beamS.castShadow = true;
+          gate.add(beamS);
+          const gateTex = makeTextPlaque((typeof QBWorld !== "undefined" ? QBWorld.current().gateText : "KOTA SEKOLAH"), { bg: "#1E3A8A", fg: "#FDE68A", border: "#F8FAFC" });
+          [0.85, -0.85].forEach((zz, i) => {
+            const face = new THREE.Mesh(new THREE.PlaneGeometry(16, 2.4), new THREE.MeshBasicMaterial({ map: gateTex }));
+            face.position.set(0, 12.2, zz);
+            if (i === 1) face.rotation.y = Math.PI;
+            gate.add(face);
+          });
+        } else
         [-11, 11].forEach(x => {
           const plinth = new THREE.Mesh(new THREE.BoxGeometry(5.6, 2, 5.6), ivoryMat);
           plinth.position.set(x, 1, 0);
@@ -7764,14 +8240,14 @@ ${errMsg}`);
         beamTrim.position.set(0, 15.6, 0);
         const arch = new THREE.Mesh(new THREE.TorusGeometry(8.6, 0.55, 8, 32, Math.PI), goldMat);
         arch.position.set(0, 4.3, 0);
-        gate.add(beam, beamTrim, arch);
+        if (!IS_SEKOLAH) gate.add(beam, beamTrim, arch);
         const gateSign = makeCanvasTexture(512, 96, (ctx, w, h) => {
           ctx.fillStyle = "#0b1324"; ctx.fillRect(0, 0, w, h);
           ctx.strokeStyle = "#D5A94F"; ctx.lineWidth = 6; ctx.strokeRect(5, 5, w - 10, h - 10);
           ctx.fillStyle = "#F3E5AB"; ctx.font = "bold 44px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText("QURABLOX CITY", w / 2, h / 2 + 2);
+          ctx.fillText((typeof QBWorld !== "undefined" ? QBWorld.current().gateText : "TUNTASIA"), w / 2, h / 2 + 2);
         });
-        [1.65, -1.65].forEach((zz, i) => {
+        if (!IS_SEKOLAH) [1.65, -1.65].forEach((zz, i) => {
           const face = new THREE.Mesh(new THREE.PlaneGeometry(11, 2.06), new THREE.MeshBasicMaterial({ map: gateSign }));
           face.position.set(0, 14.2, zz);
           if (i === 1) face.rotation.y = Math.PI;
@@ -7808,6 +8284,14 @@ ${errMsg}`);
         let palmCount = 0;
         palmCandidates.forEach((pc, idx) => {
           if (!palmSpotOk(pc[0], pc[1])) return;
+          if (IS_SEKOLAH) {
+            const lt = createLeafyTree(idx);
+            lt.position.set(pc[0], 0, pc[1]);
+            decor.add(lt);
+            registerCircleCollider("Pohon Taman " + idx, pc[0], pc[1], 1.0);
+            palmCount++;
+            return;
+          }
           const tree = new THREE.Group();
           tree.position.set(pc[0], 0, pc[1]);
           const t1 = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.85, 6, 8), trunkMat);
@@ -7836,7 +8320,7 @@ ${errMsg}`);
           speckle(ctx, w, h, 160, ["#f472b6", "#fde047", "#ffffff", "#c084fc", "#fb923c"], 2, 4.5);
         });
         const flowerMat = new THREE.MeshStandardMaterial({ map: flowerTex, transparent: true, roughness: 0.8 });
-        const rimMat = new THREE.MeshStandardMaterial({ color: 0xF2E8D5, roughness: 0.6 });
+        const rimMat = new THREE.MeshStandardMaterial({ color: IS_SEKOLAH ? 0xE2E8F0 : 0xF2E8D5, roughness: 0.6 });
         [[-45, -35], [45, -35], [-55, 25], [55, 25]].forEach(lc => {
           [[-13, -13], [13, -13], [-13, 13], [13, 13]].forEach(off => {
             const x = lc[0] + off[0], z = lc[1] + off[1];
@@ -7853,7 +8337,7 @@ ${errMsg}`);
 
         // 4. Festive bazaar string lights (bunting) above the market lane
         const bulbGeo = new THREE.SphereGeometry(0.16, 8, 6);
-        const bulbMats = [0xfde047, 0x6ee7b7, 0xf9a8d4, 0x93c5fd].map(c => new THREE.MeshBasicMaterial({ color: c }));
+        const bulbMats = (IS_SEKOLAH ? [0xDC2626, 0xFFFFFF] : [0xfde047, 0x6ee7b7, 0xf9a8d4, 0x93c5fd]).map(c => new THREE.MeshBasicMaterial({ color: c }));
         for (let i = 0; i <= 28; i++) {
           const x = -14 + i;
           const sag = Math.sin((i / 28) * Math.PI) * 0.9;
@@ -7927,7 +8411,7 @@ ${errMsg}`);
         const gtex = makeGroundTextures();
         // 1. Base Natural Desert Sand Terrain (textured)
         const groundGeo = new THREE.PlaneGeometry(480, 480);
-        const groundMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: gtex.sand, roughness: 0.92 });
+        const groundMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: IS_SEKOLAH ? gtex.field : gtex.sand, roughness: 0.92 });
         const ground = new THREE.Mesh(groundGeo, groundMat);
         ground.rotation.x = -Math.PI / 2;
         ground.receiveShadow = true;
@@ -7935,7 +8419,7 @@ ${errMsg}`);
 
         // 2. Natural Green Garden Lawns in the 4 City Quadrants (#6E9C76)
         const lawnMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: gtex.grass, roughness: 0.88 });
-        const stoneBorderMat = new THREE.MeshStandardMaterial({ color: 0xEDE3D0, roughness: 0.7 });
+        const stoneBorderMat = new THREE.MeshStandardMaterial({ color: IS_SEKOLAH ? 0xCBD5E1 : 0xEDE3D0, roughness: 0.7 });
         [
           [-45, -35, 36, 36],
           [45, -35, 36, 36],
@@ -7953,7 +8437,7 @@ ${errMsg}`);
         const roadMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: gtex.road, roughness: 0.82 });
         const roadMatEW = new THREE.MeshStandardMaterial({ color: 0xffffff, map: gtex.roadEW, roughness: 0.82 });
         const lineMat = new THREE.MeshStandardMaterial({ color: 0xEDE3D0, roughness: 0.5 });
-        const edgeLineMat = new THREE.MeshStandardMaterial({ color: 0xD5A94F, roughness: 0.6 });
+        const edgeLineMat = new THREE.MeshStandardMaterial({ color: IS_SEKOLAH ? 0xF8FAFC : 0xD5A94F, roughness: 0.6 });
 
         // North-South Main Boulevard (width 12, length 190)
         const nsRoad = new THREE.Mesh(new THREE.PlaneGeometry(12, 190), roadMat);
@@ -8047,10 +8531,10 @@ ${errMsg}`);
         scene.add(plaza);
 
         // Inner Emerald & Gold Islamic Geometric Star Rings
-        const outerRing = new THREE.Mesh(new THREE.RingGeometry(18, 22.5, 24), new THREE.MeshStandardMaterial({ color: 0x247B69, roughness: 0.5 }));
+        const outerRing = new THREE.Mesh(new THREE.RingGeometry(18, 22.5, IS_SEKOLAH ? 48 : 24), new THREE.MeshStandardMaterial({ color: IS_SEKOLAH ? 0x3B82F6 : 0x247B69, roughness: 0.5 }));
         outerRing.rotation.x = -Math.PI / 2;
         outerRing.position.y = 0.38;
-        const innerRing = new THREE.Mesh(new THREE.RingGeometry(11.2, 14.5, 16), new THREE.MeshStandardMaterial({ color: 0xD5A94F, roughness: 0.4 }));
+        const innerRing = new THREE.Mesh(new THREE.RingGeometry(11.2, 14.5, IS_SEKOLAH ? 48 : 16), new THREE.MeshStandardMaterial({ color: IS_SEKOLAH ? 0xF8FAFC : 0xD5A94F, roughness: 0.4 }));
         innerRing.rotation.x = -Math.PI / 2;
         innerRing.position.y = 0.39;
         scene.add(outerRing, innerRing);
@@ -8215,8 +8699,8 @@ ${errMsg}`);
       function getAcademyMats() {
         if (sharedAcademyMats) return sharedAcademyMats;
         sharedAcademyMats = {
-          gold: new THREE.MeshStandardMaterial({ color: 0xD5A94F, metalness: 0.75, roughness: 0.25 }),
-          ivory: new THREE.MeshStandardMaterial({ color: 0xEDE3D0, roughness: 0.55 }),
+          gold: IS_SEKOLAH ? new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.35, roughness: 0.35 }) : new THREE.MeshStandardMaterial({ color: 0xD5A94F, metalness: 0.75, roughness: 0.25 }),
+          ivory: new THREE.MeshStandardMaterial({ color: IS_SEKOLAH ? 0xCBD5E1 : 0xEDE3D0, roughness: 0.55 }),
           glass: new THREE.MeshStandardMaterial({ color: 0x1e3a5f, emissive: 0x0e7490, emissiveIntensity: 0.28, roughness: 0.25, metalness: 0.3 }),
           door: new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.6 })
         };
@@ -8228,7 +8712,84 @@ ${errMsg}`);
         return (r << 16) | (g << 8) | b;
       }
 
-      const STYLE_BASE_COLORS = { academy: 0xEDE3D0, hall: 0xD9BE96, castle: 0x155E63, tower: 0x101D38, museum: 0xB96F4C };
+      const STYLE_BASE_COLORS = IS_SEKOLAH
+        ? { academy: 0xF8FAFC, hall: 0xFEF3C7, castle: 0xE0F2FE, tower: 0x1E293B, museum: 0xF1F5F9 }
+        : { academy: 0xEDE3D0, hall: 0xD9BE96, castle: 0x155E63, tower: 0x101D38, museum: 0xB96F4C };
+
+      // Kota Sekolah: jendela persegi modern (pengganti jendela lengkung)
+      function addRectWindow(group, x, y, z, rotY, mats) {
+        const w = new THREE.Group();
+        w.position.set(x, y, z);
+        w.rotation.y = rotY;
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(2.3, 2.6, 0.16), mats.gold);
+        const glass = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.3, 0.2), mats.glass);
+        const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.3, 0.24), mats.gold);
+        w.add(frame, glass, mullion);
+        group.add(w);
+      }
+
+      // Kota Sekolah: siluet gedung modern per gaya (Gedung Kelas, Aula, Perpustakaan)
+      function buildModernSilhouette(group, style, accent, mats) {
+        const accentMat = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.45 });
+        const whiteMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.5 });
+        if (style === "academy") {
+          // Gedung kelas 2 lantai: atap datar, pita warna mapel, deretan jendela, tandon air
+          const slab = new THREE.Mesh(new THREE.BoxGeometry(18.2, 0.8, 18.2), accentMat);
+          slab.position.y = 13.6;
+          const floorBand = new THREE.Mesh(new THREE.BoxGeometry(17.3, 0.5, 17.3), accentMat);
+          floorBand.position.y = 6.6;
+          group.add(slab, floorBand);
+          [-6.0, 6.0].forEach(x => {
+            [3.6, 9.8].forEach(y => addRectWindow(group, x, y, 8.58, 0, mats));
+          });
+          const tank = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 2.2, 14), new THREE.MeshStandardMaterial({ color: 0x60A5FA, roughness: 0.4 }));
+          tank.position.set(-5, 15.1, -4);
+          const tankLeg = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.8, 2.2), whiteMat);
+          tankLeg.position.set(-5, 14.2, -4);
+          group.add(tank, tankLeg);
+        } else if (style === "hall") {
+          // Aula dengan atap pelana berwarna mapel
+          const roof = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 10.6, 5.2, 4, 1), accentMat);
+          roof.rotation.y = Math.PI / 4;
+          roof.position.y = 15.9;
+          roof.scale.set(1, 1, 1);
+          roof.castShadow = true;
+          const eave = new THREE.Mesh(new THREE.BoxGeometry(18.4, 0.5, 18.4), whiteMat);
+          eave.position.y = 13.4;
+          group.add(roof, eave);
+          [-5.8, 5.8].forEach(x => addRectWindow(group, x, 6.8, 8.58, 0, mats));
+          const canopy = new THREE.Mesh(new THREE.BoxGeometry(8.0, 0.35, 3.0), accentMat);
+          canopy.position.set(0, 9.0, 9.9);
+          group.add(canopy);
+        } else {
+          // Perpustakaan: serambi bertiang putih + atap datar bertingkat
+          [-6.4, -2.2, 2.2, 6.4].forEach(x => {
+            const col = new THREE.Mesh(new THREE.BoxGeometry(0.9, 12.4, 0.9), whiteMat);
+            col.position.set(x, 6.6, 9.0);
+            col.castShadow = true;
+            group.add(col);
+          });
+          const roof1 = new THREE.Mesh(new THREE.BoxGeometry(18.6, 0.9, 19.4), accentMat);
+          roof1.position.set(0, 13.4, 0.4);
+          const roof2 = new THREE.Mesh(new THREE.BoxGeometry(11, 2.4, 11), whiteMat);
+          roof2.position.y = 15.0;
+          const roof3 = new THREE.Mesh(new THREE.BoxGeometry(11.6, 0.6, 11.6), accentMat);
+          roof3.position.y = 16.4;
+          group.add(roof1, roof2, roof3);
+          // Ikon buku di atap
+          const book = new THREE.Group();
+          book.position.set(0, 18.2, 0);
+          const pgMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.6 });
+          [-1, 1].forEach(sd => {
+            const pg = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 2.0), pgMat);
+            pg.position.x = sd * 0.75; pg.rotation.z = sd * -0.25;
+            book.add(pg);
+          });
+          const spine = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 2.1), accentMat);
+          book.add(spine);
+          group.add(book);
+        }
+      }
 
       function addArchWindow(group, x, y, z, rotY, mats) {
         const w = new THREE.Group();
@@ -8263,11 +8824,13 @@ ${errMsg}`);
         const base = new THREE.Mesh(new THREE.BoxGeometry(17.3, 0.45, 17.3), mats.gold);
         base.position.y = 1.0;
         group.add(base);
+        const winFn = IS_SEKOLAH ? addRectWindow : addArchWindow;
         [-3.6, 3.6].forEach(zz => {
-          addArchWindow(group, -8.58, 6.6, zz, -Math.PI / 2, mats);
-          addArchWindow(group, 8.58, 6.6, zz, Math.PI / 2, mats);
+          winFn(group, -8.58, 6.6, zz, -Math.PI / 2, mats);
+          winFn(group, 8.58, 6.6, zz, Math.PI / 2, mats);
         });
-        [-4.2, 4.2].forEach(xx => addArchWindow(group, xx, 6.6, -8.58, Math.PI, mats));
+        [-4.2, 4.2].forEach(xx => winFn(group, xx, 6.6, -8.58, Math.PI, mats));
+        if (IS_SEKOLAH) return;
         if (style === "academy") addCrescentFinial(group, 25.2, 0, mats);
         else if (style === "hall") addCrescentFinial(group, 23.4, 0, mats);
         else if (style === "museum") addCrescentFinial(group, 22.8, -0.8, mats);
@@ -8303,7 +8866,9 @@ ${errMsg}`);
         group.add(buildingMesh);
 
         // --- 2. DISTINCT ARCHITECTURAL SILHOUETTE PER STYLE ---
-        if (style === "academy") {
+        if (IS_SEKOLAH && (style === "academy" || style === "hall" || style === "castle")) {
+          buildModernSilhouette(group, style, accent, mats);
+        } else if (style === "academy") {
           const emMat = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.4 });
           [-3.4, 3.4].forEach(xOff => {
             const col = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.78, 9.0, 12), emMat);
@@ -8422,8 +8987,8 @@ ${errMsg}`);
         doorFrame.position.set(0, 4.1, 8.55);
         const door = new THREE.Mesh(new THREE.BoxGeometry(4.2, 7.6, 1.2), mats.door);
         door.position.set(0, 3.8, 8.6);
-        const doorArch = new THREE.Mesh(new THREE.CircleGeometry(2.1, 20, 0, Math.PI), goldMat);
-        doorArch.position.set(0, 8.0, 9.12);
+        const doorArch = IS_SEKOLAH ? new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.5, 0.4), goldMat) : new THREE.Mesh(new THREE.CircleGeometry(2.1, 20, 0, Math.PI), goldMat);
+        doorArch.position.set(0, IS_SEKOLAH ? 8.45 : 8.0, 9.12);
         group.add(stepMesh, doorFrame, door, doorArch);
 
         // --- 4. PROMINENT LEGIBLE 3D SIGNBOARD ---
@@ -8482,6 +9047,284 @@ ${errMsg}`);
           meta.collider.name = getBuildingDisplayName(b) || b.name;
           updateBuildingSignboard(b);
         });
+      }
+
+      // =====================================================================
+      // TUNTASIA — DUNIA KOTA SEKOLAH
+      // Memakai koordinat & collider yang sama dengan Kota Qurani agar gedung,
+      // warga, buku, ornamen, minimap, dan misi tetap sejalan.
+      // =====================================================================
+      function buildSchoolHorizon() {
+        // Bukit hijau di kejauhan
+        const hillMats = [0x6aa55e, 0x5c9a52, 0x7bb86b].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 }));
+        for (let i = 0; i < 18; i++) {
+          const angle = (i * Math.PI * 2) / 18 + 0.1;
+          const dist = 225 + (i % 3) * 16;
+          const r = 40 + (i % 4) * 10;
+          const hill = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), hillMats[i % 3]);
+          hill.position.set(Math.sin(angle) * dist, -2, Math.cos(angle) * dist);
+          hill.scale.set(1, 0.45 + (i % 3) * 0.1, 1);
+          scene.add(hill);
+        }
+      }
+
+      function makeTextPlaque(text, opts) {
+        const o = Object.assign({ w: 512, h: 96, bg: "#1E3A8A", fg: "#ffffff", border: "#F8FAFC", font: "bold 44px sans-serif" }, opts || {});
+        return makeCanvasTexture(o.w, o.h, (ctx, w, h) => {
+          ctx.fillStyle = o.bg; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = o.border; ctx.lineWidth = 6; ctx.strokeRect(5, 5, w - 10, h - 10);
+          ctx.fillStyle = o.fg; ctx.font = o.font; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          let size = parseInt(o.font.match(/(\d+)px/)[1], 10);
+          while (ctx.measureText(text).width > w - 40 && size > 14) { size -= 2; ctx.font = o.font.replace(/\d+px/, size + "px"); }
+          ctx.fillText(text, w / 2, h / 2 + 2);
+        });
+      }
+
+      function buildMainSchool() {
+        // Gedung Sekolah Utama di cakrawala utara (x=0, z=-105) — tapak sama dengan masjid
+        const school = new THREE.Group();
+        school.position.set(0, 0, -105);
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.6 });
+        const accentMat = new THREE.MeshStandardMaterial({ color: 0x2563EB, roughness: 0.45 });
+        const roofMat = new THREE.MeshStandardMaterial({ color: 0xC2410C, roughness: 0.6 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, emissive: 0x0e7490, emissiveIntensity: 0.25, roughness: 0.25, metalness: 0.3 });
+        const trimMat = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.5 });
+
+        // Badan utama 3 lantai
+        const body = new THREE.Mesh(new THREE.BoxGeometry(42, 21, 26), wallMat);
+        body.position.set(0, 10.5, -3);
+        body.castShadow = true; body.receiveShadow = true;
+        school.add(body);
+        // Pita antar lantai
+        [7, 14].forEach(y => {
+          const band = new THREE.Mesh(new THREE.BoxGeometry(42.4, 0.6, 26.4), accentMat);
+          band.position.set(0, y, -3);
+          school.add(band);
+        });
+        // Atap genteng limas
+        const roof = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 31, 9, 4, 1), roofMat);
+        roof.rotation.y = Math.PI / 4;
+        roof.position.set(0, 25.5, -3);
+        roof.scale.set(1, 1, 0.64);
+        roof.castShadow = true;
+        school.add(roof);
+        // Jendela tiap lantai (fasad selatan)
+        for (let f = 0; f < 3; f++) {
+          for (let x = -18; x <= 18; x += 4.5) {
+            if (Math.abs(x) < 6) continue;
+            const win = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.0, 0.3), glassMat);
+            win.position.set(x, 3.6 + f * 7, 10.1);
+            const sill = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.25, 0.5), trimMat);
+            sill.position.set(x, 2.0 + f * 7, 10.2);
+            school.add(win, sill);
+          }
+        }
+        // Lobi tengah menjorok + kanopi + pintu kaca
+        const lobby = new THREE.Mesh(new THREE.BoxGeometry(12, 22.5, 6), accentMat);
+        lobby.position.set(0, 11.25, 12);
+        lobby.castShadow = true;
+        const door = new THREE.Mesh(new THREE.BoxGeometry(6, 6.5, 0.4), glassMat);
+        door.position.set(0, 3.25, 15.05);
+        const canopy = new THREE.Mesh(new THREE.BoxGeometry(14, 0.6, 5), wallMat);
+        canopy.position.set(0, 7.4, 17);
+        school.add(lobby, door, canopy);
+        [-6, 6].forEach(x => {
+          const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 7.4, 10), trimMat);
+          pillar.position.set(x, 3.7, 19);
+          school.add(pillar);
+        });
+        // Papan nama sekolah
+        const sign = new THREE.Mesh(new THREE.PlaneGeometry(11, 2.1), new THREE.MeshBasicMaterial({ map: makeTextPlaque("SEKOLAH TUNTASIA", { bg: "#0b1324", fg: "#F8FAFC", border: "#60A5FA" }) }));
+        sign.position.set(0, 10.5, 15.06);
+        school.add(sign);
+        // Jam dinding di lobi
+        const clockFace = new THREE.Mesh(new THREE.CircleGeometry(1.6, 24), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+        clockFace.position.set(0, 17.5, 15.06);
+        const handMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
+        const h1 = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.1, 0.05), handMat); h1.position.set(0, 17.9, 15.1);
+        const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.12, 0.05), handMat); h2.position.set(0.35, 17.5, 15.1);
+        school.add(clockFace, h1, h2);
+        // Dua sayap kelas di samping (menjaga tapak 42x32)
+        [-17, 17].forEach(x => {
+          const wing = new THREE.Mesh(new THREE.BoxGeometry(8, 14, 6), wallMat);
+          wing.position.set(x, 7, 13);
+          wing.castShadow = true;
+          const wingRoof = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.8, 6.6), roofMat);
+          wingRoof.position.set(x, 14.4, 13);
+          school.add(wing, wingRoof);
+        });
+        scene.add(school);
+        registerBoxCollider("Gedung Sekolah Utama", 0, -105, 42, 32);
+      }
+
+      function buildFlagPlaza() {
+        // Lapangan upacara: tiang bendera Merah Putih di tengah alun-alun
+        fountainGroup = new THREE.Group();
+        const baseMat = new THREE.MeshStandardMaterial({ color: 0xE2E8F0, roughness: 0.5 });
+        const grassMat = new THREE.MeshStandardMaterial({ color: 0x4f9a5c, roughness: 0.85 });
+        const steelMat = new THREE.MeshStandardMaterial({ color: 0xE5E7EB, metalness: 0.7, roughness: 0.25 });
+        const base1 = new THREE.Mesh(new THREE.CylinderGeometry(9.2, 10, 0.9, 32), baseMat);
+        base1.position.y = 0.45; base1.receiveShadow = true;
+        const garden = new THREE.Mesh(new THREE.CylinderGeometry(7.6, 7.6, 0.3, 32), grassMat);
+        garden.position.y = 1.05;
+        const base2 = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.0, 1.6, 12), baseMat);
+        base2.position.y = 1.7;
+        fountainGroup.add(base1, garden, base2);
+        // Bunga di taman lingkaran
+        const flowerColors = [0xf472b6, 0xfde047, 0xffffff, 0xfb923c];
+        for (let i = 0; i < 18; i++) {
+          const a = (i / 18) * Math.PI * 2;
+          const fl = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), new THREE.MeshStandardMaterial({ color: flowerColors[i % 4], roughness: 0.6 }));
+          fl.position.set(Math.sin(a) * 5.6, 1.35, Math.cos(a) * 5.6);
+          fountainGroup.add(fl);
+        }
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 22, 12), steelMat);
+        pole.position.y = 13.5;
+        pole.castShadow = true;
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 10), new THREE.MeshStandardMaterial({ color: 0xF5C542, metalness: 0.8, roughness: 0.2 }));
+        knob.position.y = 24.7;
+        fountainGroup.add(pole, knob);
+        // Bendera Merah Putih (berkibar lewat animate)
+        const flagTex = makeCanvasTexture(128, 86, (ctx, w, h) => {
+          ctx.fillStyle = "#DC2626"; ctx.fillRect(0, 0, w, h / 2);
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, h / 2, w, h / 2);
+        });
+        const flagGeo = new THREE.PlaneGeometry(6, 4, 12, 4);
+        flagGeo.translate(3, 0, 0);
+        flagCloth = new THREE.Mesh(flagGeo, new THREE.MeshStandardMaterial({ map: flagTex, side: THREE.DoubleSide, roughness: 0.7 }));
+        flagCloth.position.set(0.25, 22.2, 0);
+        flagCloth.castShadow = true;
+        flagCloth.userData.basePos = flagGeo.attributes.position.array.slice();
+        fountainGroup.add(flagCloth);
+        scene.add(fountainGroup);
+        registerCircleCollider("Tiang Bendera Lapangan Upacara", 0, 0, 11.0);
+      }
+
+      function animateFlag(elapsed) {
+        if (!flagCloth) return;
+        const pos = flagCloth.geometry.attributes.position.array;
+        const base = flagCloth.userData.basePos;
+        for (let i = 0; i < pos.length; i += 3) {
+          const x = base[i];
+          pos[i + 2] = Math.sin(x * 1.1 - elapsed * 4.2) * 0.32 * (x / 6);
+        }
+        flagCloth.geometry.attributes.position.needsUpdate = true;
+      }
+
+      function buildModernHouses() {
+        // Rumah warga modern (koordinat & ukuran tapak sama dengan rumah Kota Qurani)
+        const houseCoords = [[-28, -60], [28, -60], [-28, 60], [28, 60], [-75, -15], [-75, 15], [75, -15], [75, 15]];
+        const wallColors = [0xFDE68A, 0xBFDBFE, 0xFBCFE8, 0xBBF7D0, 0xFED7AA, 0xE9D5FF];
+        const roofColors = [0xC2410C, 0x9A3412, 0x7C2D12, 0xB45309];
+        const doorMat = new THREE.MeshStandardMaterial({ color: 0x7c4a1e, roughness: 0.7 });
+        const winMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, emissive: 0x60a5fa, emissiveIntensity: 0.18, roughness: 0.3 });
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.5 });
+        houseCoords.forEach((pos, idx) => {
+          const house = new THREE.Group();
+          house.position.set(pos[0], 0, pos[1]);
+          const hWidth = 14 + (idx % 2) * 4;
+          const hHeight = 8 + (idx % 3) * 2;
+          const hDepth = 14;
+          const wall = new THREE.Mesh(new THREE.BoxGeometry(hWidth, hHeight, hDepth), new THREE.MeshStandardMaterial({ color: wallColors[idx % wallColors.length], roughness: 0.75 }));
+          wall.position.y = hHeight / 2;
+          wall.castShadow = true; wall.receiveShadow = true;
+          house.add(wall);
+          // Atap pelana genteng
+          const roofMat = new THREE.MeshStandardMaterial({ color: roofColors[idx % roofColors.length], roughness: 0.65 });
+          const roofH = 4.5;
+          const roofShape = new THREE.Shape();
+          roofShape.moveTo(-hWidth / 2 - 0.8, 0); roofShape.lineTo(0, roofH); roofShape.lineTo(hWidth / 2 + 0.8, 0); roofShape.lineTo(-hWidth / 2 - 0.8, 0);
+          const roofGeo = new THREE.ExtrudeGeometry(roofShape, { depth: hDepth + 1.2, bevelEnabled: false });
+          roofGeo.translate(0, 0, -(hDepth + 1.2) / 2);
+          const roof = new THREE.Mesh(roofGeo, roofMat);
+          roof.position.y = hHeight;
+          roof.castShadow = true;
+          house.add(roof);
+          const faceDir = (pos[1] < 0) ? 1 : -1;
+          const zFace = (hDepth / 2 + 0.1) * faceDir;
+          const door = new THREE.Mesh(new THREE.BoxGeometry(2.4, 4.2, 0.3), doorMat);
+          door.position.set(0, 2.1, zFace);
+          house.add(door);
+          [-4, 4].forEach(wx => {
+            const fr = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.4, 0.3), frameMat);
+            fr.position.set(wx, 4.4, zFace);
+            const pane = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.0, 0.36), winMat);
+            pane.position.set(wx, 4.4, zFace);
+            house.add(fr, pane);
+          });
+          // Teras kecil
+          const porch = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.3, 1.6), roofMat);
+          porch.position.set(0, 4.7, (hDepth / 2 + 0.8) * faceDir);
+          house.add(porch);
+          scene.add(house);
+          registerBoxCollider("Rumah Warga " + (idx + 1), pos[0], pos[1], hWidth, hDepth);
+        });
+      }
+
+      function buildSchoolCanteen() {
+        // Kantin sekolah: 4 kios dengan koordinat & collider sama seperti kios pasar
+        const canteen = new THREE.Group();
+        canteen.position.set(0, 0, 24);
+        const awningColors = [0xEF4444, 0x3B82F6, 0xF59E0B, 0x10B981];
+        const counterMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.5 });
+        const poleMat = new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.5, roughness: 0.35 });
+        const foodColors = [0xFDE047, 0xF97316, 0x84CC16, 0xF472B6, 0xA16207];
+        const labels = ["NASI", "BAKSO", "JUS", "ROTI"];
+        [-12, -4, 4, 12].forEach((xOffset, i) => {
+          const stall = new THREE.Group();
+          stall.position.set(xOffset, 0, 0);
+          const counter = new THREE.Mesh(new THREE.BoxGeometry(4.5, 1.8, 3.2), counterMat);
+          counter.position.y = 0.9;
+          counter.castShadow = true;
+          const stripe = new THREE.Mesh(new THREE.BoxGeometry(4.55, 0.4, 3.25), new THREE.MeshStandardMaterial({ color: awningColors[i], roughness: 0.5 }));
+          stripe.position.y = 1.4;
+          stall.add(counter, stripe);
+          [-1.3, 0, 1.3].forEach((mx, k) => {
+            const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.08, 12), counterMat);
+            plate.position.set(mx, 1.85, 0.3);
+            const food = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 6), new THREE.MeshStandardMaterial({ color: foodColors[(i + k) % foodColors.length], roughness: 0.7 }));
+            food.position.set(mx, 2.05, 0.3);
+            food.scale.y = 0.6;
+            stall.add(plate, food);
+          });
+          [[-2.0, -1.4], [2.0, -1.4], [-2.0, 1.4], [2.0, 1.4]].forEach(pp => {
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 4.8, 8), poleMat);
+            pole.position.set(pp[0], 2.4, pp[1]);
+            stall.add(pole);
+          });
+          // Atap datar bergaris + papan menu
+          const awning = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.3, 3.8), new THREE.MeshStandardMaterial({ color: awningColors[i], roughness: 0.5 }));
+          awning.position.y = 4.9;
+          awning.castShadow = true;
+          const board = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.8), new THREE.MeshBasicMaterial({ map: makeTextPlaque(labels[i], { w: 256, h: 64, bg: "#ffffff", fg: "#111827", border: "#111827", font: "bold 34px sans-serif" }) }));
+          board.position.set(0, 5.5, 1.95);
+          stall.add(awning, board);
+          canteen.add(stall);
+          registerBoxCollider("Kios Kantin " + (i + 1), xOffset, 24, 4.5, 3.2);
+        });
+        scene.add(canteen);
+      }
+
+      // Pohon rindang (trembesi/mangga) — pengganti pohon kurma di Kota Sekolah
+      const leafyMats = {};
+      function createLeafyTree(idx) {
+        if (!leafyMats.trunk) {
+          leafyMats.trunk = new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.9 });
+          leafyMats.leaves = [0x3f8f46, 0x4ea055, 0x357a3b].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 }));
+        }
+        const tree = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.8, 6, 8), leafyMats.trunk);
+        trunk.position.y = 3;
+        trunk.castShadow = true;
+        tree.add(trunk);
+        const blobs = [[0, 8.2, 0, 3.4], [1.9, 7.2, 0.6, 2.4], [-1.8, 7.4, -0.4, 2.5], [0.4, 7.0, -1.9, 2.3], [-0.5, 7.1, 1.9, 2.2]];
+        blobs.forEach((bl, k) => {
+          const leaf = new THREE.Mesh(new THREE.SphereGeometry(bl[3], 10, 8), leafyMats.leaves[(idx + k) % 3]);
+          leaf.position.set(bl[0], bl[1], bl[2]);
+          leaf.castShadow = true;
+          tree.add(leaf);
+        });
+        return tree;
       }
 
       function buildPlazaFountain() {
@@ -8718,6 +9561,21 @@ ${errMsg}`);
 
       function buildPerimeterAndTrees() {
         const treeCoords = CITY_TREE_COORDS;
+        if (IS_SEKOLAH) {
+          const planterMat = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.6 });
+          treeCoords.forEach((pos, idx) => {
+            const tree = createLeafyTree(idx);
+            const planter = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.65, 0.55, 12), planterMat);
+            planter.position.y = 0.27;
+            tree.add(planter);
+            tree.position.set(pos[0], 0, pos[1]);
+            const sv = 0.92 + (idx % 3) * 0.08;
+            tree.scale.set(sv, sv, sv);
+            scene.add(tree);
+            registerCircleCollider("Pohon Rindang " + pos.join(","), pos[0], pos[1], 1.1);
+          });
+          return;
+        }
 
         const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.9 });
         const frondMat = new THREE.MeshStandardMaterial({ color: 0x2e6f40, roughness: 0.65, side: THREE.DoubleSide });
@@ -8781,6 +9639,26 @@ ${errMsg}`);
         lampCoords.forEach(pos => {
           const lamp = new THREE.Group();
           lamp.position.set(pos[0], 0, pos[1]);
+          if (IS_SEKOLAH) {
+            // Lampu jalan modern berlengan
+            const steel = new THREE.MeshStandardMaterial({ color: 0x64748B, metalness: 0.6, roughness: 0.35 });
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 8.4, 8), steel);
+            pole.position.y = 4.2;
+            const arm = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 2.2), steel);
+            const toCenter = Math.atan2(-pos[0], -pos[1]);
+            arm.position.set(Math.sin(toCenter) * 1.0, 8.3, Math.cos(toCenter) * 1.0);
+            arm.rotation.y = toCenter;
+            const head = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.25, 1.1), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, emissive: 0xFDE68A, emissiveIntensity: 0.8 }));
+            head.position.set(Math.sin(toCenter) * 2.0, 8.2, Math.cos(toCenter) * 2.0);
+            head.rotation.y = toCenter;
+            const pl = new THREE.PointLight(0xfff1c2, 0.75, 14);
+            pl.position.set(Math.sin(toCenter) * 2.0, 7.8, Math.cos(toCenter) * 2.0);
+            pl.userData.lightRole = "lamp";
+            lamp.add(pole, arm, head, pl);
+            scene.add(lamp);
+            registerCircleCollider("Lampu Jalan " + pos.join(","), pos[0], pos[1], 0.6);
+            return;
+          }
 
           const base = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.58, 0.6, 8), goldMat);
           base.position.y = 0.3;
@@ -10947,6 +11825,7 @@ ${errMsg}`);
 
         // Drifting clouds & rotating observatory astrolabes
         if (cloudsGroup && cloudsGroup.visible) cloudsGroup.rotation.y += delta * 0.006;
+        if (flagCloth) animateFlag(elapsed);
         Object.values(academyMeta).forEach(m => {
           const orbits = m.group && m.group.visible && m.group.userData.astroOrbits;
           if (orbits) { orbits[0].rotation.y += delta * 0.5; orbits[1].rotation.y -= delta * 0.4; }
@@ -11979,6 +12858,8 @@ ${errMsg}`);
         const isPutri = (p.gender || avDef.gender) === "putri";
 
         items.forEach(item => {
+          // Tuntasia: hanya item yang cocok dengan dunia aktif
+          if (!QBWorld.itemAllowed(item)) return;
           // Strict Gender appropriateness filtering
           if (item.genderOnly && item.genderOnly !== (isPutri ? "putri" : "putra")) return;
           if (item.awardOnly && !(p.inventory || []).includes(item.id)) return;
@@ -12254,7 +13135,7 @@ ${errMsg}`);
       function copyDiagnosticsReport() {
         const diag = (typeof World3D !== "undefined" && World3D.getDiagnostics) ? World3D.getDiagnostics() : {};
         const errVal = document.getElementById("diagErrorMessage") ? document.getElementById("diagErrorMessage").value : "";
-        const report = `=== QURABLOX CITY STARTUP DIAGNOSTICS ===
+        const report = `=== TUNTASIA STARTUP DIAGNOSTICS ===
 ` +
           `Three.js: ${diag.threeStatus || "UNKNOWN"}
 ` +
@@ -12700,7 +13581,7 @@ ${errMsg}`);
           if (avDef) {
             targetP.gender = avDef.gender;
             targetP.skinColor = avDef.skinColor;
-            targetP.equipped = { ...avDef.defaultOutfit };
+            targetP.equipped = QBWorld.defaultOutfit(avDef, avDef.gender);
           }
           StorageManager.setData(data);
         }
@@ -13497,7 +14378,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         }
         if (legend) {
           legend.innerHTML = list.map(b => `<div class="flex items-center gap-1.5 min-w-0"><span class="w-3 h-3 rounded-full flex-shrink-0" style="background:${QBUtil.numToHex(b.color)}"></span><span class="truncate">${QBUtil.escapeHtml(getBuildingDisplayName(b))} (${QBUtil.escapeHtml(b.chapter)})</span></div>`).join("")
-            + `<div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500"></span> Posisi Santri</div>`;
+            + `<div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500"></span> Posisi Pemain</div>`;
         }
       }
 
@@ -15861,7 +16742,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         data.history.filter(Boolean).forEach(h => {
           rows.push([h.id, h.timestamp, h.playerName, h.playerClass, h.subjectName || "Ilmu Tajwid", h.buildingName, h.chapter || "", h.mode, h.gameMode || "", h.score, h.kkm !== undefined ? h.kkm : "", h.status || "", h.totalQuestions, h.correctCount, h.wrongCount !== undefined ? h.wrongCount : "", h.unansweredCount || 0, h.earnedCoins || 0, h.earnedXp || 0, h.durationSec || ""].map(c).join(","));
         });
-        QBUtil.downloadFile("\uFEFF" + rows.join("\r\n"), `Rekap_Nilai_Qurablox_${new Date().toISOString().slice(0,10)}.csv`, "text/csv;charset=utf-8;");
+        QBUtil.downloadFile("\uFEFF" + rows.join("\r\n"), `Rekap_Nilai_Tuntasia_${new Date().toISOString().slice(0,10)}.csv`, "text/csv;charset=utf-8;");
       }
 
       // --- Materi, Bank Soal & Pengaturan Ujian (delegated to TeacherStudioPro, API preserved) ---
@@ -16644,7 +17525,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
       function exportActivePack() {
         const pack = ContentManager.getActivePack(StorageManager.getData());
         const out = ContentManager.buildExport("pack", QBUtil.deepClone(pack));
-        QBUtil.downloadFile(JSON.stringify(out, null, 2), `Qurablox_Paket_${String(pack.subjectName).replace(/[^\w-]+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
+        QBUtil.downloadFile(JSON.stringify(out, null, 2), `Tuntasia_Paket_${String(pack.subjectName).replace(/[^\w-]+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
         toast("Paket mapel diekspor.");
       }
 
@@ -17141,7 +18022,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         const banks = {};
         Object.values(pack.buildings).forEach(r => { banks[r.id] = { name: r.displayName || r.name, chapter: r.chapter, questions: r.questions }; });
         const out = ContentManager.buildExport("qbank", { packId: pack.id, subjectName: pack.subjectName, banks });
-        QBUtil.downloadFile(JSON.stringify(out, null, 2), `Qurablox_BankSoal_${String(pack.subjectName).replace(/[^\w-]+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
+        QBUtil.downloadFile(JSON.stringify(out, null, 2), `Tuntasia_BankSoal_${String(pack.subjectName).replace(/[^\w-]+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
         toast("Bank soal paket aktif diekspor.");
       }
 
@@ -17382,7 +18263,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
       function exportFull() {
         const data = StorageManager.getData();
         const out = ContentManager.buildExport("full", data);
-        QBUtil.downloadFile(JSON.stringify(out), `Qurablox_Backup_Lengkap_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
+        QBUtil.downloadFile(JSON.stringify(out), `Tuntasia_Backup_Lengkap_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
         toast("Backup lengkap diunduh.");
       }
 
@@ -18736,7 +19617,7 @@ module.exports = QRCode;
             { id: "c_xp", type: "total_xp", enabled: false, required: false, params: { xp: 500 } },
             { id: "c_progress", type: "progress_percent", enabled: false, required: false, params: { percent: 100 } }
           ],
-          award: { title: "Penjaga Cahaya Tajwid", subtitle: "Penghargaan Grand Finale Qurablox City", coins: 200, xp: 300, medal: true },
+          award: { title: "Penjaga Cahaya Tajwid", subtitle: "Penghargaan Grand Finale Tuntasia", coins: 200, xp: 300, medal: true },
           certificate: { headline: "Sertifikat Penghargaan", schoolName: "", teacherName: "", teacherTitle: "Guru Mata Pelajaran", city: "", logoDataUrl: "", note: "" }
         };
       }
@@ -19168,7 +20049,7 @@ module.exports = QRCode;
         const content = `q\n${W.toFixed(2)} 0 0 ${H.toFixed(2)} 0 0 cm\n/Im0 Do\nQ\n`;
         obj(5, () => push(`<< /Length ${enc.encode(content).length} >>\nstream\n${content}endstream`));
         const m = meta || {};
-        obj(6, () => push(`<< /Title ${pdfString(m.title)} /Author ${pdfString(m.author)} /Subject ${pdfString(m.subject)} /Keywords ${pdfString(m.keywords)} /Creator (Qurablox City Certificate Generator) /Producer (Qurablox City PdfWriter) >>`));
+        obj(6, () => push(`<< /Title ${pdfString(m.title)} /Author ${pdfString(m.author)} /Subject ${pdfString(m.subject)} /Keywords ${pdfString(m.keywords)} /Creator (Tuntasia Certificate Generator) /Producer (Tuntasia PdfWriter) >>`));
         const xrefAt = length;
         let xref = `xref\n0 7\n0000000000 65535 f \n`;
         for (let i = 1; i <= 6; i++) xref += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
@@ -19283,7 +20164,7 @@ module.exports = QRCode;
         ctx.beginPath(); ctx.arc(cx, cy, r * 0.74, 0, Math.PI * 2); ctx.strokeStyle = "#8C6A22"; ctx.lineWidth = 4; ctx.stroke();
         star8(ctx, cx, cy, r * 0.45, "#F9EBC0", "#8C6A22", 3);
         ctx.fillStyle = C.navy; ctx.font = `700 ${Math.round(r * 0.2)}px ${SANS}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText("QURABLOX", cx, cy - r * 0.02);
+        ctx.fillText("TUNTASIA", cx, cy - r * 0.02);
         ctx.font = `600 ${Math.round(r * 0.12)}px ${SANS}`;
         ctx.fillText("GRAND FINALE", cx, cy + r * 0.2);
         ctx.restore();
@@ -19433,7 +20314,7 @@ module.exports = QRCode;
         ctx.fillStyle = C.ink; ctx.font = `400 33px ${SANS}`;
         const subject = [rec.subjectName || s.subjectName, rec.gradeLabel || s.gradeLabel].filter(Boolean).join(" ");
         const roundTxt = (Number(rec.round) || 1) > 1 ? ` pada putaran ke-${rec.round}` : "";
-        const body = `atas keberhasilannya menuntaskan seluruh rangkaian pembelajaran ${subject} — paket "${rec.packTitle || s.packTitle || ""}" (versi ${rec.packVersion || 1})${roundTxt} dalam game edukasi 3D Qurablox City.`;
+        const body = `atas keberhasilannya menuntaskan seluruh rangkaian pembelajaran ${subject} — paket "${rec.packTitle || s.packTitle || ""}" (versi ${rec.packVersion || 1})${roundTxt} dalam game edukasi 3D Tuntasia.`;
         const lines = wrapText(ctx, body, W - 820);
         lines.slice(0, 3).forEach((ln, i) => ctx.fillText(ln, cx, 832 + i * 44));
         const yAfter = 832 + Math.min(3, lines.length) * 44 + 4;
@@ -19475,7 +20356,7 @@ module.exports = QRCode;
         ctx.fillStyle = C.ink; ctx.font = `400 32px ${SANS}`;
         ctx.fillText(`${cert.city ? cert.city + ", " : ""}${formatDateId(rec.completedAt)}`, leftX, baseY - 30);
         ctx.font = `600 26px ${SANS}`; ctx.fillStyle = C.emerald;
-        ctx.fillText("Qurablox City • Petualangan 3D Al-Qur'an", leftX, baseY + 14);
+        ctx.fillText("Tuntasia • Petualangan Belajar 3D", leftX, baseY + 14);
         drawSeal(ctx, cx, baseY - 10, 92);
         ctx.fillStyle = C.ink; ctx.font = `400 30px ${SANS}`;
         ctx.fillText(cert.teacherTitle || "Guru Mata Pelajaran", rightX, baseY - 70);
@@ -19535,9 +20416,9 @@ module.exports = QRCode;
         const jpeg = PdfWriter.dataUrlToBytes(canvas.toDataURL("image/jpeg", 0.92));
         return PdfWriter.imagePdf(jpeg, canvas.width, canvas.height, {
           title: `Sertifikat ${rec.studentName || ""}`.trim(),
-          author: ((opts && opts.config) || CompletionEngine.getConfig(rec.packId)).certificate.teacherName || "Qurablox City",
+          author: ((opts && opts.config) || CompletionEngine.getConfig(rec.packId)).certificate.teacherName || "Tuntasia",
           subject: `${rec.packTitle || ""} — ${rec.certificate ? rec.certificate.number : ""}`,
-          keywords: `Qurablox City; ${rec.certificate ? rec.certificate.status : ""}`
+          keywords: `Tuntasia; ${rec.certificate ? rec.certificate.status : ""}`
         });
       }
 
@@ -20287,7 +21168,7 @@ module.exports = QRCode;
     })();
 
     /* =======================================================================
-       MODULE 17: GRAND FINALE — Istana Emas Qurablox (panggung 3D) + 7 adegan
+       MODULE 17: GRAND FINALE — Istana Emas Tuntasia (panggung 3D) + 7 adegan
        FinaleStage : bangunan istana di luar Gerbang Kota (selatan, z≈136),
                      kamera sinematik, gerbang terbuka, 6 avatar penyambut,
                      panggung penghargaan, partikel emas & confetti.
@@ -20316,6 +21197,13 @@ module.exports = QRCode;
         return t;
       }
       function doorTexture() {
+        if (QBWorld.isSekolah()) return canvasTex(256, 512, (ctx, w, h) => {
+          ctx.fillStyle = "#8a5a2b"; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "#6b431e"; ctx.lineWidth = 10; ctx.strokeRect(12, 12, w - 24, h - 24);
+          ctx.fillStyle = "#9c6a36";
+          [[36, 40, 184, 180], [36, 260, 184, 210]].forEach(r => { ctx.fillRect(r[0], r[1], r[2], r[3]); ctx.strokeRect(r[0], r[1], r[2], r[3]); });
+          ctx.fillStyle = "#d1d5db"; ctx.fillRect(w - 52, h / 2 - 10, 26, 20);
+        });
         return canvasTex(256, 512, (ctx, w, h) => {
           const g = ctx.createLinearGradient(0, 0, 0, h);
           g.addColorStop(0, "#1B2D55"); g.addColorStop(1, "#0E1830");
@@ -20336,7 +21224,7 @@ module.exports = QRCode;
           ctx.fillStyle = "#101D38"; ctx.fillRect(0, 0, w, h);
           ctx.strokeStyle = "#D5A94F"; ctx.lineWidth = 8; ctx.strokeRect(8, 8, w - 16, h - 16);
           ctx.fillStyle = "#F3E5AB"; ctx.font = "bold 70px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText("ISTANA EMAS QURABLOX", w / 2, h / 2 + 4);
+          ctx.fillText(QBWorld.finaleVenue().toUpperCase(), w / 2, h / 2 + 4);
         });
       }
 
@@ -20344,11 +21232,12 @@ module.exports = QRCode;
         if (built) return palace;
         const scene = World3D.getScene ? World3D.getScene() : null;
         if (!scene) return null;
-        const ivory = new THREE.MeshStandardMaterial({ color: 0xF4EAD6, roughness: 0.55 });
-        const sand = new THREE.MeshStandardMaterial({ color: 0xE6D3AE, roughness: 0.8 });
+        const SK = QBWorld.isSekolah(); // Kota Sekolah: Gedung Wisuda (tanpa kubah & menara)
+        const ivory = new THREE.MeshStandardMaterial({ color: SK ? 0xF8FAFC : 0xF4EAD6, roughness: 0.55 });
+        const sand = new THREE.MeshStandardMaterial({ color: SK ? 0xCBD5E1 : 0xE6D3AE, roughness: 0.8 });
         const gold = new THREE.MeshStandardMaterial({ color: 0xD5A94F, metalness: 0.75, roughness: 0.28 });
-        const emerald = new THREE.MeshStandardMaterial({ color: 0x247B69, roughness: 0.42 });
-        const teal = new THREE.MeshStandardMaterial({ color: 0x2BB3A3, roughness: 0.45 });
+        const emerald = new THREE.MeshStandardMaterial({ color: SK ? 0x1D4ED8 : 0x247B69, roughness: 0.42 });
+        const teal = new THREE.MeshStandardMaterial({ color: SK ? 0xC2410C : 0x2BB3A3, roughness: 0.45 });
         const navy = new THREE.MeshStandardMaterial({ color: 0x101D38, roughness: 0.6 });
         palace = new THREE.Group();
         palace.name = "goldenPalace";
@@ -20364,8 +21253,13 @@ module.exports = QRCode;
         [-1, 1].forEach(s => {
           add(new THREE.Mesh(new THREE.BoxGeometry(9, 9, 12), ivory), s * 21.5, 5.7, 1);
           add(new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.5, 12.4), gold), s * 21.5, 10.3, 1);
-          const wd = add(new THREE.Mesh(new THREE.SphereGeometry(3.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), teal), s * 21.5, 10.5, 1);
-          wd.castShadow = false;
+          if (SK) {
+            const wr = add(new THREE.Mesh(new THREE.CylinderGeometry(0.01, 7.2, 3.4, 4, 1), teal), s * 21.5, 12.2, 1);
+            wr.rotation.y = Math.PI / 4; wr.scale.set(1, 1, 1.3);
+          } else {
+            const wd = add(new THREE.Mesh(new THREE.SphereGeometry(3.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), teal), s * 21.5, 10.5, 1);
+            wd.castShadow = false;
+          }
           // arched windows
           for (let k = -1; k <= 1; k++) {
             const win = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 3.2), navy);
@@ -20376,9 +21270,9 @@ module.exports = QRCode;
         });
         // Portal frame + arch
         add(new THREE.Mesh(new THREE.BoxGeometry(13, 17, 2.4), ivory), 0, 8.5, -8.6);
-        const arch = add(new THREE.Mesh(new THREE.TorusGeometry(4.3, 0.5, 8, 28, Math.PI), gold), 0, 9.6, -9.85);
+        const arch = add(SK ? new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.9, 0.9), emerald) : new THREE.Mesh(new THREE.TorusGeometry(4.3, 0.5, 8, 28, Math.PI), gold), 0, SK ? 10.1 : 9.6, -9.85);
         arch.castShadow = false;
-        [-1, 1].forEach(s => add(new THREE.Mesh(new THREE.BoxGeometry(0.9, 9.6, 0.9), gold), s * 4.3, 4.8, -9.85));
+        [-1, 1].forEach(s => add(new THREE.Mesh(new THREE.BoxGeometry(0.9, 9.6, 0.9), SK ? emerald : gold), s * 4.3, 4.8, -9.85));
         portalGlow = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 9.6), new THREE.MeshBasicMaterial({ color: 0x3a2a08 }));
         portalGlow.position.set(0, 4.8, -9.82);
         portalGlow.rotation.y = Math.PI;
@@ -20394,14 +21288,32 @@ module.exports = QRCode;
         const banner = new THREE.Mesh(new THREE.PlaneGeometry(12, 1.9), new THREE.MeshBasicMaterial({ map: bannerTexture() }));
         banner.position.set(0, 15.4, -9.85); banner.rotation.y = Math.PI;
         palace.add(banner);
+        if (SK) {
+          // Atap aula + menara jam sekolah
+          const roofW = add(new THREE.Mesh(new THREE.CylinderGeometry(0.01, 19, 6, 4, 1), teal), 0, 16.6, 0);
+          roofW.rotation.y = Math.PI / 4; roofW.scale.set(1, 1, 0.55);
+          add(new THREE.Mesh(new THREE.BoxGeometry(5, 10, 5), emerald), 0, 19, -4);
+          const clock = new THREE.Mesh(new THREE.CircleGeometry(1.7, 24), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+          clock.position.set(0, 21, -6.55); clock.rotation.y = Math.PI;
+          palace.add(clock);
+          add(new THREE.Mesh(new THREE.CylinderGeometry(0.01, 4.0, 3, 4, 1), teal), 0, 25.5, -4).rotation.y = Math.PI / 4;
+          // Tiang bendera di kedua sisi
+          [-1, 1].forEach(sx => {
+            add(new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.25, 18, 10), new THREE.MeshStandardMaterial({ color: 0xE5E7EB, metalness: 0.7, roughness: 0.25 })), sx * 26.5, 9, -9);
+            const fl = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.4), new THREE.MeshStandardMaterial({ map: canvasTex(64, 44, (ctx, w, h) => { ctx.fillStyle = "#DC2626"; ctx.fillRect(0, 0, w, h / 2); ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, h / 2, w, h / 2); }), side: THREE.DoubleSide }));
+            fl.position.set(sx * 26.5 + sx * 1.9, 16.6, -9);
+            palace.add(fl);
+          });
+        } else {
         // Great dome & drum
         add(new THREE.Mesh(new THREE.CylinderGeometry(7.4, 7.4, 2.2, 24), gold), 0, 14.7, 0);
         add(new THREE.Mesh(new THREE.SphereGeometry(7.2, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), emerald), 0, 15.8, 0);
         add(new THREE.Mesh(new THREE.ConeGeometry(0.55, 3.2, 10), gold), 0, 24.4, 0);
         const cres = add(new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.18, 8, 20, Math.PI * 1.4), gold), 0, 27.0, 0);
         cres.rotation.z = Math.PI * 0.8;
+        }
         // Minarets
-        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+        if (!SK) [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
           const x = sx * 26.5, z = sz * 9;
           add(new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.5, 22, 12), ivory), x, 11, z);
           add(new THREE.Mesh(new THREE.CylinderGeometry(2.0, 1.6, 0.8, 12), gold), x, 17.5, z);
@@ -20704,7 +21616,7 @@ module.exports = QRCode;
     const GrandFinale = (() => {
       const SCENES = [
         { id: "unlock", title: "Achievement Unlocked", icon: "fa-trophy" },
-        { id: "gate", title: "Gerbang Istana Emas", icon: "fa-dungeon" },
+        { id: "gate", title: QBWorld.isSekolah() ? "Gerbang Gedung Wisuda" : "Gerbang Istana Emas", icon: "fa-dungeon" },
         { id: "celebrate", title: "Perayaan Agung", icon: "fa-champagne-glasses" },
         { id: "award", title: "Upacara Penghargaan", icon: "fa-medal" },
         { id: "summary", title: "Ringkasan Pencapaian", icon: "fa-list-check" },
@@ -20845,13 +21757,13 @@ module.exports = QRCode;
               <p class="gf-kicker">ACHIEVEMENT UNLOCKED</p>
               <h3 class="gf-title">Petualangan Selesai!</h3>
               <p class="gf-name">${esc(a.studentName)} <span>• Kelas ${esc(a.studentClass || "-")}</span></p>
-              <p class="gf-sub">Seluruh syarat ${esc(a.packTitle)} telah terpenuhi. Istana Emas Qurablox menantimu!</p>
+              <p class="gf-sub">Seluruh syarat ${esc(a.packTitle)} telah terpenuhi. ${QBWorld.finaleVenue()} menantimu!</p>
               ${state.created && a.rewardNote ? `<p class="gf-reward muted">${esc(a.rewardNote)}</p>` : ""}${state.created && !a.rewardNote ? `<p class="gf-reward"><i class="fa-solid fa-coins"></i> +${a.rewards.coins} koin • <i class="fa-solid fa-star"></i> +${a.rewards.xp} XP${a.rewards.medal ? ' • <i class="fa-solid fa-medal"></i> Medali Grand Finale' : ""}</p>` : ""}${!state.created ? `<p class="gf-reward muted">Putar ulang Grand Finale — hadiah sudah diterima sebelumnya.</p>` : ""}
             </div>`;
         } else if (sc.id === "gate") {
-          html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 2</p><h3 class="gf-title">Gerbang Istana Emas Terbuka</h3><p class="gf-sub">Kamera terbang melewati Gerbang Kota menuju Istana Emas Qurablox. Pintu istana terbuka menyambut sang pejuang ilmu tajwid.</p></div>`;
+          html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 2</p><h3 class="gf-title">Gerbang ${QBWorld.isSekolah() ? "Gedung Wisuda" : "Istana Emas"} Terbuka</h3><p class="gf-sub">Kamera terbang melewati Gerbang Kota menuju ${QBWorld.finaleVenue()}. Pintu istana terbuka menyambut sang pejuang ilmu tajwid.</p></div>`;
         } else if (sc.id === "celebrate") {
-          html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 3</p><h3 class="gf-title">Perayaan Agung</h3><p class="gf-sub">Enam sahabat resmi Qurablox menyambutmu:</p>
+          html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 3</p><h3 class="gf-title">Perayaan Agung</h3><p class="gf-sub">Enam sahabat resmi Tuntasia menyambutmu:</p>
             <div class="gf-chips">${AVATARS_DATA.slice(0, 6).map(av => `<span class="gf-chip">${esc(av.name)}</span>`).join("")}</div></div>`;
         } else if (sc.id === "award") {
           html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 4 • UPACARA PENGHARGAAN</p>
@@ -20906,7 +21818,7 @@ module.exports = QRCode;
         } else if (sc.id === "memory") {
           html = `<div class="gf-memory">
             <p class="gf-kicker">ADEGAN 7</p><h3 class="gf-title">Momen Kenangan</h3>
-            <p class="gf-sub">Abadikan ${esc(a.studentName)} di depan Istana Emas Qurablox.</p>
+            <p class="gf-sub">Abadikan ${esc(a.studentName)} di depan ${QBWorld.finaleVenue()}.</p>
             <div class="gf-memory-preview"><img id="gfMemoryImg" alt="Foto kenangan" class="${state.memoryDataUrl ? "" : "hidden"}" src="${state.memoryDataUrl || ""}"><div id="gfMemoryWait" class="${state.memoryDataUrl ? "hidden" : ""}"><i class="fa-solid fa-camera"></i> Menyiapkan kamera…</div></div>
             <div class="gf-actions">
               <button type="button" class="btn-3d btn-3d-navy px-4 py-2.5 rounded-xl text-xs font-bold" onclick="GrandFinale.captureMemory()"><i class="fa-solid fa-camera-rotate"></i> Ambil Ulang</button>
@@ -20961,7 +21873,7 @@ module.exports = QRCode;
             ctx.fillStyle = "#EDE3D0"; ctx.font = "600 26px 'Plus Jakarta Sans', Arial, sans-serif";
             ctx.fillText(`${a.award && a.award.title ? a.award.title + " • " : ""}${a.packTitle || ""}`, 48, H - 50);
             ctx.textAlign = "right"; ctx.fillStyle = "#D5A94F"; ctx.font = "700 26px 'Plus Jakarta Sans', Arial, sans-serif";
-            ctx.fillText(`Qurablox City • ${CertificateGenerator.formatDateId(a.completedAt)}`, W - 48, H - 50);
+            ctx.fillText(`Tuntasia • ${CertificateGenerator.formatDateId(a.completedAt)}`, W - 48, H - 50);
             resolve(c.toDataURL("image/png"));
           };
           const fallback = () => {
@@ -21551,7 +22463,7 @@ module.exports = QRCode;
         toast("Tersimpan. Menguji koneksi ke Google Sheets…", "ok");
         try {
           const ok = await BackendClient.testConnection();
-          toast(ok ? "Koneksi berhasil: Google Sheet Qurablox siap menerima nilai." : "Alamat merespons, tetapi bukan skrip Qurablox. Periksa skrip yang ditempel.", ok ? "ok" : "bad");
+          toast(ok ? "Koneksi berhasil: Google Sheet Tuntasia siap menerima nilai." : "Alamat merespons, tetapi bukan skrip Tuntasia. Periksa skrip yang ditempel.", ok ? "ok" : "bad");
         } catch (e) { toast("Koneksi gagal: " + e.message, "bad"); }
         NetStatus.render();
         renderTeacherTab();
@@ -21641,7 +22553,7 @@ module.exports = QRCode;
         toast("Konfigurasi disimpan. Menguji koneksi…", "ok");
         try {
           const ok = await BackendClient.testConnection();
-          toast(ok ? "Koneksi berhasil: server merespons dan skema Qurablox terpasang." : "Server merespons, tetapi fungsi verifikasi tidak sesuai. Jalankan file migrasi SQL.", ok ? "ok" : "bad");
+          toast(ok ? "Koneksi berhasil: server merespons dan skema Tuntasia terpasang." : "Server merespons, tetapi fungsi verifikasi tidak sesuai. Jalankan file migrasi SQL.", ok ? "ok" : "bad");
         } catch (e) {
           toast("Koneksi gagal: " + e.message + " (pastikan migrasi SQL sudah dijalankan).", "bad");
         }
@@ -22334,6 +23246,8 @@ module.exports = QRCode;
         setTimeout(() => t.classList.add("hidden"), ms || 7000);
       }
       function afterInit(pre) {
+        try { QBWorld.applyLabels(); } catch (e) { console.warn("QBWorld.applyLabels", e); }
+        try { if (QBWorld.consumeReopenSetup()) setTimeout(() => { try { if (typeof IntroStory !== "undefined" && IntroStory.isOpen && IntroStory.isOpen()) return; GameApp.openPlayerSetup(); } catch (e) {} }, 400); } catch (e) {}
         try { GrandFinale.init(); } catch (e) { console.warn("GrandFinale.init", e); }
         try { PwaManager.init(); } catch (e) { console.warn("PwaManager.init", e); }
         try { NetStatus.render(); } catch (e) {}
@@ -22812,9 +23726,9 @@ module.exports = QRCode;
             <g class="qbi-limb-hip" style="${legAnim2}"><rect x="4" y="-74" width="26" height="70" rx="6" fill="#2a3b5e"/><rect x="2" y="-12" width="32" height="14" rx="6" fill="#1b1b22"/></g>
             <rect x="-52" y="-150" width="22" height="64" rx="9" fill="#2f8f6f"/>
             <rect x="-44" y="-156" width="88" height="88" rx="14" fill="#f6f2e7" stroke="#d9cfb8" stroke-width="2"/>
-            <path d="M-12 -156 L0 -138 L12 -156" fill="none" stroke="#D5A94F" stroke-width="4" stroke-linecap="round"/>
+            ${SKW ? `<path d="M-14 -156 L0 -142 L14 -156" fill="#ffffff" stroke="#d9cfb8" stroke-width="2"/><path d="M-6 -144 L6 -144 L9 -100 L0 -88 L-9 -100Z" fill="#1E3A8A"/>` : `<path d="M-12 -156 L0 -138 L12 -156" fill="none" stroke="#D5A94F" stroke-width="4" stroke-linecap="round"/>
             <line x1="0" y1="-136" x2="0" y2="-80" stroke="#e3d8c0" stroke-width="2"/>
-            <circle cx="0" cy="-124" r="3" fill="#D5A94F"/><circle cx="0" cy="-108" r="3" fill="#D5A94F"/><circle cx="0" cy="-92" r="3" fill="#D5A94F"/>
+            <circle cx="0" cy="-124" r="3" fill="#D5A94F"/><circle cx="0" cy="-108" r="3" fill="#D5A94F"/><circle cx="0" cy="-92" r="3" fill="#D5A94F"/>`}
             <rect x="-44" y="-84" width="88" height="10" rx="4" fill="#e9e1cf"/>
             <g class="qbi-limb-sh" style="${o.walk ? legAnim2 : ""}"><rect x="-64" y="-152" width="22" height="70" rx="10" fill="#f6f2e7" stroke="#d9cfb8" stroke-width="2"/><circle cx="-53" cy="-78" r="10" fill="#ffd9b0"/></g>
             <g class="qbi-limb-sh" style="${wave || legAnim}"><rect x="42" y="-152" width="22" height="70" rx="10" fill="#f6f2e7" stroke="#d9cfb8" stroke-width="2"/><circle cx="53" cy="-78" r="10" fill="#ffd9b0"/></g>
@@ -22830,8 +23744,30 @@ module.exports = QRCode;
           </g>
         </g>`;
       }
+      // Tuntasia: animasi mengikuti dunia aktif
+      const SKW = (typeof QBWorld !== "undefined") && QBWorld.isSekolah();
+      // Kota Sekolah: Pak Guru berbatik & berkacamata
+      function guru() {
+        return `
+        <g class="qbi-ustaz">
+          <ellipse cx="0" cy="4" rx="48" ry="10" fill="#000" opacity=".16"/>
+          <rect x="-34" y="-80" width="30" height="78" rx="6" fill="#4b5563"/><rect x="4" y="-80" width="30" height="78" rx="6" fill="#4b5563"/>
+          <rect x="-38" y="-10" width="36" height="12" rx="5" fill="#111827"/><rect x="2" y="-10" width="36" height="12" rx="5" fill="#111827"/>
+          <rect x="-48" y="-170" width="96" height="96" rx="14" fill="#8A4B1E"/>
+          ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${-34 + c * 26}" y="${-158 + r * 28}" width="12" height="12" transform="rotate(45 ${-28 + c * 26} ${-152 + r * 28})" fill="#E7B864"/>`).join("")).join("")}
+          <rect x="-70" y="-166" width="24" height="86" rx="11" fill="#7a4019"/><circle cx="-58" cy="-76" r="11" fill="#f1c9a0"/>
+          <rect x="46" y="-166" width="24" height="86" rx="11" fill="#7a4019"/><circle cx="58" cy="-76" r="11" fill="#f1c9a0"/>
+          <rect x="-40" y="-250" width="80" height="84" rx="18" fill="#f1c9a0"/>
+          <path d="M-42 -226 Q-40 -262 0 -262 Q40 -262 42 -226 L42 -236 Q0 -250 -42 -236Z" fill="#1f2937"/>
+          <circle cx="-15" cy="-206" r="11" fill="none" stroke="#1f2937" stroke-width="3"/><circle cx="15" cy="-206" r="11" fill="none" stroke="#1f2937" stroke-width="3"/>
+          <line x1="-4" y1="-206" x2="4" y2="-206" stroke="#1f2937" stroke-width="3"/>
+          <ellipse cx="-15" cy="-206" rx="4" ry="5" fill="#1d1d24"/><ellipse cx="15" cy="-206" rx="4" ry="5" fill="#1d1d24"/>
+          <path d="M-10 -184 Q0 -176 10 -184" fill="none" stroke="#4a3b30" stroke-width="3" stroke-linecap="round"/>
+        </g>`;
+      }
       // Ustaz (warga): sorban putih, jubah hijau, janggut
       function ustaz() {
+        if (SKW) return guru();
         return `
         <g class="qbi-ustaz">
           <ellipse cx="0" cy="4" rx="52" ry="10" fill="#000" opacity=".16"/>
@@ -22879,6 +23815,10 @@ module.exports = QRCode;
 
       // ---------- gambar: latar ----------
       function ground(variant) {
+        if (SKW && variant !== "inside") return `
+          <rect x="-1200" y="600" width="3400" height="500" fill="#86c06a"/>
+          <rect x="-1200" y="600" width="3400" height="14" fill="#6aa553"/>
+          <g opacity=".5">${Array.from({ length: 22 }, (_, i) => `<rect x="${-1100 + i * 150}" y="640" width="90" height="10" rx="5" fill="#cbd5e1"/>`).join("")}</g>`;
         return `
           <rect x="-1200" y="600" width="3400" height="500" fill="${variant === "inside" ? "#6b4a2b" : "#e8c78b"}"/>
           <rect x="-1200" y="600" width="3400" height="14" fill="${variant === "inside" ? "#583b21" : "#d6b170"}"/>
@@ -22892,12 +23832,23 @@ module.exports = QRCode;
           <g class="qbi-cloud" style="animation-duration:52s;animation-delay:-20s"><ellipse cx="560" cy="160" rx="80" ry="22" fill="#fff" opacity=".8"/><ellipse cx="610" cy="148" rx="44" ry="22" fill="#fff" opacity=".8"/></g>`;
       }
       function palm(x, s) {
+        if (SKW) return `<g transform="translate(${x} 600) scale(${s || 1})">
+          <path d="M-9 0 L-7 -120 L9 -120 L11 0Z" fill="#7a4a24"/>
+          <circle cx="0" cy="-170" r="70" fill="#3f8f46"/><circle cx="-52" cy="-140" r="46" fill="#4ea055"/><circle cx="54" cy="-138" r="44" fill="#357a3b"/><circle cx="10" cy="-212" r="44" fill="#4ea055"/></g>`;
         return `<g transform="translate(${x} 600) scale(${s || 1})">
           <path d="M-6 0 Q-14 -90 4 -190 L14 -188 Q2 -90 8 0Z" fill="#9b6b3c"/>
           <g fill="#2f8f5f"><path d="M8 -190 Q-60 -220 -110 -170 Q-50 -196 8 -184Z"/><path d="M8 -190 Q70 -230 120 -176 Q60 -200 8 -184Z"/><path d="M8 -192 Q-20 -260 -70 -260 Q-14 -236 4 -188Z"/><path d="M8 -192 Q40 -262 90 -250 Q40 -232 10 -188Z"/></g>
           <g fill="#c88a2c"><circle cx="0" cy="-180" r="8"/><circle cx="14" cy="-176" r="8"/></g></g>`;
       }
       function mosque(x) {
+        if (SKW) return `<g transform="translate(${x} 600)">
+          <rect x="-190" y="-230" width="380" height="230" fill="#f8fafc" stroke="#cbd5e1" stroke-width="4"/>
+          <path d="M-210 -230 L0 -320 L210 -230Z" fill="#c2410c"/>
+          <rect x="-190" y="-160" width="380" height="10" fill="#2563eb"/><rect x="-190" y="-86" width="380" height="10" fill="#2563eb"/>
+          ${[-150, -90, 60, 120].map(dx => [-210, -140, -66].map(dy => `<rect x="${dx}" y="${dy}" width="34" height="40" rx="4" fill="#bfdbfe" stroke="#94a3b8" stroke-width="3"/>`).join("")).join("")}
+          <rect x="-36" y="-110" width="72" height="110" fill="#1e3a8a"/><circle cx="0" cy="-196" r="22" fill="#fff" stroke="#1f2937" stroke-width="4"/>
+          <rect x="230" y="-330" width="8" height="330" fill="#e5e7eb"/><rect x="238" y="-326" width="70" height="24" fill="#dc2626"/><rect x="238" y="-302" width="70" height="24" fill="#ffffff" stroke="#e5e7eb"/>
+        </g>`;
         return `<g transform="translate(${x} 600)">
           <rect x="-150" y="-170" width="300" height="170" fill="#f3e3c3"/>
           <path d="M-90 -170 Q0 -330 90 -170Z" fill="#D5A94F"/><rect x="-4" y="-330" width="8" height="40" fill="#b8913f"/>
@@ -22913,7 +23864,7 @@ module.exports = QRCode;
         return `<g transform="translate(${x} 600)">
           <rect x="-200" y="-330" width="400" height="330" fill="#f1e2c2" stroke="#d9c49a" stroke-width="4"/>
           <rect x="-200" y="-330" width="400" height="26" fill="${color}"/>
-          <path d="M-110 -330 Q0 -460 110 -330Z" fill="${color}"/>
+          ${SKW ? `<rect x="-210" y="-352" width="420" height="24" rx="6" fill="${color}"/>` : `<path d="M-110 -330 Q0 -460 110 -330Z" fill="${color}"/>`}
           <rect x="-170" y="-292" width="340" height="52" rx="12" fill="#101D38" stroke="#D5A94F" stroke-width="4"/>
           <text x="0" y="-${266 - fs / 2.8}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#F5C542" font-family="Fredoka, 'Plus Jakarta Sans', system-ui, sans-serif">${esc(name)}</text>
           ${[-150, 150].map(dx => `<path d="M${dx - 30} -60 L${dx - 30} -170 Q${dx} -210 ${dx + 30} -170 L${dx + 30} -60Z" fill="#cfe6f2" stroke="#d9c49a" stroke-width="4"/>`).join("")}
@@ -22933,7 +23884,7 @@ module.exports = QRCode;
         const walk = (sec) => Math.max(2, Math.round(sec / 0.3 / 2) * 2);
         return [
           {
-            dur: 6.5, step: "", title: "Selamat datang di Kota Qurablox!",
+            dur: 6.5, step: "", title: "Selamat datang di Tuntasia!",
             text: "Kamu adalah seorang santri pencari ilmu. Ayo jelajahi kotanya!",
             svg: () => `${sky()}${mosque(760)}${palm(-30, 1.1)}${palm(980, 0.9)}${ground()}
               ${mover(santri({ walk: walk(3.4), delay: 0.3, wave: 4 }), -160, 430, 3.4, 0.3)}
@@ -22947,7 +23898,7 @@ module.exports = QRCode;
               <g transform="translate(680 600)">${ustaz()}<g style="animation: qbi-fadeout .3s ease-in 4.3s forwards"><g style="animation: qbi-bounce .7s ease-in-out infinite alternate"><circle cx="0" cy="-322" r="26" fill="#F5C542" stroke="#101D38" stroke-width="4"/><text x="0" y="-310" text-anchor="middle" font-size="34" font-weight="900" fill="#101D38">!</text></g></g></g>
               ${mover(santri({ walk: walk(2.2), delay: 0.2 }), 80, 460, 2.2, 0.2)}
               ${aksiBtn(330, 470, 2.4, 2)}
-              ${bubble(470, 230, ["Ustaz, di mana aku bisa", "belajar " + (I.subj.length > 13 ? "ilmu ini" : I.subj.toLowerCase()) + "?"], { delay: 3.0, out: 4.3, fs: 28 })}
+              ${bubble(470, 230, [(SKW ? "Pak Guru" : "Ustaz") + ", di mana aku bisa", "belajar " + (I.subj.length > 13 ? "ilmu ini" : I.subj.toLowerCase()) + "?"], { delay: 3.0, out: 4.3, fs: 28 })}
               ${bubble(700, 170, ["Ke " + I.academy + "!", "Tapi jawab dulu kuisku…"], { side: "right", color: "#fff6dc", delay: 4.5, fs: 26 })}
               <g class="qbi-pop" style="animation: qbi-pop .4s ease-out 6.0s both; transform-origin: 470px 420px">
                 <rect x="370" y="360" width="200" height="56" rx="14" fill="#247B69"/><text x="470" y="397" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">✓ Benar!</text></g>
@@ -23101,7 +24052,7 @@ module.exports = QRCode;
               <defs><linearGradient id="qbiSky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600"><stop offset="0" stop-color="#5fb3e6"/><stop offset=".6" stop-color="#a9daf0"/><stop offset="1" stop-color="#f7e3b6"/></linearGradient><linearGradient id="qbiScore" x1="0" x2="1"><stop offset="0" stop-color="#247B69"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient></defs>
               <g id="qbIntroScene"></g>
             </svg>
-            <div class="qbi-title-card" id="qbIntroTitleCard"><p>QURABLOX CITY</p><h2>Kisah Santri Pencari Ilmu</h2></div>
+            <div class="qbi-title-card" id="qbIntroTitleCard"><p>TUNTASIA</p><h2>Kisah Santri Pencari Ilmu</h2></div>
           </div>
           <div class="qbi-caption" aria-live="polite">
             <div class="qbi-cap-head"><span class="qbi-step" id="qbIntroStep"></span><h3 id="qbIntroTitle"></h3></div>
@@ -23289,7 +24240,7 @@ module.exports = QRCode;
               <div class="qb-info-badge"><i class="fa-solid fa-book-open"></i></div>
               <div class="min-w-0">
                 <h3 id="qbInfoTitle" class="font-display text-lg sm:text-xl font-black text-white leading-tight">Info Game</h3>
-                <p class="text-[11px] text-[#D9BE96]">Qurablox City • <span data-subject-label="full">Ilmu Tajwid Kelas IX SMP</span></p>
+                <p class="text-[11px] text-[#D9BE96]">Tuntasia • <span data-subject-label="full">Ilmu Tajwid Kelas IX SMP</span></p>
               </div>
               <button type="button" class="qb-info-x" onclick="LandingLite.closeInfo()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
             </div>
@@ -23453,6 +24404,44 @@ module.exports = QRCode;
         { id: "cz_faruq", name: "Pak Faruq", role: "Penjual Kurma", gender: "putra", skin: 0xfed7aa, plate: "#a16207", prop: "keranjang_dagang", eq: P("top_tunik_ivory", "bot_sirwal_sand", "head_peci_hijau_bulan", "hijab_none", { rambut: "hair_ikal_keren", warna_rambut: "hcol_cokelat" }) },
         { id: "cz_halimah", name: "Nenek Halimah", role: "Pendongeng Kota", gender: "putri", skin: 0xfed7aa, plate: "#9333ea", prop: "tongkat_ulama", eq: P("top_jubah_ungu", "bot_gamis_labuh", "head_none", "hijab_ratu", { wajah: "face_senyum", aksesori: "acc_tasbih" }) }
       ];
+      // ---------- Tuntasia: tokoh warga di Kota Sekolah (ID tetap sama → progres aman) ----------
+      const SP = (gender, atasan, bawahan, topi, jilbab, extra) => Object.assign({
+        atasan, bawahan, rambut: gender === "putri" ? "hair_none" : "hair_sisir_samping", warna_rambut: "hcol_hitam",
+        topi_peci: topi || "head_none", wajah: "face_ceria", jilbab: gender === "putri" ? (jilbab || "hijab_sekolah_putih") : "hijab_none",
+        aksesori: "acc_none", sepatu: "shoe_pantofel", tas: "bag_none"
+      }, extra || {});
+      const SEKOLAH_PERSONA = {
+        npc_ahmad:   { name: "Pak Ahmad", role: "Wali Kelas", gender: "putra", prop: "kitab_guru", eq: SP("putra", "top_batik", "bot_celana_abu", null, null, { wajah: "face_senyum" }) },
+        npc_maryam:  { name: "Bu Maryam", role: "Guru Bahasa Indonesia", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_batik", "bot_rok_abu", null, "hijab_sekolah_abu", { wajah: "face_senyum" }) },
+        npc_mansur:  { name: "Pak Mansur", role: "Guru Matematika", gender: "putra", prop: "kitab_guru", eq: SP("putra", "top_almamater", "bot_celana_biru", null, null, { wajah: "face_kacamata" }) },
+        npc_bilal:   { name: "Pak Bilal", role: "Satpam Sekolah", gender: "putra", prop: null, eq: SP("putra", "top_seragam_smp", "bot_celana_biru", "head_topi_smp", null, { wajah: "face_semangat", sepatu: "shoe_boots" }) },
+        npc_hasan:   { name: "Pak Hasan", role: "Penjaga Perpustakaan", gender: "putra", prop: "tumpukan_buku", eq: SP("putra", "top_batik", "bot_celana_biru", null, null, { wajah: "face_kacamata" }) },
+        npc_amira:   { name: "Kak Amira", role: "Ketua OSIS", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_seragam_sma", "bot_rok_abu", null, "hijab_sekolah_putih", { aksesori: "acc_lencana_osis" }) },
+        npc_salim:   { name: "Pak Salim", role: "Penjual Kantin", gender: "putra", prop: "keranjang_dagang", eq: SP("putra", "top_olahraga", "bot_celana_training", null, null) },
+        cz_fatimah:  { name: "Bu Fatimah", role: "Ibu Kantin", gender: "putri", prop: "keranjang_dagang", eq: SP("putri", "top_batik", "bot_rok_pramuka", null, "hijab_pramuka") },
+        cz_umar:     { name: "Pak Umar", role: "Tukang Kebun Sekolah", gender: "putra", prop: null, eq: SP("putra", "top_pramuka", "bot_celana_pramuka", "head_topi_sma", null, { sepatu: "shoe_boots" }) },
+        cz_zahra:    { name: "Kak Zahra", role: "Siswi Teladan", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_seragam_smp", "bot_rok_biru", null, "hijab_sekolah_putih", { tas: "bag_ransel_biru" }) },
+        cz_yusuf:    { name: "Pak Yusuf", role: "Kepala Sekolah", gender: "putra", prop: "kitab_guru", eq: SP("putra", "top_almamater", "bot_celana_abu", null, null, { wajah: "face_senyum" }) },
+        cz_khadijah: { name: "Bu Khadijah", role: "Guru IPA", gender: "putri", prop: null, eq: SP("putri", "top_almamater", "bot_rok_abu", null, "hijab_sekolah_biru", { wajah: "face_kacamata" }) },
+        cz_hamzah:   { name: "Kak Hamzah", role: "Kapten Tim Futsal", gender: "putra", prop: null, eq: SP("putra", "top_olahraga", "bot_celana_training", null, null, { sepatu: "shoe_olahraga", wajah: "face_semangat" }) },
+        cz_aisyah:   { name: "Bu Aisyah", role: "Guru Bimbingan Konseling", gender: "putri", prop: "kitab_guru", eq: SP("putri", "top_batik", "bot_rok_biru", null, "hijab_sekolah_abu", { wajah: "face_senyum" }) },
+        cz_ridwan:   { name: "Pak Ridwan", role: "Petugas Kebersihan", gender: "putra", prop: null, eq: SP("putra", "top_pramuka", "bot_celana_pramuka", null, null, { sepatu: "shoe_boots" }) },
+        cz_sumayyah: { name: "Bu Sumayyah", role: "Petugas UKS", gender: "putri", prop: null, eq: SP("putri", "top_seragam_sma", "bot_rok_abu", null, "hijab_sekolah_putih", { wajah: "face_kacamata" }) },
+        cz_idris:    { name: "Pak Idris", role: "Guru Seni Budaya", gender: "putra", prop: "tabung_manuskrip", eq: SP("putra", "top_batik", "bot_celana_biru", null, null) },
+        cz_nadia:    { name: "Kak Nadia", role: "Anggota Klub Fotografi", gender: "putri", prop: null, eq: SP("putri", "top_seragam_sma", "bot_rok_abu", null, "hijab_sekolah_abu", { tas: "bag_ransel_merah" }) },
+        cz_faruq:    { name: "Dik Faruq", role: "Siswa SD yang Penasaran", gender: "putra", prop: null, eq: SP("putra", "top_seragam_sd", "bot_celana_merah", "head_topi_sd", null, { tas: "bag_ransel_merah", rambut: "hair_cepak_pelajar" }) },
+        cz_halimah:  { name: "Bu Halimah", role: "Pustakawan Senior", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_batik", "bot_rok_pramuka", null, "hijab_pramuka", { wajah: "face_kacamata" }) }
+      };
+      function personaFor(id) { return (typeof QBWorld !== "undefined" && QBWorld.isSekolah()) ? (SEKOLAH_PERSONA[id] || null) : null; }
+      function applyPersona(n) {
+        const ps = personaFor(n.id);
+        if (!ps) return n;
+        n.name = ps.name; n.role = ps.role; n.gender = ps.gender;
+        n.appearance = Object.assign({}, n.appearance || {}, { gender: ps.gender, equipped: Object.assign({}, ps.eq), roleProp: ps.prop || null });
+        return n;
+      }
+      function personaName(id, fallback) { const ps = personaFor(id); return ps ? ps.name : fallback; }
+
       // Posisi baru dua warga asli (pintu gedung 3 & 4 kini menghadap alun-alun)
       const MOVED = { npc_mansur: { posX: -40, posZ: 9, rotationY: 1.8 }, npc_bilal: { posX: 40, posZ: 9, rotationY: -1.8 } };
 
@@ -23558,7 +24547,8 @@ module.exports = QRCode;
       // ---------- membangun daftar warga aktif ----------
       function genericDialogue(base, pack) {
         const subj = (pack && pack.subjectName) || "pelajaran";
-        return `Assalamu'alaikum! Aku ${base.name}, ${base.role.toLowerCase()}. Aku punya satu pertanyaan ${subj} untukmu. Kalau benar, kamu dapat koin!`;
+        const hello = (typeof QBWorld !== "undefined") ? QBWorld.current().greeting : "Assalamu'alaikum";
+        return `${hello}! Aku ${base.name}, ${base.role.toLowerCase()}. Aku punya satu pertanyaan ${subj} untukmu. Kalau benar, kamu dapat koin!`;
       }
       function placementSpots(fixed, needed) {
         // kandidat tetap (deterministik): tepi jalan utama, cincin alun-alun, depan pintu gedung
@@ -23610,13 +24600,15 @@ module.exports = QRCode;
           if (r.kind === "original") {
             const n = QBUtil.deepClone(r.base);
             if (!def) { n.dialogue = genericDialogue(n, pack); n.role = n.role.replace(/Ilmu Tajwid/gi, "Ilmu").replace(/Tajwid|Gharib|Waqaf/gi, "Ilmu"); }
+            if (personaFor(n.id)) { applyPersona(n); n.dialogue = genericDialogue(n, pack); }
             if (ov.name) n.name = String(ov.name).slice(0, 40);
             if (ov.role) n.role = String(ov.role).slice(0, 60);
             if (ov.dialogue) n.dialogue = String(ov.dialogue).slice(0, 400);
             return n;
           }
           const s = spots[si++] || [0, 30 + si * 6];
-          const x = r.base;
+          const ps = personaFor(r.base.id);
+          const x = ps ? Object.assign({}, r.base, { name: ps.name, role: ps.role, gender: ps.gender, prop: ps.prop, eq: ps.eq }) : r.base;
           return {
             id: x.id, name: String(ov.name || x.name).slice(0, 40), role: String(ov.role || x.role).slice(0, 60),
             posX: s[0], posZ: s[1], gender: x.gender, avatar: x.id,
@@ -23653,9 +24645,15 @@ module.exports = QRCode;
         if (bw) { bw.target = n; bw.title = `Bantu ${n} Warga Kota`; bw.desc = `Temui ${n} warga kota (tanda !), jawab pertanyaan mereka, dan bantu semuanya.`; }
         if (!isDefault) {
           const bk = side.find(q => q.id === "misi_buku");
-          if (bk) { bk.title = "Kolektor Kitab Ilmu"; bk.desc = "Temukan 5 kitab ilmu yang tersebar di sudut-sudut jalanan kota Qurablox."; }
+          if (bk) { bk.title = "Kolektor Kitab Ilmu"; bk.desc = "Temukan 5 kitab ilmu yang tersebar di sudut-sudut jalanan kota."; }
           const ah = side.find(q => q.id === "misi_npc_ahmad");
           if (ah) { ah.desc = "Sapa Ustaz Ahmad di dekat gedung pertama dan jawab pertanyaannya."; }
+        }
+        const ahW = side.find(q => q.id === "misi_npc_ahmad");
+        if (ahW && personaFor("npc_ahmad")) {
+          const nm = personaName("npc_ahmad", "Ustaz Ahmad");
+          ahW.title = `Pesan ${nm}`;
+          ahW.desc = `Sapa ${nm} di dekat gedung pertama dan jawab pertanyaannya.`;
         }
         const ah2 = side.find(q => q.id === "misi_npc_ahmad");
         if (ah2 && !NPC_DATA.some(x => x.id === "npc_ahmad")) side.splice(side.indexOf(ah2), 1);
@@ -23971,15 +24969,16 @@ module.exports = QRCode;
         ctx.clearRect(0, 0, W, W);
         ctx.save();
         ctx.beginPath(); ctx.arc(R, R, R - 2, 0, Math.PI * 2); ctx.clip();
-        ctx.fillStyle = "#e9d6a8"; ctx.fillRect(0, 0, W, W);
+        const mm = (typeof QBWorld !== "undefined" ? QBWorld.current().minimap : null) || { bg: "#e9d6a8", road: "#c9a96a", plaza: "#7fc8c0", landmark: "#D5A94F" };
+        ctx.fillStyle = mm.bg; ctx.fillRect(0, 0, W, W);
         const px = p.position.x, pz = p.position.z;
         const toScr = (x, z) => { const v = rel(x - px, z - pz); return [R + v.r * k, R - v.f * k]; };
         // jalan utama
-        ctx.strokeStyle = "#c9a96a"; ctx.lineWidth = 8 * k; ctx.lineCap = "butt";
+        ctx.strokeStyle = mm.road; ctx.lineWidth = 8 * k; ctx.lineCap = "butt";
         [[[-94, 0], [94, 0]], [[0, -100], [0, 94]]].forEach(([a, b]) => { const A = toScr(a[0], a[1]), B = toScr(b[0], b[1]); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); });
         // alun-alun & masjid
-        let c = toScr(0, 0); ctx.fillStyle = "#7fc8c0"; ctx.beginPath(); ctx.arc(c[0], c[1], 11 * k, 0, Math.PI * 2); ctx.fill();
-        c = toScr(0, -105); ctx.fillStyle = "#D5A94F"; ctx.beginPath(); ctx.arc(c[0], c[1], 9 * k, 0, Math.PI * 2); ctx.fill();
+        let c = toScr(0, 0); ctx.fillStyle = mm.plaza; ctx.beginPath(); ctx.arc(c[0], c[1], 11 * k, 0, Math.PI * 2); ctx.fill();
+        c = toScr(0, -105); ctx.fillStyle = mm.landmark; ctx.beginPath(); ctx.arc(c[0], c[1], 9 * k, 0, Math.PI * 2); ctx.fill();
         // gedung + pintu
         const passed = CitizenManager.passedSet(activeIdx());
         ContentManager.listBuildings().filter(b => ContentManager.isBuildingActive(b)).forEach((b, i) => {
@@ -24309,7 +25308,7 @@ module.exports = QRCode;
   <div id="modalVerify" class="fixed inset-0 z-[80] bg-[#0b1324]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto hidden">
     <div class="glass-navy max-w-md w-full rounded-3xl p-5 sm:p-6 border border-[#D5A94F]/50 shadow-2xl relative">
       <button type="button" onclick="OnlineUI.closeVerify()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#203858] text-[#D9BE96] hover:text-white flex items-center justify-center" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-      <h3 class="font-display text-lg font-bold text-white mb-2"><i class="fa-solid fa-shield-halved text-[#F5C542]"></i> Verifikasi Sertifikat Qurablox City</h3>
+      <h3 class="font-display text-lg font-bold text-white mb-2"><i class="fa-solid fa-shield-halved text-[#F5C542]"></i> Verifikasi Sertifikat Tuntasia</h3>
       <div id="verifyBody" class="text-[12px] text-[#EDE3D0]"></div>
     </div>
   </div>
