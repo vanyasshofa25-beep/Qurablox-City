@@ -3985,7 +3985,7 @@
 
       const SEKOLAH_DEFAULT = {
         putra: { atasan: "top_seragam_smp", bawahan: "bot_celana_biru", rambut: "hair_cepak_pelajar", warna_rambut: "hcol_hitam", topi_peci: "head_none", wajah: "face_ceria", jilbab: "hijab_none", aksesori: "acc_none", sepatu: "shoe_pantofel", tas: "bag_ransel_biru" },
-        putri: { atasan: "top_seragam_smp", bawahan: "bot_rok_biru", rambut: "hair_none", warna_rambut: "hcol_hitam", topi_peci: "head_none", wajah: "face_ceria", jilbab: "hijab_sekolah_putih", aksesori: "acc_none", sepatu: "shoe_pantofel", tas: "bag_ransel_biru" }
+        putri: { atasan: "top_muslimah_smp", bawahan: "bot_rok_biru", rambut: "hair_none", warna_rambut: "hcol_hitam", topi_peci: "head_none", wajah: "face_ceria", jilbab: "hijab_sekolah_putih", aksesori: "acc_none", sepatu: "shoe_pantofel", tas: "bag_ransel_biru" }
       };
       // Gaya khas 6 karakter resmi di Kota Sekolah (peran, deskripsi, busana bawaan)
       const SEKOLAH_CHAR = {
@@ -3996,11 +3996,11 @@
         kesatria_tajwid: { role: "Atlet Sekolah", desc: "Atlet sekolah yang lincah dan sportif. Belajar sambil bergerak adalah gayanya.",
           outfit: { atasan: "top_olahraga", bawahan: "bot_celana_training", rambut: "hair_cepak_pelajar", topi_peci: "head_none", aksesori: "acc_none", sepatu: "shoe_olahraga", tas: "bag_ransel_merah" } },
         putri_anggun: { role: "Siswi Teladan", desc: "Penyayang, ramah, dan rajin. Selalu siap membantu teman belajar di kelas.",
-          outfit: { atasan: "top_seragam_smp", bawahan: "bot_rok_biru", jilbab: "hijab_sekolah_pink", aksesori: "acc_papan_nama", sepatu: "shoe_putri_pink", tas: "bag_tas_bunga" } },
-        ratu_cahaya: { role: "Ketua Kelas", desc: "Bijak, teliti, dan inspiratif. Menjadi teladan di kelas dengan batik kebanggaannya.",
-          outfit: { atasan: "top_batik", bawahan: "bot_rok_abu", jilbab: "hijab_sekolah_lavender", aksesori: "acc_selempang_ketua", sepatu: "shoe_pantofel", tas: "bag_buku_pelajaran" } },
+          outfit: { atasan: "top_cardigan_pink", bawahan: "bot_rok_biru", jilbab: "hijab_sekolah_pink", aksesori: "acc_papan_nama", sepatu: "shoe_putri_pink", tas: "bag_tas_bunga" } },
+        ratu_cahaya: { role: "Ketua Kelas", desc: "Bijak, teliti, dan inspiratif. Menjadi teladan di kelas dengan kardigan lilac kesayangannya.",
+          outfit: { atasan: "top_cardigan_lilac", bawahan: "bot_rok_abu", jilbab: "hijab_sekolah_lavender", aksesori: "acc_selempang_ketua", sepatu: "shoe_pantofel", tas: "bag_buku_pelajaran" } },
         putri_bintang: { role: "Siswi Kreatif", desc: "Kreatif, ceria, dan penuh rasa ingin tahu. Gemar bereksperimen dan belajar hal baru.",
-          outfit: { atasan: "top_seragam_sma", bawahan: "bot_rok_abu", jilbab: "hijab_sekolah_mint", aksesori: "acc_none", sepatu: "shoe_putri_mint", tas: "bag_tas_bintang" } }
+          outfit: { atasan: "top_cardigan_mint", bawahan: "bot_rok_biru", jilbab: "hijab_sekolah_mint", aksesori: "acc_none", sepatu: "shoe_putri_mint", tas: "bag_tas_bintang" } }
       };
       // Info kartu karakter mengikuti dunia aktif
       function charInfo(av) {
@@ -4037,8 +4037,11 @@
         const w = worldId || currentId();
         const def = defaultOutfit(avDef, gender, w);
         const out = Object.assign({}, def, eq || {});
+        const g = gender || (avDef && avDef.gender) || "putra";
         Object.keys(WARDROBE_CATALOG).forEach(cat => {
-          if (!itemAllowedById(cat, out[cat], w)) out[cat] = def[cat] || (cat === "jilbab" ? "hijab_none" : (cat === "topi_peci" ? "head_none" : (WARDROBE_CATALOG[cat][0] || {}).id));
+          const it = (WARDROBE_CATALOG[cat] || []).find(x => x.id === out[cat]);
+          const genderOk = !it || !it.genderOnly || it.genderOnly === g;
+          if (!genderOk || !itemAllowedById(cat, out[cat], w)) out[cat] = def[cat] || (cat === "jilbab" ? "hijab_none" : (cat === "topi_peci" ? "head_none" : (WARDROBE_CATALOG[cat][0] || {}).id));
         });
         return out;
       }
@@ -4113,13 +4116,22 @@
       const S = ["sekolah"];
       const add = (cat, items) => items.forEach(it => { if (!WARDROBE_CATALOG[cat].some(x => x.id === it.id)) WARDROBE_CATALOG[cat].push(Object.assign({ worlds: S }, it)); });
       add("atasan", [
-        { id: "top_seragam_smp", name: "Seragam SMP Putih", cost: 0, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0x1E3A8A, badge: 0x1E3A8A }, icon: "fa-shirt", desc: "Kemeja putih berdasi biru dongker khas SMP." },
-        { id: "top_seragam_sd", name: "Seragam SD Putih", cost: 20, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0xB91C1C, badge: 0xB91C1C }, icon: "fa-shirt", desc: "Kemeja putih berdasi merah khas SD." },
-        { id: "top_seragam_sma", name: "Seragam SMA Putih", cost: 20, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0x6B7280, badge: 0x6B7280 }, icon: "fa-shirt", desc: "Kemeja putih berdasi abu-abu khas SMA." },
-        { id: "top_pramuka", name: "Seragam Pramuka", cost: 35, color: 0xC8A46E, uniform: { collar: 0xC8A46E, pocket: 0xA9874F, scarf: true }, icon: "fa-campground", desc: "Seragam cokelat muda lengkap dengan hasduk merah putih." },
-        { id: "top_batik", name: "Kemeja Batik Sekolah", cost: 40, color: 0x8A4B1E, uniform: { collar: 0x8A4B1E, batik: 0xE7B864 }, icon: "fa-shirt", desc: "Kemeja batik bermotif emas untuk hari Kamis/Jumat." },
-        { id: "top_olahraga", name: "Kaos Olahraga", cost: 25, color: 0x2563EB, uniform: { collar: 0xFFFFFF, sport: 0xFFFFFF }, icon: "fa-person-running", desc: "Kaos olahraga biru bergaris putih yang lincah." },
-        { id: "top_almamater", name: "Jas Almamater Biru", cost: 50, color: 0x1D4ED8, uniform: { collar: 0x1D4ED8, blazer: 0xFFFFFF, tie: 0xB91C1C, badge: 0xF5C542 }, icon: "fa-user-tie", desc: "Jas almamater dengan kemeja putih dan dasi merah." }
+        { id: "top_seragam_smp", genderOnly: "putra", name: "Seragam SMP Putih", cost: 0, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0x1E3A8A, badge: 0x1E3A8A }, icon: "fa-shirt", desc: "Kemeja putih berdasi biru dongker khas SMP." },
+        { id: "top_seragam_sd", genderOnly: "putra", name: "Seragam SD Putih", cost: 20, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0xB91C1C, badge: 0xB91C1C }, icon: "fa-shirt", desc: "Kemeja putih berdasi merah khas SD." },
+        { id: "top_seragam_sma", genderOnly: "putra", name: "Seragam SMA Putih", cost: 20, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0x6B7280, badge: 0x6B7280 }, icon: "fa-shirt", desc: "Kemeja putih berdasi abu-abu khas SMA." },
+        { id: "top_pramuka", genderOnly: "putra", name: "Seragam Pramuka", cost: 35, color: 0xC8A46E, uniform: { collar: 0xC8A46E, pocket: 0xA9874F, scarf: true }, icon: "fa-campground", desc: "Seragam cokelat muda lengkap dengan hasduk merah putih." },
+        { id: "top_batik", genderOnly: "putra", name: "Kemeja Batik Sekolah", cost: 40, color: 0x8A4B1E, uniform: { collar: 0x8A4B1E, batik: 0xE7B864 }, icon: "fa-shirt", desc: "Kemeja batik bermotif emas untuk hari Kamis/Jumat." },
+        { id: "top_olahraga", genderOnly: "putra", name: "Kaos Olahraga", cost: 25, color: 0x2563EB, uniform: { collar: 0xFFFFFF, sport: 0xFFFFFF }, icon: "fa-person-running", desc: "Kaos olahraga biru bergaris putih yang lincah." },
+        { id: "top_muslimah_smp", genderOnly: "putri", name: "Seragam Muslimah SMP", cost: 0, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0x1E3A8A, badge: 0x1E3A8A, girl: true }, icon: "fa-person-dress", desc: "Tunik putih panjang berpita biru dongker khas SMP." },
+        { id: "top_muslimah_sd", genderOnly: "putri", name: "Seragam Muslimah SD", cost: 20, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0xB91C1C, badge: 0xB91C1C, girl: true }, icon: "fa-person-dress", desc: "Tunik putih panjang berpita merah khas SD." },
+        { id: "top_muslimah_sma", genderOnly: "putri", name: "Seragam Muslimah SMA", cost: 20, color: 0xFFFFFF, uniform: { collar: 0xFFFFFF, tie: 0x6B7280, badge: 0x6B7280, girl: true }, icon: "fa-person-dress", desc: "Tunik putih panjang berpita abu-abu khas SMA." },
+        { id: "top_cardigan_pink", genderOnly: "putri", name: "Kardigan Rajut Pink", cost: 35, color: 0xF472B6, uniform: { collar: 0xFFFFFF, blazer: 0xFFFFFF, tie: 0xBE185D, trim: 0xFBCFE8, girl: true }, icon: "fa-person-dress", desc: "Kardigan rajut pink di atas tunik putih, berpita merah muda." },
+        { id: "top_cardigan_lilac", genderOnly: "putri", name: "Kardigan Rajut Lilac", cost: 35, color: 0xA78BFA, uniform: { collar: 0xFFFFFF, blazer: 0xFFFFFF, tie: 0x6D28D9, trim: 0xDDD6FE, girl: true }, icon: "fa-person-dress", desc: "Kardigan rajut ungu lilac yang lembut, berpita ungu." },
+        { id: "top_cardigan_mint", genderOnly: "putri", name: "Kardigan Rajut Mint", cost: 35, color: 0x5EEAD4, uniform: { collar: 0xFFFFFF, blazer: 0xFFFFFF, tie: 0x0F766E, trim: 0xCCFBF1, girl: true }, icon: "fa-person-dress", desc: "Kardigan rajut mint segar, berpita hijau toska." },
+        { id: "top_batik_putri", genderOnly: "putri", name: "Tunik Batik Putri", cost: 40, color: 0x9D174D, uniform: { collar: 0x9D174D, batik: 0xF5C542, girl: true }, icon: "fa-person-dress", desc: "Tunik batik panjang bermotif emas untuk hari Kamis/Jumat." },
+        { id: "top_pramuka_putri", genderOnly: "putri", name: "Seragam Pramuka Putri", cost: 35, color: 0xC8A46E, uniform: { collar: 0xC8A46E, pocket: 0xA9874F, scarf: true, girl: true }, icon: "fa-campground", desc: "Tunik pramuka cokelat muda dengan hasduk merah putih." },
+        { id: "top_olahraga_putri", genderOnly: "putri", name: "Kaos Olahraga Putri", cost: 25, color: 0x2563EB, uniform: { collar: 0xFFFFFF, sport: 0xFFFFFF, girl: true }, icon: "fa-person-running", desc: "Kaos olahraga lengan panjang yang longgar dan nyaman." },
+        { id: "top_almamater", genderOnly: "putra", name: "Jas Almamater Biru", cost: 50, color: 0x1D4ED8, uniform: { collar: 0x1D4ED8, blazer: 0xFFFFFF, tie: 0xB91C1C, badge: 0xF5C542 }, icon: "fa-user-tie", desc: "Jas almamater dengan kemeja putih dan dasi merah." }
       ]);
       add("bawahan", [
         { id: "bot_celana_biru", name: "Celana Biru Dongker (SMP)", cost: 0, color: 0x1E3A8A, genderOnly: "putra", icon: "fa-socks", desc: "Celana panjang biru dongker seragam SMP." },
@@ -7223,6 +7235,8 @@ ${errMsg}`);
 
         // --- TUNTASIA: SERAGAM SEKOLAH (Kota Sekolah) ---
         const uni = itemAtasan && itemAtasan.uniform ? itemAtasan.uniform : null;
+        // Seragam putri: tunik panjang, kerah bulat, pita, tanpa ikat pinggang, rok panjang berlipit
+        const girlUni = !!uni && gender === "putri";
         if (uni) {
           const mat = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r === undefined ? 0.55 : r });
           if (uni.blazer !== undefined) {
@@ -7234,6 +7248,15 @@ ${errMsg}`);
               const lapel = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.5, 0.08), mat(darkenColor(colorAtasan, 0.75)));
               lapel.position.set(sd * 0.48, 0.45, 0.69); lapel.rotation.z = sd * 0.22;
               torsoGroup.add(lapel);
+            });
+          } else if (girlUni) {
+            // Kerah bulat (peter pan) untuk seragam putri
+            [-1, 1].forEach(sd => {
+              const lobe = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.07, 18), mat(uni.collar !== undefined ? uni.collar : 0xFFFFFF, 0.5));
+              lobe.rotation.x = Math.PI / 2;
+              lobe.scale.set(1, 1, 0.62);
+              lobe.position.set(sd * 0.27, 1.0, 0.67);
+              torsoGroup.add(lobe);
             });
           } else {
             // Kerah kemeja (dua segitiga) + kancing
@@ -7251,7 +7274,24 @@ ${errMsg}`);
               });
             }
           }
-          if (uni.tie !== undefined) {
+          if (uni.tie !== undefined && girlUni) {
+            // Pita (dasi kupu-kupu) di kerah
+            const bowMat = mat(uni.tie, 0.45);
+            // Pita di dada (tepat di bawah jilbab agar terlihat)
+            const bowY = 0.02;
+            [-1, 1].forEach(sd => {
+              const wing = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.44, 4), bowMat);
+              wing.rotation.z = sd * Math.PI / 2;
+              wing.scale.set(1, 1, 0.4);
+              wing.position.set(sd * 0.22, bowY, 0.74);
+              const tail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.42, 0.04), bowMat);
+              tail.position.set(sd * 0.09, bowY - 0.26, 0.73); tail.rotation.z = sd * 0.28;
+              torsoGroup.add(wing, tail);
+            });
+            const knot = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), bowMat);
+            knot.position.set(0, bowY, 0.77);
+            torsoGroup.add(knot);
+          } else if (uni.tie !== undefined) {
             const tieMat = mat(uni.tie, 0.45);
             const knot = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.2, 0.1), tieMat);
             knot.position.set(0, 0.92, 0.7);
@@ -7311,6 +7351,19 @@ ${errMsg}`);
             chest.position.y = 0.55;
             torsoGroup.add(chest);
           }
+        }
+
+        if (girlUni) {
+          // Bagian bawah tunik (baju kurung) menutupi pinggul, sedikit mengembang
+          const tunic = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.26, 0.62, 18), new THREE.MeshStandardMaterial({ color: colorAtasan, roughness: 0.55 }));
+          tunic.position.y = -1.26;
+          tunic.scale.set(1, 1, 0.7);
+          tunic.castShadow = true;
+          torsoGroup.add(tunic);
+          const tHem = new THREE.Mesh(new THREE.CylinderGeometry(1.27, 1.27, 0.07, 18), new THREE.MeshStandardMaterial({ color: (uni.trim !== undefined ? uni.trim : darkenColor(colorAtasan, 0.85)), roughness: 0.5 }));
+          tHem.position.y = -1.57;
+          tHem.scale.set(1, 1, 0.7);
+          torsoGroup.add(tHem);
         }
 
         // --- OFFICIAL CHARACTER GARMENT STYLES (Raja / Pangeran / Kesatria / Putri) ---
@@ -7375,9 +7428,22 @@ ${errMsg}`);
           const isOfficialLong = Boolean(itemAtasan && itemAtasan.long);
           const skirtColor = isOfficialLong ? colorAtasan : ((gender === "putri" && equipped.atasan === "top_tunik_ivory") ? colorAtasan : colorBawahan);
           const skirtMat = new THREE.MeshStandardMaterial({ color: skirtColor, roughness: 0.6 });
-          const skirtGeo = new THREE.CylinderGeometry(1.12, 1.36, isOfficialLong ? 1.3 : 1.45, 14);
+          const skirtGeo = girlUni ? new THREE.CylinderGeometry(1.1, 1.5, 1.62, 20) : new THREE.CylinderGeometry(1.12, 1.36, isOfficialLong ? 1.3 : 1.45, 14);
           const skirtMesh = new THREE.Mesh(skirtGeo, skirtMat);
-          skirtMesh.position.y = isOfficialLong ? -1.48 : -1.55;
+          skirtMesh.position.y = girlUni ? -1.62 : (isOfficialLong ? -1.48 : -1.55);
+          if (girlUni) {
+            // Lipatan rok (plisket)
+            const pleatMat = new THREE.MeshStandardMaterial({ color: darkenColor(skirtColor, 0.78), roughness: 0.6 });
+            for (let k = 0; k < 10; k++) {
+              const a = (k / 10) * Math.PI * 2;
+              const pl = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.42, 0.04), pleatMat);
+              pl.position.set(Math.sin(a) * 1.29, -1.66, Math.cos(a) * 1.29 * 0.72);
+              pl.rotation.y = a;
+              pl.rotation.x = Math.cos(a) * 0.12;
+              pl.rotation.z = -Math.sin(a) * 0.12;
+              torsoGroup.add(pl);
+            }
+          }
           skirtMesh.scale.set(1.0, 1.0, 0.72);
           skirtMesh.castShadow = true;
           torsoGroup.add(skirtMesh);
@@ -7391,8 +7457,8 @@ ${errMsg}`);
           }
 
           // Golden hem trim at bottom of tunic/skirt
-          const hemTrim = new THREE.Mesh(new THREE.CylinderGeometry(1.37, 1.38, 0.12, 14), isOfficialLong ? trimMat : (uni ? new THREE.MeshStandardMaterial({ color: darkenColor(colorBawahan, 0.7), roughness: 0.6 }) : goldMat));
-          hemTrim.position.y = isOfficialLong ? -2.1 : -2.22;
+          const hemTrim = new THREE.Mesh(girlUni ? new THREE.CylinderGeometry(1.51, 1.52, 0.1, 20) : new THREE.CylinderGeometry(1.37, 1.38, 0.12, 14), isOfficialLong ? trimMat : (uni ? new THREE.MeshStandardMaterial({ color: darkenColor(colorBawahan, 0.7), roughness: 0.6 }) : goldMat));
+          hemTrim.position.y = girlUni ? -2.39 : (isOfficialLong ? -2.1 : -2.22);
           hemTrim.scale.set(1.0, 1.0, 0.72);
           torsoGroup.add(hemTrim);
         }
@@ -7411,8 +7477,10 @@ ${errMsg}`);
         const beltGeo = new THREE.BoxGeometry(2.16, 0.32, 1.36);
         const beltMesh = new THREE.Mesh(beltGeo, uni ? new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.5 }) : goldMat);
         beltMesh.position.y = -1.05;
+        beltMesh.visible = !girlUni;
         const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.42, 1.42), new THREE.MeshStandardMaterial({ color: uni ? 0xCBD5E1 : 0xfef08a, metalness: 0.9, roughness: 0.15 }));
         buckle.position.y = -1.05;
+        buckle.visible = !girlUni;
         torsoGroup.add(beltMesh, buckle);
 
         // Aksesori on Torso
@@ -7488,8 +7556,8 @@ ${errMsg}`);
           bagGroup.add(bagBody, bagFlap, frontPocket);
           const strapMat = new THREE.MeshStandardMaterial({ color: 0x1F2937, roughness: 0.6 });
           [-0.55, 0.55].forEach(x => {
-            const strap = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.9, 0.08), strapMat);
-            strap.position.set(x, 0.1, 0.7);
+            const strap = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.7, 0.08), strapMat);
+            strap.position.set(x, 0.92, 0.7);
             torsoGroup.add(strap);
           });
           torsoGroup.add(bagGroup);
@@ -24960,25 +25028,25 @@ module.exports = QRCode;
       }, extra || {});
       const SEKOLAH_PERSONA = {
         npc_ahmad:   { name: "Pak Ahmad", role: "Wali Kelas", gender: "putra", prop: "kitab_guru", eq: SP("putra", "top_batik", "bot_celana_abu", null, null, { wajah: "face_senyum" }) },
-        npc_maryam:  { name: "Bu Maryam", role: "Guru Bahasa Indonesia", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_batik", "bot_rok_abu", null, "hijab_sekolah_abu", { wajah: "face_senyum" }) },
+        npc_maryam:  { name: "Bu Maryam", role: "Guru Bahasa Indonesia", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_batik_putri", "bot_rok_abu", null, "hijab_sekolah_abu", { wajah: "face_senyum" }) },
         npc_mansur:  { name: "Pak Mansur", role: "Guru Matematika", gender: "putra", prop: "kitab_guru", eq: SP("putra", "top_almamater", "bot_celana_biru", null, null, { wajah: "face_kacamata" }) },
         npc_bilal:   { name: "Pak Bilal", role: "Satpam Sekolah", gender: "putra", prop: null, eq: SP("putra", "top_seragam_smp", "bot_celana_biru", "head_topi_smp", null, { wajah: "face_semangat", sepatu: "shoe_boots" }) },
         npc_hasan:   { name: "Pak Hasan", role: "Penjaga Perpustakaan", gender: "putra", prop: "tumpukan_buku", eq: SP("putra", "top_batik", "bot_celana_biru", null, null, { wajah: "face_kacamata" }) },
-        npc_amira:   { name: "Kak Amira", role: "Ketua OSIS", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_seragam_sma", "bot_rok_abu", null, "hijab_sekolah_putih", { aksesori: "acc_lencana_osis" }) },
+        npc_amira:   { name: "Kak Amira", role: "Ketua OSIS", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_muslimah_sma", "bot_rok_abu", null, "hijab_sekolah_putih", { aksesori: "acc_lencana_osis" }) },
         npc_salim:   { name: "Pak Salim", role: "Penjual Kantin", gender: "putra", prop: "keranjang_dagang", eq: SP("putra", "top_olahraga", "bot_celana_training", null, null) },
-        cz_fatimah:  { name: "Bu Fatimah", role: "Ibu Kantin", gender: "putri", prop: "keranjang_dagang", eq: SP("putri", "top_batik", "bot_rok_pramuka", null, "hijab_pramuka") },
+        cz_fatimah:  { name: "Bu Fatimah", role: "Ibu Kantin", gender: "putri", prop: "keranjang_dagang", eq: SP("putri", "top_batik_putri", "bot_rok_pramuka", null, "hijab_pramuka") },
         cz_umar:     { name: "Pak Umar", role: "Tukang Kebun Sekolah", gender: "putra", prop: null, eq: SP("putra", "top_pramuka", "bot_celana_pramuka", "head_topi_sma", null, { sepatu: "shoe_boots" }) },
-        cz_zahra:    { name: "Kak Zahra", role: "Siswi Teladan", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_seragam_smp", "bot_rok_biru", null, "hijab_sekolah_putih", { tas: "bag_ransel_biru" }) },
+        cz_zahra:    { name: "Kak Zahra", role: "Siswi Teladan", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_muslimah_smp", "bot_rok_biru", null, "hijab_sekolah_putih", { tas: "bag_ransel_biru" }) },
         cz_yusuf:    { name: "Pak Yusuf", role: "Kepala Sekolah", gender: "putra", prop: "kitab_guru", eq: SP("putra", "top_almamater", "bot_celana_abu", null, null, { wajah: "face_senyum" }) },
-        cz_khadijah: { name: "Bu Khadijah", role: "Guru IPA", gender: "putri", prop: null, eq: SP("putri", "top_almamater", "bot_rok_abu", null, "hijab_sekolah_biru", { wajah: "face_kacamata" }) },
+        cz_khadijah: { name: "Bu Khadijah", role: "Guru IPA", gender: "putri", prop: null, eq: SP("putri", "top_cardigan_mint", "bot_rok_abu", null, "hijab_sekolah_biru", { wajah: "face_kacamata" }) },
         cz_hamzah:   { name: "Kak Hamzah", role: "Kapten Tim Futsal", gender: "putra", prop: null, eq: SP("putra", "top_olahraga", "bot_celana_training", null, null, { sepatu: "shoe_olahraga", wajah: "face_semangat" }) },
-        cz_aisyah:   { name: "Bu Aisyah", role: "Guru Bimbingan Konseling", gender: "putri", prop: "kitab_guru", eq: SP("putri", "top_batik", "bot_rok_biru", null, "hijab_sekolah_abu", { wajah: "face_senyum" }) },
+        cz_aisyah:   { name: "Bu Aisyah", role: "Guru Bimbingan Konseling", gender: "putri", prop: "kitab_guru", eq: SP("putri", "top_batik_putri", "bot_rok_biru", null, "hijab_sekolah_abu", { wajah: "face_senyum" }) },
         cz_ridwan:   { name: "Pak Ridwan", role: "Petugas Kebersihan", gender: "putra", prop: null, eq: SP("putra", "top_pramuka", "bot_celana_pramuka", null, null, { sepatu: "shoe_boots" }) },
-        cz_sumayyah: { name: "Bu Sumayyah", role: "Petugas UKS", gender: "putri", prop: null, eq: SP("putri", "top_seragam_sma", "bot_rok_abu", null, "hijab_sekolah_putih", { wajah: "face_kacamata" }) },
+        cz_sumayyah: { name: "Bu Sumayyah", role: "Petugas UKS", gender: "putri", prop: null, eq: SP("putri", "top_muslimah_sma", "bot_rok_abu", null, "hijab_sekolah_putih", { wajah: "face_kacamata" }) },
         cz_idris:    { name: "Pak Idris", role: "Guru Seni Budaya", gender: "putra", prop: "tabung_manuskrip", eq: SP("putra", "top_batik", "bot_celana_biru", null, null) },
-        cz_nadia:    { name: "Kak Nadia", role: "Anggota Klub Fotografi", gender: "putri", prop: null, eq: SP("putri", "top_seragam_sma", "bot_rok_abu", null, "hijab_sekolah_abu", { tas: "bag_ransel_merah" }) },
+        cz_nadia:    { name: "Kak Nadia", role: "Anggota Klub Fotografi", gender: "putri", prop: null, eq: SP("putri", "top_muslimah_sma", "bot_rok_abu", null, "hijab_sekolah_abu", { tas: "bag_ransel_merah" }) },
         cz_faruq:    { name: "Dik Faruq", role: "Siswa SD yang Penasaran", gender: "putra", prop: null, eq: SP("putra", "top_seragam_sd", "bot_celana_merah", "head_topi_sd", null, { tas: "bag_ransel_merah", rambut: "hair_cepak_pelajar" }) },
-        cz_halimah:  { name: "Bu Halimah", role: "Pustakawan Senior", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_batik", "bot_rok_pramuka", null, "hijab_pramuka", { wajah: "face_kacamata" }) }
+        cz_halimah:  { name: "Bu Halimah", role: "Pustakawan Senior", gender: "putri", prop: "tumpukan_buku", eq: SP("putri", "top_batik_putri", "bot_rok_pramuka", null, "hijab_pramuka", { wajah: "face_kacamata" }) }
       };
       function personaFor(id) { return (typeof QBWorld !== "undefined" && QBWorld.isSekolah()) ? (SEKOLAH_PERSONA[id] || null) : null; }
       function applyPersona(n) {
