@@ -883,6 +883,21 @@
       [id^="vpBtnAction_P"] i, [id^="vpBtnJump_P"] i { font-size: calc(.9rem * var(--qbz)) !important; }
       [id^="vpBtnAction_P"] span, [id^="vpBtnJump_P"] span { font-size: calc(8px * var(--qbz)) !important; }
     }
+
+    /* ===== Nyawa & Combo ===== */
+    .qb-hearts { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; padding: 2px 8px; border-radius: 999px; background: rgba(244,63,94,.12); border: 1px solid rgba(244,63,94,.35); }
+    .qb-heart { color: #f43f5e; font-size: 13px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); transition: transform .2s, opacity .3s; }
+    .qb-heart.is-lost { color: #64748b; opacity: .35; transform: scale(.85); }
+    .qb-combo { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; flex-shrink: 0; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 900; color: #fff7ed; background: linear-gradient(135deg, #f97316, #f59e0b); box-shadow: 0 0 0 2px rgba(249,115,22,.25); animation: qbComboIn .35s cubic-bezier(.2,1.6,.4,1); }
+    .qb-combo.is-hot { background: linear-gradient(135deg, #ef4444, #f97316); box-shadow: 0 0 12px rgba(239,68,68,.55); }
+    @keyframes qbComboIn { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .qb-fx-host { position: relative; }
+    .qb-fx-pop { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); z-index: 40; pointer-events: none; white-space: nowrap; font-family: Fredoka, system-ui, sans-serif; font-weight: 800; font-size: 22px; padding: .45rem 1rem; border-radius: 999px; animation: qbFxPop 1.35s ease-out forwards; box-shadow: 0 10px 28px rgba(0,0,0,.35); }
+    .qb-fx-pop.is-combo { color: #fff7ed; background: linear-gradient(135deg, #f97316, #f59e0b); }
+    .qb-fx-pop.is-combo.hot { background: linear-gradient(135deg, #ef4444, #f97316); font-size: 26px; }
+    .qb-fx-pop.is-heart { color: #fff1f2; background: linear-gradient(135deg, #e11d48, #9f1239); }
+    @keyframes qbFxPop { 0% { transform: translate(-50%, -30%) scale(.5); opacity: 0; } 18% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 70% { transform: translate(-50%, -62%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -85%) scale(.95); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .qb-fx-pop, .qb-combo { animation: none !important; } }
 </style>
 </head>
 <body class="relative min-h-screen bg-[#0b1324] text-[#EDE3D0] overflow-x-hidden">
@@ -2721,14 +2736,15 @@
         </div>
 
         <!-- Tab B: Quiz Area -->
-        <div id="sessionContent_quiz" class="space-y-4 hidden">
+        <div id="sessionContent_quiz" class="space-y-4 hidden qb-fx-host">
           <div class="p-3 bg-[#0b1324]/90 rounded-2xl border border-[#203858] space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <span id="quizModeLabel" class="qb-chip"><i class="fa-solid fa-pencil"></i> Latihan</span>
                 <span id="quizQuestionCounter" class="text-xs font-black text-[#F3E5AB]">Pertanyaan 1 dari 5</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center justify-end gap-2 min-w-0">
+                <span id="quizFxBox" class="inline-flex items-center gap-1.5 shrink-0"></span>
                 <span id="quizCategoryChip" class="qb-chip hidden"></span>
                 <div id="quizTimerWrapper" class="qb-timer" title="Sisa waktu">
                   <i class="fa-solid fa-stopwatch"></i>
@@ -2773,7 +2789,7 @@
           <div>
             <span id="resultStatusBadge" class="qb-status-badge pass">LULUS</span>
             <h4 class="font-display text-2xl font-bold text-white mt-2" id="resultTitle">Selamat! Tantangan Selesai</h4>
-            <p class="text-xs text-[#D9BE96] max-w-md mx-auto mt-1" id="resultSubtitle">Kamu telah menyelesaikan tantangan dengan baik.</p>
+            <p class="text-xs text-[#D9BE96] max-w-md mx-auto mt-1 whitespace-pre-line" id="resultSubtitle">Kamu telah menyelesaikan tantangan dengan baik.</p>
           </div>
 
           <div class="qb-score-ring">
@@ -4883,6 +4899,7 @@
         timerMode: "per_question",
         kkm: 75,
         coinMultiplier: 1.0,
+        lives: 3,
         questionCount: 5,
         practiceCount: 0,
         shuffleQuestions: true,
@@ -4968,7 +4985,7 @@
       function normalizeQuizOverride(o) {
         if (!o || typeof o !== "object") return null;
         const out = {};
-        ["duration", "kkm", "questionCount", "practiceCount"].forEach(k => {
+        ["duration", "kkm", "questionCount", "practiceCount", "lives"].forEach(k => {
           if (o[k] !== undefined && o[k] !== null && o[k] !== "" && Number.isFinite(Number(o[k]))) out[k] = Number(o[k]);
         });
         if (o.coinMultiplier !== undefined && Number.isFinite(Number(o.coinMultiplier))) out.coinMultiplier = Number(o.coinMultiplier);
@@ -4995,6 +5012,8 @@
         if (kkm >= 0 && kkm <= 100) out.kkm = kkm;
         const mult = parseFloat(src.coinMultiplier);
         if (mult > 0 && mult <= 10) out.coinMultiplier = mult;
+        const lv = parseInt(src.lives, 10);
+        if (lv >= 0 && lv <= 10) out.lives = lv;
         const qc = parseInt(src.questionCount, 10);
         if (qc >= 1 && qc <= 200) out.questionCount = qc;
         const pc = parseInt(src.practiceCount, 10);
@@ -5855,6 +5874,71 @@
       return { getSettings, availability, selectQuestions, prepareQuestion, createSession, computeRewards, isPlayable };
     })();
     if (typeof window !== "undefined") window.QuizEngine = QuizEngine;
+
+    /* =======================================================================
+       MODULE 3F: NYAWA & COMBO (Ujian Tantangan & Latihan)
+       - Nyawa (❤️) hanya di Ujian Tantangan; jumlah diatur guru (0 = tanpa nyawa).
+         Jawaban salah / waktu habis mengurangi 1 nyawa. Nyawa habis → ujian
+         berakhir dan sisa soal dihitung tidak dijawab.
+       - Combo = jawaban benar berturut-turut (Latihan & Ujian). Bonus koin combo
+         hanya ikut diberikan bersama hadiah ujian pertama yang lulus KKM.
+       ======================================================================= */
+    const QuizFX = (() => {
+      function init(st, isChallenge, settings) {
+        st.livesMax = isChallenge ? Math.max(0, Math.min(10, Number(settings && settings.lives) || 0)) : 0;
+        st.lives = st.livesMax;
+        st.combo = 0;
+        st.maxCombo = 0;
+        st.outOfLives = false;
+        return st;
+      }
+      function onAnswer(st, ok) {
+        if (ok) { st.combo = (st.combo || 0) + 1; st.maxCombo = Math.max(st.maxCombo || 0, st.combo); }
+        else {
+          st.combo = 0;
+          if (st.livesMax > 0) { st.lives = Math.max(0, (st.lives || 0) - 1); if (st.lives === 0) st.outOfLives = true; }
+        }
+        return st;
+      }
+      function bonus(maxCombo) { return maxCombo >= 3 ? Math.min(30, (maxCombo - 2) * 5) : 0; }
+      function heartsHtml(st) {
+        if (!st || !st.livesMax) return "";
+        let h = "";
+        for (let i = 0; i < st.livesMax; i++) h += `<i class="fa-solid fa-heart qb-heart${i < st.lives ? "" : " is-lost"}"></i>`;
+        return `<span class="qb-hearts" title="Nyawa: ${st.lives} dari ${st.livesMax}" aria-label="Nyawa ${st.lives} dari ${st.livesMax}">${h}</span>`;
+      }
+      function comboHtml(st) {
+        if (!st || (st.combo || 0) < 2) return "";
+        return `<span class="qb-combo${st.combo >= 5 ? " is-hot" : ""}" title="Jawaban benar berturut-turut">🔥 x${st.combo}</span>`;
+      }
+      function pop(host, html, cls) {
+        if (!host) return;
+        host.querySelectorAll(":scope > .qb-fx-pop").forEach(x => x.remove());
+        const el = document.createElement("div");
+        el.className = "qb-fx-pop " + (cls || "");
+        el.innerHTML = html;
+        host.appendChild(el);
+        setTimeout(() => { try { el.remove(); } catch (e) {} }, 1400);
+      }
+      // Efek setelah menjawab: popup combo / kehilangan nyawa
+      function feedback(host, st, ok) {
+        if (ok && st.combo >= 2) {
+          const txt = st.combo >= 5 ? `🔥 COMBO x${st.combo}! Luar biasa!` : (st.combo >= 3 ? `🔥 COMBO x${st.combo}!` : `🔥 Combo x${st.combo}`);
+          pop(host, txt, st.combo >= 3 ? "is-combo hot" : "is-combo");
+          if (st.combo >= 3) { try { GameAudio.playCoin(); } catch (e) {} }
+        } else if (!ok && st.livesMax > 0) {
+          pop(host, st.outOfLives ? "💔 Nyawa habis!" : `💔 -1 Nyawa (sisa ${st.lives})`, "is-heart");
+        }
+      }
+      function summary(st) {
+        const parts = [];
+        if ((st.maxCombo || 0) >= 2) parts.push(`🔥 Combo terbaik x${st.maxCombo}`);
+        if (st.livesMax > 0) parts.push(st.outOfLives ? "💔 Nyawa habis — sisa soal dihitung tidak dijawab" : `❤️ Sisa nyawa ${st.lives}/${st.livesMax}`);
+        return parts.join(" • ");
+      }
+      return { init, onAnswer, bonus, heartsHtml, comboHtml, feedback, summary };
+    })();
+    if (typeof window !== "undefined") window.QuizFX = QuizFX;
 
     /* =======================================================================
        MODULE 4: QUESTS DATA (MAIN & SIDE MISSIONS)
@@ -15368,6 +15452,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
                       <span>${isChallenge ? `Ujian Tantangan (KKM: ${esc(settings.kkm)})` : 'Latihan Terbimbing (Tanpa Batas Waktu)'}</span>
                     </span>
                     <div class="flex items-center gap-2 font-mono font-bold">
+                      <span id="vpFx_${playerIdx}" class="inline-flex items-center gap-1.5 font-sans">${QuizFX.heartsHtml(sess) + QuizFX.comboHtml(sess)}</span>
                       ${isChallenge ? `<span id="vpTimerBadge_${playerIdx}" class="qb-timer" title="Waktu ${timerLabel}"><i class="fa-solid fa-clock"></i><span id="vpTimer_${playerIdx}">${esc(fmtClock(sess.timeRemaining))}</span></span>` : ''}
                       <span class="px-2 py-0.5 rounded-md bg-[#101D38] border border-[#203858]">Soal ${sess.questionIdx + 1} / ${sess.questions.length}</span>
                     </div>
@@ -15396,7 +15481,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
           const isChallenge = sess.activeTab === 'challenge_result';
           let note = "";
           if (!isChallenge) note = "0 Koin & 0 XP (Latihan Terbimbing dapat diulang tanpa batas untuk memperkuat pemahaman sebelum Ujian Tantangan).";
-          else if (r.passed && r.earnedCoins + r.earnedXp > 0) note = `Alhamdulillah! Lulus KKM (${r.kkm}) dan memperoleh +${r.earnedCoins} Koin Emas & +${r.earnedXp} XP!`;
+          else if (r.passed && r.earnedCoins + r.earnedXp > 0) note = `Alhamdulillah! Lulus KKM (${r.kkm}) dan memperoleh +${r.earnedCoins} Koin Emas & +${r.earnedXp} XP!${r.comboBonus ? ` (termasuk bonus combo +${r.comboBonus})` : ""}`;
           else if (r.passed) note = "Selamat! Kamu telah lulus tantangan ini sebelumnya (pengulangan — tidak ada hadiah tambahan).";
           else note = `Nilai belum mencapai KKM (${r.kkm}). Pelajari kembali materi atau ulangi latihan sebelum mengulang ujian.`;
           const ok = !isChallenge || r.passed;
@@ -15416,7 +15501,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
                   <div class="qb-stat"><b class="text-[#c4b5fd]">+${r.earnedXp}</b><span>XP</span></div>
                   <div class="qb-stat"><b class="text-[#F5C542]">+${r.earnedCoins}</b><span>Koin</span></div>
                 </div>
-                <p class="text-[11px] text-[#D9BE96] leading-relaxed bg-[#101D38] p-2.5 rounded-xl border border-[#203858]">${esc(note)}</p>
+                <p class="text-[11px] text-[#D9BE96] leading-relaxed bg-[#101D38] p-2.5 rounded-xl border border-[#203858]">${esc(note)}${r.fxSummary ? `<br><b class="text-[#fdba74]">${esc(r.fxSummary)}</b>` : ""}</p>
               </div>
               <div class="w-full pt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 border-t border-[#203858] mt-2">
                 <button type="button" onclick="GameApp.startPlayerQuiz(${playerIdx}, '${isChallenge ? 'challenge' : 'practice'}')" class="btn-3d btn-3d-navy py-2 rounded-xl text-[11px] font-bold shadow">
@@ -15519,11 +15604,26 @@ Silakan berikan perangkat kepada ${p.name}.`);
         sess.lastResult = null;
         sess._historySaved = false;
         sess.timeRemaining = qs.settings.duration;
+        QuizFX.init(sess, qs.mode === 'challenge', qs.settings);
         renderViewportBuildingSession(playerIdx);
         if (qs.mode === 'challenge' && sess.questions.length) startPlayerTimer(playerIdx);
       }
 
-      function recordPlayerAnswer(sess, q, selIdx, isCorrect, timedOut) {
+      function playerAfterAnswer(playerIdx, sess, isCorrect) {
+        QuizFX.onAnswer(sess, isCorrect);
+        const host = document.getElementById(`vpSessionModal_P${playerIdx + 1}`);
+        if (host && getComputedStyle(host).position === "static") host.style.position = "relative";
+        QuizFX.feedback(host, sess, isCorrect);
+        const fx = document.getElementById(`vpFx_${playerIdx}`);
+        if (fx) fx.innerHTML = QuizFX.heartsHtml(sess) + QuizFX.comboHtml(sess);
+        if (sess.outOfLives) {
+          const nb = document.getElementById(`vpBtnNextQ_${playerIdx}`);
+          const sp = nb ? nb.querySelector("span") : null;
+          if (sp) sp.textContent = "Nyawa Habis — Lihat Hasil";
+        }
+      }
+
+      function recordPlayerAnswer(sess, q, selIdx, isCorrect, timedOut, reason) {
         const correctOpt = q.opts[q.ansIdx] || q.opts[0];
         const sel = selIdx >= 0 ? q.opts[selIdx] : null;
         sess.snapshots.push({
@@ -15534,7 +15634,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
           category: q.category,
           difficulty: q.difficulty,
           studentKey: sel ? sel.key : "-",
-          studentText: sel ? getQuestionOptionLabel(sel, selIdx) : (timedOut ? "Waktu habis (tidak dijawab)" : "Tidak dijawab"),
+          studentText: sel ? getQuestionOptionLabel(sel, selIdx) : (reason === "lives" ? "Tidak dijawab (nyawa habis)" : (timedOut ? "Waktu habis (tidak dijawab)" : "Tidak dijawab")),
           correctKey: correctOpt ? correctOpt.key : q.ans,
           correctText: correctOpt ? getQuestionOptionLabel(correctOpt, q.ansIdx) : "",
           originalCorrectKey: q.origAns || "",
@@ -15573,6 +15673,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         else if (GameAudio.playWrong) GameAudio.playWrong();
         recordPlayerAnswer(sess, q, selectedOptionIdx, isCorrect, false);
         paintPlayerOptions(playerIdx, q, selectedOptionIdx);
+        playerAfterAnswer(playerIdx, sess, isCorrect);
 
         const correctKey = (q.opts[q.ansIdx] || {}).key || q.ans;
         const fb = document.getElementById(`vpQuizFb_${playerIdx}`);
@@ -15591,6 +15692,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         recordPlayerAnswer(sess, q, -1, false, true);
         if (GameAudio.playWrong) GameAudio.playWrong();
         paintPlayerOptions(playerIdx, q, -1);
+        playerAfterAnswer(playerIdx, sess, false);
         const fb = document.getElementById(`vpQuizFb_${playerIdx}`);
         if (fb) {
           const correctKey = (q.opts[q.ansIdx] || {}).key || q.ans;
@@ -15602,6 +15704,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
       function nextPlayerQuestion(playerIdx) {
         const sess = getPlayerSession(playerIdx);
         if (!sess.isQuestionAnswered || sess.isQuizFinished) return;
+        if (sess.outOfLives) { finishPlayerQuiz(playerIdx, { outOfLives: true }); return; }
 
         sess.questionIdx++;
         sess.isQuestionAnswered = false;
@@ -15623,6 +15726,8 @@ Silakan berikan perangkat kepada ${p.name}.`);
         if (opts && opts.timeout) {
           const startIdx = sess.isQuestionAnswered ? sess.questionIdx + 1 : sess.questionIdx;
           for (let i = startIdx; i < sess.questions.length; i++) recordPlayerAnswer(sess, sess.questions[i], -1, false, true);
+        } else if (opts && opts.outOfLives) {
+          for (let i = sess.questionIdx + 1; i < sess.questions.length; i++) recordPlayerAnswer(sess, sess.questions[i], -1, false, false, "lives");
         }
         sess.isQuizFinished = true;
 
@@ -15643,7 +15748,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
             const rw = QuizEngine.computeRewards(sess.score, settings, alreadyRewarded);
             if (rw.coins > 0 || rw.xp > 0) {
               p.challengeRewardedBuildings.push(sess.building.id);
-              earnedCoins = rw.coins;
+              earnedCoins = rw.coins + QuizFX.bonus(sess.maxCombo);
               earnedXp = rw.xp;
               p.coins = (p.coins || 0) + earnedCoins;
               p.xp = (p.xp || 0) + earnedXp;
@@ -15676,6 +15781,10 @@ Silakan berikan perangkat kepada ${p.name}.`);
             totalQuestions: totalQ,
             earnedCoins,
             earnedXp,
+            maxCombo: sess.maxCombo || 0,
+            livesMax: sess.livesMax || 0,
+            livesLeft: sess.livesMax ? sess.lives : null,
+            endedByLives: !!sess.outOfLives,
             durationSec: Math.round((Date.now() - (sess.startedAt || Date.now())) / 1000),
             timerMode: settings.timerMode,
             mode: isChallenge ? "Ujian Tantangan" : "Latihan Terbimbing",
@@ -15703,7 +15812,9 @@ Silakan berikan perangkat kepada ${p.name}.`);
           passed: isPassed,
           earnedCoins,
           earnedXp,
-          alreadyRewarded
+          alreadyRewarded,
+          comboBonus: (earnedCoins > 0) ? QuizFX.bonus(sess.maxCombo) : 0,
+          fxSummary: QuizFX.summary(sess)
         };
         sess.activeTab = isChallenge ? 'challenge_result' : 'practice_result';
         renderViewportBuildingSession(playerIdx);
@@ -16389,6 +16500,8 @@ Silakan berikan perangkat kepada ${p.name}.`);
           playerIdx: ctx.idx,
           playerId: ctx.player ? ctx.player.id : "p1"
         });
+        QuizFX.init(quizSession, isChallenge, quizSession.settings);
+        updateSoloFx();
         currentSessionMode = quizSession.mode;
         currentQuestionIdx = 0;
         sessionScore = 0;
@@ -16490,7 +16603,21 @@ Silakan berikan perangkat kepada ${p.name}.`);
         }
       }
 
-      function recordSoloAnswer(q, selIdx, isCorrect, timedOut) {
+      function updateSoloFx() {
+        const box = document.getElementById("quizFxBox");
+        if (box) box.innerHTML = quizSession ? (QuizFX.heartsHtml(quizSession) + QuizFX.comboHtml(quizSession)) : "";
+      }
+      function soloAfterAnswer(isCorrect) {
+        QuizFX.onAnswer(quizSession, isCorrect);
+        QuizFX.feedback(document.getElementById("sessionContent_quiz"), quizSession, isCorrect);
+        updateSoloFx();
+        if (quizSession.outOfLives) {
+          const btnNext = document.getElementById("btnNextQuestion");
+          if (btnNext) btnNext.innerHTML = `<span>Nyawa Habis — Lihat Hasil</span> <i class="fa-solid fa-heart-crack text-xs"></i>`;
+        }
+      }
+
+      function recordSoloAnswer(q, selIdx, isCorrect, timedOut, reason) {
         const correctOpt = q.opts[q.ansIdx] || q.opts[0];
         const sel = selIdx >= 0 ? q.opts[selIdx] : null;
         quizSession.snapshots.push({
@@ -16501,7 +16628,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
           category: q.category,
           difficulty: q.difficulty,
           studentKey: sel ? sel.key : "-",
-          studentText: sel ? getQuestionOptionLabel(sel, selIdx) : (timedOut ? "Waktu habis (tidak dijawab)" : "Tidak dijawab"),
+          studentText: sel ? getQuestionOptionLabel(sel, selIdx) : (reason === "lives" ? "Tidak dijawab (nyawa habis)" : (timedOut ? "Waktu habis (tidak dijawab)" : "Tidak dijawab")),
           correctKey: correctOpt ? correctOpt.key : q.ans,
           correctText: correctOpt ? getQuestionOptionLabel(correctOpt, q.ansIdx) : "",
           originalCorrectKey: q.origAns || "",
@@ -16540,6 +16667,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         recordSoloAnswer(q, selIdx, isCorrect, false);
         if (isCorrect) GameAudio.playCorrect(); else GameAudio.playWrong();
         paintSoloOptions(q, selIdx);
+        soloAfterAnswer(isCorrect);
 
         const correctOpt = q.opts[q.ansIdx] || {};
         const fbBox = document.getElementById("quizFeedbackBox");
@@ -16566,6 +16694,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         recordSoloAnswer(q, -1, false, true);
         GameAudio.playWrong();
         paintSoloOptions(q, -1);
+        soloAfterAnswer(false);
         const correctOpt = q.opts[q.ansIdx] || {};
         const fbBox = document.getElementById("quizFeedbackBox");
         fbBox.className = "qb-feedback timeout";
@@ -16578,6 +16707,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
       function nextQuizQuestion() {
         if (!quizSession || quizSession.finished) return;
         if (!quizSession.answered) return;
+        if (quizSession.outOfLives) { finishQuiz({ outOfLives: true }); return; }
         quizSession.idx++;
         if (quizSession.idx >= quizSession.questions.length) finishQuiz();
         else renderCurrentQuestion();
@@ -16592,6 +16722,8 @@ Silakan berikan perangkat kepada ${p.name}.`);
         if (opts && opts.timeout) {
           const startIdx = qs.answered ? qs.idx + 1 : qs.idx;
           for (let i = startIdx; i < qs.questions.length; i++) recordSoloAnswer(qs.questions[i], -1, false, true);
+        } else if (opts && opts.outOfLives) {
+          for (let i = qs.idx + 1; i < qs.questions.length; i++) recordSoloAnswer(qs.questions[i], -1, false, false, "lives");
         }
         qs.finished = true;
         isQuizFinished = true;
@@ -16621,7 +16753,8 @@ Silakan berikan perangkat kepada ${p.name}.`);
           const rw = QuizEngine.computeRewards(finalScore, s, alreadyRewarded);
           if (rw.coins > 0 || rw.xp > 0) {
             p.challengeRewardedBuildings.push(activeSession.id);
-            earnedCoins = rw.coins;
+            const comboBonus = QuizFX.bonus(qs.maxCombo);
+            earnedCoins = rw.coins + comboBonus;
             earnedXp = rw.xp;
             p.coins = (p.coins || 0) + earnedCoins;
             p.xp = (p.xp || 0) + earnedXp;
@@ -16637,7 +16770,8 @@ Silakan berikan perangkat kepada ${p.name}.`);
             if (!p.questProgress[rQId]) p.questProgress[rQId] = { current: 0, completed: false, claimed: false };
             p.questProgress[rQId].current = Math.min(rTarget, p.challengeRewardedBuildings.length);
             if (p.questProgress[rQId].current >= rTarget) p.questProgress[rQId].completed = true;
-            rewardStatusNote = `Selamat! Lulus KKM (≥ ${s.kkm}) • Hadiah tantangan pertama diterima!`;
+            const cb = QuizFX.bonus(qs.maxCombo);
+            rewardStatusNote = `Selamat! Lulus KKM (≥ ${s.kkm}) • Hadiah tantangan pertama diterima!${cb ? ` Termasuk bonus combo +${cb} koin.` : ""}`;
             GameAudio.playLevelUp();
           } else if (isPassed) {
             rewardStatusNote = "Ujian selesai dan lulus KKM (pengulangan — hadiah gedung ini sudah pernah kamu terima).";
@@ -16676,6 +16810,10 @@ Silakan berikan perangkat kepada ${p.name}.`);
           unansweredCount: qs.unanswered,
           earnedCoins,
           earnedXp,
+          maxCombo: qs.maxCombo || 0,
+          livesMax: qs.livesMax || 0,
+          livesLeft: qs.livesMax ? qs.lives : null,
+          endedByLives: !!qs.outOfLives,
           timerMode: s.timerMode,
           questionIds: qs.questions.map(q => q.srcId || q.id),
           snapshots: qs.snapshots.slice()
@@ -16688,7 +16826,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
 
         renderSoloResult({
           isChallenge, isPassed, finalScore, correctCount, wrongCount, totalQuestions,
-          kkm: s.kkm, earnedCoins, earnedXp, note: rewardStatusNote, isCoop: data.gameMode === "coop"
+          kkm: s.kkm, earnedCoins, earnedXp, note: rewardStatusNote + (QuizFX.summary(qs) ? `\n${QuizFX.summary(qs)}` : ""), isCoop: data.gameMode === "coop"
         });
         updateHudStats();
         QuestEngine.updateHudActiveMission();
@@ -18486,6 +18624,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
               <div><label class="ts-label" for="cfgTimerMode">Mode Timer</label><select id="cfgTimerMode" class="ts-input"><option value="per_question" ${s.timerMode === "per_question" ? "selected" : ""}>Per Soal</option><option value="total" ${s.timerMode === "total" ? "selected" : ""}>Total Ujian</option></select></div>
               <div><label class="ts-label" for="cfgQuizDuration">Durasi (detik)</label><input id="cfgQuizDuration" type="number" min="5" max="3600" list="cfgDurPresets" class="ts-input font-mono" value="${s.duration}"><datalist id="cfgDurPresets"><option value="30"><option value="45"><option value="60"><option value="90"><option value="300"><option value="600"></datalist></div>
               <div><label class="ts-label" for="cfgQuizKkm">KKM (0–100)</label><input id="cfgQuizKkm" type="number" min="0" max="100" class="ts-input font-mono" value="${s.kkm}"></div>
+              <div><label class="ts-label" for="cfgLives">Nyawa Ujian ❤️</label><select id="cfgLives" class="ts-input">${[[0, "Tanpa nyawa"], [1, "1 nyawa"], [2, "2 nyawa"], [3, "3 nyawa"], [5, "5 nyawa"]].map(([v, t]) => `<option value="${v}" ${Number(s.lives) === v ? "selected" : ""}>${t}</option>`).join("")}</select></div>
               <div><label class="ts-label" for="cfgCoinMultiplier">Pengali Koin</label><select id="cfgCoinMultiplier" class="ts-input">${[1, 1.5, 2].map(v => `<option value="${v}" ${Number(s.coinMultiplier) === v ? "selected" : ""}>${v}x Koin</option>`).join("")}</select></div>
               <label class="flex items-center gap-2 text-[11px] font-bold text-[#D9BE96] self-end pb-2"><input id="cfgShuffleQ" type="checkbox" ${s.shuffleQuestions ? "checked" : ""}> Acak urutan soal</label>
               <label class="flex items-center gap-2 text-[11px] font-bold text-[#D9BE96] self-end pb-2"><input id="cfgShuffleO" type="checkbox" ${s.shuffleOptions ? "checked" : ""}> Acak pilihan jawaban</label>
@@ -18527,6 +18666,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
           duration: num("cfgQuizDuration", 45),
           kkm: num("cfgQuizKkm", 75),
           coinMultiplier: parseFloat(document.getElementById("cfgCoinMultiplier").value) || 1,
+          lives: (() => { const v = parseInt((document.getElementById("cfgLives") || {}).value, 10); return Number.isFinite(v) ? v : 3; })(),
           shuffleQuestions: document.getElementById("cfgShuffleQ").checked,
           shuffleOptions: document.getElementById("cfgShuffleO").checked,
           categories: Array.from(document.querySelectorAll("[data-cfg-cat]")).filter(e => e.checked).map(e => e.getAttribute("data-cfg-cat")),
