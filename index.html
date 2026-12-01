@@ -1231,7 +1231,7 @@
             </div>
             <h3 class="font-display text-lg font-bold text-white mb-2">Siapkan Karakter</h3>
             <p class="text-xs text-[#D9BE96] leading-relaxed mb-4">
-              Pilih mode Solo atau Co-op P1–P4, ketikkan nama serta kelas, lalu pilih 1 dari 6 karakter resmi (Raja Blox Ceria, Pangeran Qurani, Kesatria Tajwid, Putri Blox Anggun, Ratu Cahaya, Putri Bintang).
+              Pilih mode Solo atau Co-op P1–P4, ketikkan nama serta kelas, lalu pilih 1 dari 6 karakter resmi (Raja Blox Ceria, Pangeran Qurani, Kesatria Iman, Putri Blox Anggun, Ratu Cahaya, Putri Bintang).
             </p>
             <div class="p-2.5 rounded-xl bg-[#0b1324] border border-[#203858] text-[11px] text-[#D5A94F] font-semibold flex items-center gap-2">
               <i class="fa-solid fa-id-card"></i> Identitas Tersimpan Otomatis
@@ -3584,16 +3584,16 @@
 
     /* =======================================================================
        MODULE 1: 6 OFFICIAL CHARACTERS DATA
-       Raja Blox Ceria, Pangeran Qurani, Kesatria Tajwid,
+       Raja Blox Ceria, Pangeran Qurani, Kesatria Iman,
        Putri Blox Anggun, Ratu Cahaya Qurani, Putri Bintang Hijaiyah
        ======================================================================= */
     const AVATARS_DATA = [
       {
         id: "raja_blox",
         name: "Raja Blox Ceria",
-        role: "Pemimpin Tuntasia City",
+        role: "Pemimpin Santri",
         gender: "putra",
-        desc: "Pemimpin Tuntasia City yang ceria, berani, dan penuh semangat dalam menjelajahi ilmu. Peci putih bermahkota emas.",
+        desc: "Pemimpin santri yang ceria, berani, dan amanah. Semangat menuntut ilmu agama dan memimpin teman berbuat baik. Peci putih bermahkota emas.",
         skinColor: 0xfcd9b6,
         hairColor: 0x1f2937,
         eyeColor: "#5b3a1e",
@@ -3631,7 +3631,7 @@
         name: "Pangeran Qurani",
         role: "Sahabat Al-Qur'an",
         gender: "putra",
-        desc: "Cerdas, tekun, dan rendah hati. Suka belajar, muroja'ah, dan membantu teman memahami tajwid. Peci hijau berornamen bulan sabit emas.",
+        desc: "Cerdas, tekun, dan rendah hati. Gemar membaca Al-Qur'an, rajin beribadah, dan suka membantu teman belajar. Peci hijau berornamen bulan sabit emas.",
         skinColor: 0xfcd9b6,
         hairColor: 0x1c1917,
         eyeColor: "#5b3a1e",
@@ -3666,10 +3666,10 @@
       },
       {
         id: "kesatria_tajwid",
-        name: "Kesatria Tajwid",
-        role: "Kesatria Ilmu Tajwid",
+        name: "Kesatria Iman",
+        role: "Penjaga Akhlak Mulia",
         gender: "putra",
-        desc: "Teliti, disiplin, dan bertanggung jawab. Berani menghadapi tantangan dan menjaga kemurnian bacaan. Peci navy dengan bintang emas.",
+        desc: "Teguh iman, disiplin, dan bertanggung jawab. Berani membela kebenaran dan menjaga akhlak mulia. Peci navy dengan bintang emas.",
         skinColor: 0xf8d2ae,
         hairColor: 0x111827,
         eyeColor: "#5b3a1e",
@@ -3704,9 +3704,9 @@
       {
         id: "putri_anggun",
         name: "Putri Blox Anggun",
-        role: "Putri Tuntasia City",
+        role: "Sahabat Teladan",
         gender: "putri",
-        desc: "Penyayang, ramah, dan anggun. Bersemangat belajar Ilmu Tajwid dan mengajak teman mencintai Al-Qur'an. Jilbab pink bermahkota bunga.",
+        desc: "Penyayang, ramah, dan santun. Rajin beribadah dan mengajak teman mencintai Al-Qur'an serta sunnah Nabi. Jilbab pink bermahkota bunga.",
         skinColor: 0xffe4cc,
         hairColor: 0x451a03,
         eyeColor: "#6b3e1f",
@@ -3739,9 +3739,9 @@
       {
         id: "ratu_cahaya",
         name: "Ratu Cahaya Qurani",
-        role: "Ratu Ilmu Al-Qur'an",
+        role: "Ratu Ilmu & Hikmah",
         gender: "putri",
-        desc: "Bijak, teliti, dan inspiratif. Menjadi teladan dalam mencintai Al-Qur'an dan mengajak teman memahami ilmu tajwid. Jilbab ungu dengan tiara bulan sabit emas.",
+        desc: "Bijak, teliti, dan inspiratif. Mencintai ilmu agama, sejarah Islam, dan hikmah dalam Al-Qur'an. Jilbab ungu dengan tiara bulan sabit emas.",
         skinColor: 0xffe8d6,
         hairColor: 0x18181b,
         eyeColor: "#5b3a1e",
@@ -3772,10 +3772,10 @@
       },
       {
         id: "putri_bintang",
-        name: "Putri Bintang Hijaiyah",
-        role: "Duta Huruf Hijaiyah",
+        name: "Putri Bintang Sholehah",
+        role: "Duta Kebaikan",
         gender: "putri",
-        desc: "Kreatif, ceria, dan penuh rasa ingin tahu. Gemar mempelajari huruf hijaiyah, makhraj, dan sifat huruf. Jilbab mint dengan hiasan bintang 3D.",
+        desc: "Kreatif, ceria, dan penuh rasa ingin tahu. Gemar berbagi, bersedekah, dan menyebarkan kebaikan kepada sesama. Jilbab mint dengan hiasan bintang 3D.",
         skinColor: 0xffe4cc,
         hairColor: 0x78350f,
         eyeColor: "#1f6f66",
@@ -3866,7 +3866,7 @@
         { id: "acc_tasbih", name: "Tasbih Digital Cincin", cost: 25, color: 0x10b981, icon: "fa-ring", desc: "Tasbih digital di jari untuk memperbanyak dzikir." },
         { id: "acc_selempang", name: "Selempang Duta Al-Qur'an", cost: 40, color: 0xD5A94F, icon: "fa-ribbon", desc: "Selempang sutra penanda santri berprestasi." },
         { id: "acc_pin_bintang", name: "Bros Bintang Emas Delapan", cost: 30, color: 0xfbbf24, icon: "fa-star", desc: "Bros geometris Islam 8 sudut penghias dada." },
-        { id: "acc_medali", name: "Medali Master Tajwid", cost: 75, color: 0xD5A94F, icon: "fa-medal", desc: "Penghargaan bergengsi bagi penakluk 5 akademi." }
+        { id: "acc_medali", name: "Medali Juara Ilmu", cost: 75, color: 0xD5A94F, icon: "fa-medal", desc: "Penghargaan bergengsi bagi penakluk seluruh akademi." }
       ],
       sepatu: [
         { id: "shoe_pantofel", name: "Pantofel Hitam Pelajar", cost: 0, color: 0x18181b, icon: "fa-shoe-prints", desc: "Sepatu formal hitam yang rapi dan mengkilap." },
@@ -3876,9 +3876,9 @@
       ],
       tas: [
         { id: "bag_none", name: "Tanpa Tas", cost: 0, icon: "fa-ban", desc: "Berjalan ringan tanpa membawa tas." },
-        { id: "bag_ransel", name: "Ransel Kitab Tajwid", cost: 35, color: 0x155E63, icon: "fa-briefcase", desc: "Ransel punggung ergonomis untuk menyimpan kitab tajwid." },
+        { id: "bag_ransel", name: "Ransel Kitab Ilmu", cost: 35, color: 0x155E63, icon: "fa-briefcase", desc: "Ransel punggung ergonomis untuk menyimpan kitab dan buku pelajaran." },
         { id: "bag_slempang", name: "Tas Slempang Kulit Mushaf", cost: 40, color: 0x78350f, icon: "fa-bag-shopping", desc: "Tas selempang elegan untuk membawa Mushaf Al-Qur'an saku." },
-        { id: "bag_tabung", name: "Tabung Gulungan Emas", cost: 55, color: 0xD5A94F, icon: "fa-scroll", desc: "Tabung antik pelindung manuskrip sanad tajwid." }
+        { id: "bag_tabung", name: "Tabung Gulungan Emas", cost: 55, color: 0xD5A94F, icon: "fa-scroll", desc: "Tabung antik pelindung manuskrip ilmu para ulama." }
       ]
     };
 
@@ -3989,25 +3989,30 @@
       };
       // Gaya khas 6 karakter resmi di Kota Sekolah (peran, deskripsi, busana bawaan)
       const SEKOLAH_CHAR = {
-        raja_blox: { role: "Ketua OSIS", desc: "Ketua OSIS yang ceria dan berani. Selalu rapi dengan jas almamater biru dan lencana OSIS kebanggaannya.",
+        raja_blox: { name: "Ketua OSIS Ceria", theme: ["#bfdbfe", "#3b82f6"], role: "Ketua OSIS", desc: "Ketua OSIS yang ceria dan berani. Selalu rapi dengan jas almamater biru dan lencana OSIS kebanggaannya.",
           outfit: { atasan: "top_almamater", bawahan: "bot_celana_abu", rambut: "hair_sisir_samping", topi_peci: "head_none", aksesori: "acc_lencana_osis", sepatu: "shoe_pantofel", tas: "bag_ransel_biru" } },
-        pangeran_qurani: { role: "Pramuka Penggalang", desc: "Anggota pramuka yang sigap dan suka menolong. Siap menjelajahi setiap sudut Kota Sekolah.",
+        pangeran_qurani: { name: "Pramuka Pemberani", theme: ["#fde68a", "#d97706"], role: "Pramuka Penggalang", desc: "Anggota pramuka yang sigap dan suka menolong. Siap menjelajahi setiap sudut Kota Sekolah.",
           outfit: { atasan: "top_pramuka", bawahan: "bot_celana_pramuka", rambut: "hair_belah_tengah", topi_peci: "head_baret_pramuka", aksesori: "acc_none", sepatu: "shoe_boots", tas: "bag_ransel_hijau" } },
-        kesatria_tajwid: { role: "Atlet Sekolah", desc: "Atlet sekolah yang lincah dan sportif. Belajar sambil bergerak adalah gayanya.",
+        kesatria_tajwid: { name: "Kesatria Olahraga", theme: ["#a5f3fc", "#0284c7"], role: "Atlet Sekolah", desc: "Atlet sekolah yang lincah dan sportif. Belajar sambil bergerak adalah gayanya.",
           outfit: { atasan: "top_olahraga", bawahan: "bot_celana_training", rambut: "hair_cepak_pelajar", topi_peci: "head_none", aksesori: "acc_none", sepatu: "shoe_olahraga", tas: "bag_ransel_merah" } },
-        putri_anggun: { role: "Siswi Teladan", desc: "Penyayang, ramah, dan rajin. Selalu siap membantu teman belajar di kelas.",
+        putri_anggun: { name: "Putri Teladan Anggun", theme: ["#fbcfe8", "#ec4899"], role: "Siswi Teladan", desc: "Penyayang, ramah, dan rajin. Selalu siap membantu teman belajar di kelas.",
           outfit: { atasan: "top_cardigan_pink", bawahan: "bot_rok_biru", jilbab: "hijab_sekolah_pink", aksesori: "acc_papan_nama", sepatu: "shoe_putri_pink", tas: "bag_tas_bunga" } },
-        ratu_cahaya: { role: "Ketua Kelas", desc: "Bijak, teliti, dan inspiratif. Menjadi teladan di kelas dengan kardigan lilac kesayangannya.",
+        ratu_cahaya: { name: "Ratu Cahaya Kelas", theme: ["#ddd6fe", "#8b5cf6"], role: "Ketua Kelas", desc: "Bijak, teliti, dan inspiratif. Menjadi teladan di kelas dengan kardigan lilac kesayangannya.",
           outfit: { atasan: "top_cardigan_lilac", bawahan: "bot_rok_abu", jilbab: "hijab_sekolah_lavender", aksesori: "acc_selempang_ketua", sepatu: "shoe_pantofel", tas: "bag_buku_pelajaran" } },
-        putri_bintang: { role: "Siswi Kreatif", desc: "Kreatif, ceria, dan penuh rasa ingin tahu. Gemar bereksperimen dan belajar hal baru.",
+        putri_bintang: { name: "Putri Bintang Kreatif", theme: ["#99f6e4", "#14b8a6"], role: "Siswi Kreatif", desc: "Kreatif, ceria, dan penuh rasa ingin tahu. Gemar bereksperimen dan belajar hal baru.",
           outfit: { atasan: "top_cardigan_mint", bawahan: "bot_rok_biru", jilbab: "hijab_sekolah_mint", aksesori: "acc_none", sepatu: "shoe_putri_mint", tas: "bag_tas_bintang" } }
+      };
+      // Warna latar potret karakter di Kota Qurani (sesuai warna khas karakter)
+      const QURANI_THEME = {
+        raja_blox: ["#fde68a", "#d4a017"], pangeran_qurani: ["#bbf7d0", "#15803d"], kesatria_tajwid: ["#bfdbfe", "#1e3a8a"],
+        putri_anggun: ["#fbcfe8", "#ec4899"], ratu_cahaya: ["#ddd6fe", "#7c3aed"], putri_bintang: ["#99f6e4", "#14b8a6"]
       };
       // Info kartu karakter mengikuti dunia aktif
       function charInfo(av) {
         if (!av) return { role: "", desc: "", kind: "" };
         const sk = isSekolah() ? SEKOLAH_CHAR[av.id] : null;
-        if (sk) return { role: sk.role, desc: sk.desc, kind: av.gender === "putri" ? "Siswi" : "Siswa" };
-        return { role: av.role || "", desc: av.desc || "", kind: av.gender === "putri" ? "Santriwati" : "Santri" };
+        if (sk) return { name: sk.name, role: sk.role, desc: sk.desc, kind: av.gender === "putri" ? "Siswi" : "Siswa", theme: sk.theme };
+        return { name: av.name, role: av.role || "", desc: av.desc || "", kind: av.gender === "putri" ? "Santriwati" : "Santri", theme: QURANI_THEME[av.id] || null };
       }
       // Busana sekolah bawaan lama (sama untuk semua karakter) — dipakai untuk migrasi ke gaya khas karakter
       function isGenericSekolah(eq, gender) {
@@ -8095,49 +8100,76 @@ ${errMsg}`);
     const AvatarIcons = (() => {
       const cache = new Map();
       let r = null, scene = null, cam = null, failed = false;
+      const SIZE = 256;
       function ensure() {
         if (r || failed) return !!r;
         try {
           const cv = document.createElement("canvas");
-          cv.width = 192; cv.height = 192;
+          cv.width = SIZE; cv.height = SIZE;
           r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
-          r.setPixelRatio(1); r.setSize(192, 192, false);
+          r.setPixelRatio(1); r.setSize(SIZE, SIZE, false);
+          r.setClearColor(0x000000, 0);
           if (THREE.sRGBEncoding !== undefined) r.outputEncoding = THREE.sRGBEncoding;
           scene = new THREE.Scene();
-          scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-          const key = new THREE.DirectionalLight(0xfff4e0, 0.75); key.position.set(3, 6, 8); scene.add(key);
-          cam = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
-          cam.position.set(0, 4.35, 8.4);
-          cam.lookAt(0, 3.75, 0);
+          scene.add(new THREE.HemisphereLight(0xffffff, 0xb8a990, 0.5));
+          const key = new THREE.DirectionalLight(0xfff1dc, 0.62); key.position.set(3, 6, 8); scene.add(key);
+          const rim = new THREE.DirectionalLight(0xffffff, 0.5); rim.position.set(-5, 4, -4); scene.add(rim);
+          // Bingkai setengah badan seperti poster
+          cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+          cam.position.set(0.3, 4.35, 10.9);
+          cam.lookAt(0.3, 4.1, 0);
           return true;
         } catch (e) { failed = true; return false; }
       }
-      function snapshot(cfg) {
-        const key = JSON.stringify([cfg.gender, cfg.skinColor, cfg.eyeColor, cfg.equipped]);
+      // Latar bergradasi warna khas karakter + kilau lembut
+      function backdrop(ctx, theme) {
+        const g = ctx.createRadialGradient(SIZE * 0.5, SIZE * 0.38, SIZE * 0.05, SIZE * 0.5, SIZE * 0.5, SIZE * 0.72);
+        g.addColorStop(0, "#ffffff");
+        g.addColorStop(0.45, theme[0]);
+        g.addColorStop(1, theme[1]);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, SIZE, SIZE);
+        ctx.globalAlpha = 0.55; ctx.fillStyle = "#ffffff";
+        [[0.16, 0.2, 7], [0.84, 0.16, 5], [0.88, 0.6, 4], [0.1, 0.66, 5], [0.72, 0.84, 3]].forEach(([x, y, rr]) => {
+          ctx.beginPath(); ctx.arc(x * SIZE, y * SIZE, rr, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+      }
+      function snapshot(cfg, theme) {
+        const key = JSON.stringify([cfg.gender, cfg.skinColor, cfg.eyeColor, cfg.equipped, theme]);
         if (cache.has(key)) return cache.get(key);
         if (!ensure()) return null;
         let url = null;
         try {
           const m = AvatarFactory.createAvatarMesh(cfg);
-          m.rotation.y = 0.25;
+          m.rotation.y = 0.32;
+          // Pose menyapa: tangan kanan melambai, kepala sedikit miring
+          const u = m.userData || {};
+          if (u.rightArm) { u.rightArm.rotation.z = 2.55; u.rightArm.rotation.x = -0.25; }
+          if (u.leftArm) { u.leftArm.rotation.z = -0.12; u.leftArm.rotation.x = 0.18; }
+          if (u.head) u.head.rotation.z = 0.06;
           scene.add(m);
           r.render(scene, cam);
-          url = r.domElement.toDataURL("image/png");
+          const out = document.createElement("canvas");
+          out.width = SIZE; out.height = SIZE;
+          const ctx = out.getContext("2d");
+          backdrop(ctx, theme || ["#bfdbfe", "#60a5fa"]);
+          ctx.drawImage(r.domElement, 0, 0);
+          url = out.toDataURL("image/png");
           scene.remove(m);
           AvatarFactory.disposeAvatar(m);
         } catch (e) { url = null; }
         cache.set(key, url);
         return url;
       }
-      // HTML ikon: SVG bawaan di Kota Qurani, foto 3D di Kota Sekolah
+      const imgTag = (src) => `<img src="${src}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:999px;">`;
+      // HTML ikon: potret 3D bergaya poster (sama untuk Kota Qurani & Kota Sekolah)
       function html(av, equipped, gender) {
         if (!av) return "";
-        if (typeof QBWorld === "undefined" || !QBWorld.isSekolah()) return av.svg || "";
+        if (typeof QBWorld === "undefined") return av.svg || "";
         const g = gender || av.gender;
-        const eq = equipped || QBWorld.defaultOutfit(av, g, "sekolah");
-        const url = snapshot({ gender: g, skinColor: av.skinColor, eyeColor: av.eyeColor, equipped: eq });
-        if (!url) return av.svg || "";
-        return `<img src="${url}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:999px;background:radial-gradient(circle at 50% 38%, #e0f2fe 0%, #93c5fd 70%, #60a5fa 100%);">`;
+        const eq = equipped || QBWorld.defaultOutfit(av, g);
+        const url = snapshot({ gender: g, skinColor: av.skinColor, eyeColor: av.eyeColor, equipped: eq }, QBWorld.charInfo(av).theme);
+        return url ? imgTag(url) : (av.svg || "");
       }
       return { html, snapshot };
     })();
@@ -13839,7 +13871,7 @@ ${errMsg}`);
         const labelEl = document.getElementById("selectedAvatarLabel");
         if (labelEl) {
           const pTag = isCoop ? ` (Pemain P${setupPlayerTab + 1})` : "";
-          labelEl.textContent = `Karakter Terpilih: ${avDef.name}${pTag}`;
+          labelEl.textContent = `Karakter Terpilih: ${QBWorld.charInfo(avDef).name}${pTag}`;
         }
 
         if (!setupPreviewScene) initSetupAvatarPreview();
@@ -14049,7 +14081,7 @@ ${errMsg}`);
                 <span class="w-4 h-4 rounded ${color.bg} ${color.text} font-black text-[9px] flex items-center justify-center">${color.tag}</span>
                 <span class="text-[11px] font-bold text-white truncate">${QBUtil.escapeHtml(p.name || `Pemain ${i+1}`)}</span>
               </div>
-              <span class="text-[9px] text-[#D5A94F] block truncate">${av.name}</span>
+              <span class="text-[9px] text-[#D5A94F] block truncate">${QBUtil.escapeHtml(QBWorld.charInfo(av).name)}</span>
             </div>
           `;
           summaryList.appendChild(card);
@@ -14081,12 +14113,13 @@ ${errMsg}`);
           card.className = `p-2.5 rounded-2xl cursor-pointer transition border text-center ${
             isSelected ? 'bg-[#D5A94F]/20 border-[#D5A94F] shadow-lg shadow-[#D5A94F]/20' : 'bg-[#0b1324] border-[#203858] hover:border-[#D5A94F]/40'
           }`;
-          card.onclick = () => selectAvatar(av.id, av.name);
+          const ci = QBWorld.charInfo(av);
+          card.onclick = () => selectAvatar(av.id, ci.name);
           card.innerHTML = `
-            <div class="w-12 h-12 mx-auto rounded-xl overflow-hidden mb-1.5 drop-shadow">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full overflow-hidden mb-1.5 shadow-lg ring-2 ${isSelected ? "ring-[#F5C542]" : "ring-white/25"}">
               ${AvatarIcons.html(av)}
             </div>
-            <span class="text-[11px] font-bold text-white block truncate">${av.name}</span>
+            <span class="text-[11px] font-bold text-white block truncate">${ci.name}</span>
             <span class="text-[9px] text-[#D9BE96] block truncate">${QBWorld.charInfo(av).kind}</span>
             ${isSelected ? `<span class="mt-1 inline-block px-1.5 py-0.2 rounded-full bg-[#D5A94F] text-[#101D38] font-black text-[8px] uppercase tracking-wider">Terpilih</span>` : ''}
           `;
@@ -14377,7 +14410,7 @@ ${errMsg}`);
                   <span class="px-1.5 py-0.2 rounded font-black text-[9px] ${color.bg} ${color.text}">${color.tag}</span>
                   <h4 class="font-bold text-white text-xs truncate">${QBUtil.escapeHtml(p.name || `Pemain ${idx + 1}`)}</h4>
                 </div>
-                <p class="text-[10px] text-[#D9BE96] mt-0.5">${QBUtil.escapeHtml(p.class)} • ${av.name}</p>
+                <p class="text-[10px] text-[#D9BE96] mt-0.5">${QBUtil.escapeHtml(p.class)} • ${QBUtil.escapeHtml(QBWorld.charInfo(av).name)}</p>
                 <div class="flex items-center gap-2 mt-1 text-[10px]">
                   <span class="text-[#D5A94F] font-bold"><i class="fa-solid fa-coins mr-0.5"></i>${p.coins || 0}</span>
                   <span class="text-[#6ee7b7] font-bold"><i class="fa-solid fa-book-quran mr-0.5"></i>${booksCount}/5</span>
@@ -22380,7 +22413,7 @@ module.exports = QRCode;
           html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 2</p><h3 class="gf-title">Gerbang ${QBWorld.isSekolah() ? "Gedung Wisuda" : "Istana Emas"} Terbuka</h3><p class="gf-sub">Kamera terbang melewati Gerbang Kota menuju ${QBWorld.finaleVenue()}. Pintu istana terbuka menyambut sang pejuang ilmu.</p></div>`;
         } else if (sc.id === "celebrate") {
           html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 3</p><h3 class="gf-title">Perayaan Agung</h3><p class="gf-sub">Enam sahabat resmi Tuntasia City menyambutmu:</p>
-            <div class="gf-chips">${AVATARS_DATA.slice(0, 6).map(av => `<span class="gf-chip">${esc(av.name)}</span>`).join("")}</div></div>`;
+            <div class="gf-chips">${AVATARS_DATA.slice(0, 6).map(av => `<span class="gf-chip">${esc(QBWorld.charInfo(av).name)}</span>`).join("")}</div></div>`;
         } else if (sc.id === "award") {
           html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 4 • UPACARA PENGHARGAAN</p>
             <div class="gf-medal"><i class="fa-solid fa-medal"></i></div>
