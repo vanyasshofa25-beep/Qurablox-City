@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>TUNTASIA — Petualangan Belajar 3D untuk Semua Mata Pelajaran | Karya Vanytrihazhiyah, S.Ag</title>
-  <meta name="description" content="Tuntasia — game edukasi 3D untuk semua mata pelajaran: pilih dunia, jelajahi kota, taklukkan gedung mapel, dan tuntaskan ujiannya. Bank soal acak dan Teacher Studio multi-mapel.">
+  <title>TUNTASIA CITY — Petualangan Belajar 3D untuk Semua Mata Pelajaran | Karya Vanytrihazhiyah, S.Ag</title>
+  <meta name="description" content="Tuntasia City — game edukasi 3D untuk semua mata pelajaran: pilih dunia, jelajahi kota, taklukkan gedung mapel, dan tuntaskan ujiannya. Bank soal acak dan Teacher Studio multi-mapel.">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -835,6 +835,54 @@
     .qb-world-txt small { font-size: 10.5px; color: #D9BE96; line-height: 1.35; }
     .qb-world-state { font-size: 10.5px; font-weight: 800; color: #D5A94F; white-space: nowrap; flex-shrink: 0; }
     .qb-world-card.is-active .qb-world-state { color: #6ee7b7; }
+
+    /* ===================== Tuntasia City: tampilan responsif per perangkat =====================
+       HP (tegak & miring) • Tablet • Laptop • Smartboard (1080p, 2K, 4K) */
+    :root { --qbz: 1; }
+    /* Co-op: bilah alat tengah dipindah ke garis pemisah bila layar dibagi atas-bawah */
+    #splitScreenCenterMenu.qb-center-mid { top: 50% !important; transform: translate(-50%, -50%) !important; }
+    /* Petunjuk keyboard Co-op di bawah bilah tengah (tidak menutupi tombol AKSI/LOMPAT P1 di bawah) */
+    #splitScreenControlsHint { bottom: auto !important; top: 2.6rem; }
+
+    /* HP & tablet miring yang pendek: HUD ringkas agar kartu, minimap, dan joystick tidak bertumpuk */
+    @media (max-height: 500px) and (orientation: landscape) {
+      #hudSoloMasterContainer > header { padding: .4rem .6rem !important; }
+      #hudSoloPlayerBox { padding: .3rem .5rem !important; gap: .4rem !important; }
+      #hudSoloPlayerBox #hudAvatarBox { width: 2rem !important; height: 2rem !important; }
+      #hudSoloPlayerBox #hudXpText { display: none; }
+      #hudSoloPlayerBox #hudXpText + span { display: none !important; }
+      #mobileJoystickContainer { width: 6.75rem !important; height: 6.75rem !important; }
+      #btnMobileAction { width: 2.9rem !important; height: 2.9rem !important; }
+      #btnMobileJump { width: 3.4rem !important; height: 3.4rem !important; }
+      #gameHudContainer .qb-net-pill { display: none !important; }
+    }
+
+    /* Smartboard / layar sangat besar: perbesar antarmuka agar terbaca dari jauh & mudah disentuh */
+    @media (min-width: 2200px) and (min-height: 1100px) { :root { --qbz: 1.25; } }
+    @media (min-width: 2800px) and (min-height: 1500px) { :root { --qbz: 1.5; } }
+    @media (min-width: 3400px) and (min-height: 1800px) { :root { --qbz: 1.75; } }
+    @media (min-width: 3800px) and (min-height: 2000px) { :root { --qbz: 2; } }
+    @media (min-width: 2200px) and (min-height: 1100px) {
+      #landingPageContainer > * { zoom: var(--qbz); }
+      #hudSoloMasterContainer > header { zoom: var(--qbz); }
+      [id^="modal"] > div:first-child, #modalPauseMenu .qb-pause-card { zoom: var(--qbz); max-height: calc(94vh / var(--qbz)) !important; }
+      #splitScreenCenterMenu, [id^="playerViewportHUD_P"] > div:first-child { zoom: var(--qbz); }
+      #mobileJoystickContainer { width: calc(9rem * var(--qbz)) !important; height: calc(9rem * var(--qbz)) !important; }
+      #btnMobileAction { width: calc(3.5rem * var(--qbz)) !important; height: calc(3.5rem * var(--qbz)) !important; }
+      #btnMobileJump { width: calc(4rem * var(--qbz)) !important; height: calc(4rem * var(--qbz)) !important; }
+      #btnMobileAction i, #btnMobileJump i { font-size: calc(1.25rem * var(--qbz)) !important; }
+      #btnMobileAction span, #btnMobileJump span { font-size: calc(9px * var(--qbz)) !important; }
+      .qb-guide { transform: scale(var(--qbz)); transform-origin: top left; }
+      #landingPageContainer .min-h-screen { min-height: calc(100vh / var(--qbz)) !important; }
+      #landingPageContainer #hero { min-height: calc(90vh / var(--qbz)) !important; }
+      #gameHudContainer .qb-net-pill, #splitScreenControlsHint { zoom: var(--qbz); }
+      [id^="vpJoystick_P"] { width: calc(6rem * var(--qbz)) !important; height: calc(6rem * var(--qbz)) !important; }
+      [id^="vpJoystickThumb_P"] { width: calc(2.25rem * var(--qbz)) !important; height: calc(2.25rem * var(--qbz)) !important; }
+      [id^="vpBtnAction_P"] { width: calc(2.75rem * var(--qbz)) !important; height: calc(2.75rem * var(--qbz)) !important; }
+      [id^="vpBtnJump_P"] { width: calc(3rem * var(--qbz)) !important; height: calc(3rem * var(--qbz)) !important; }
+      [id^="vpBtnAction_P"] i, [id^="vpBtnJump_P"] i { font-size: calc(.9rem * var(--qbz)) !important; }
+      [id^="vpBtnAction_P"] span, [id^="vpBtnJump_P"] span { font-size: calc(8px * var(--qbz)) !important; }
+    }
 </style>
 </head>
 <body class="relative min-h-screen bg-[#0b1324] text-[#EDE3D0] overflow-x-hidden">
@@ -874,7 +922,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-display text-base sm:text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#D5A94F] via-[#EDE3D0] to-[#247B69]">
-                TUNTASIA
+                TUNTASIA CITY
               </span>
               <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#D5A94F]/20 text-[#D5A94F] border border-[#D5A94F]/40">3D</span>
             </div>
@@ -895,7 +943,7 @@
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <!-- Button Teacher PIN -->
           <button type="button" data-net-status onclick="OnlineUI.openSyncModal()" class="qb-net-pill hidden xl:inline-flex" aria-label="Status koneksi dan sinkronisasi"></button>
-          <button type="button" data-pwa-install onclick="PwaManager.promptInstall()" class="hidden px-3 py-2 rounded-xl bg-[#247B69]/30 text-[#6ee7b7] border border-[#247B69]/60 text-xs font-bold" title="Pasang Tuntasia sebagai aplikasi"><i class="fa-solid fa-download"></i><span class="hidden sm:inline"> Pasang</span></button>
+          <button type="button" data-pwa-install onclick="PwaManager.promptInstall()" class="hidden px-3 py-2 rounded-xl bg-[#247B69]/30 text-[#6ee7b7] border border-[#247B69]/60 text-xs font-bold" title="Pasang Tuntasia City sebagai aplikasi"><i class="fa-solid fa-download"></i><span class="hidden sm:inline"> Pasang</span></button>
           <button onclick="GameApp.openTeacherPinPrompt()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-[#203858] hover:bg-[#2c4c78] text-[#D5A94F] border border-[#D5A94F]/40 text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm" title="Buka Panel Guru & Asesmen" aria-label="Panel Guru">
             <i class="fa-solid fa-lock text-[#D5A94F]"></i>
             <span class="hidden sm:inline">Panel Guru</span>
@@ -1030,7 +1078,7 @@
             Jelajahi Lima Zona Pembelajaran Tajwid
           </h2>
           <p class="text-[#D9BE96] text-sm sm:text-base leading-relaxed">
-            Setiap gedung di Tuntasia mewakili satu bab mata pelajaran dari paket gurumu. Temukan materi, latihan interaktif, dan tantangan ujian di masing-masing gedung.
+            Setiap gedung di Tuntasia City mewakili satu bab mata pelajaran dari paket gurumu. Temukan materi, latihan interaktif, dan tantangan ujian di masing-masing gedung.
           </p>
         </div>
 
@@ -1153,7 +1201,7 @@
             Langkah Mudah
           </span>
           <h2 class="font-display text-3xl sm:text-4xl font-black text-white tracking-tight mb-4">
-            Cara Bermain di Tuntasia
+            Cara Bermain di Tuntasia City
           </h2>
           <p class="text-[#D9BE96] text-sm sm:text-base leading-relaxed">
             Hanya butuh empat langkah sederhana untuk memulai petualangan menaklukkan ilmu <span data-subject-label="short">Tajwid</span> di kota impianmu.
@@ -1238,7 +1286,7 @@
             Panduan Kontrol Permainan
           </h2>
           <p class="text-[#D9BE96] text-sm sm:text-base leading-relaxed">
-            Tuntasia dioptimalkan untuk dimainkan di Laptop/PC maupun Layar Sentuh Smartphone dan Tablet.
+            Tuntasia City dioptimalkan untuk dimainkan di Laptop/PC maupun Layar Sentuh Smartphone dan Tablet.
           </p>
         </div>
 
@@ -1430,7 +1478,7 @@
             Tanya Jawab (FAQ)
           </h2>
           <p class="text-[#D9BE96] text-sm sm:text-base leading-relaxed">
-            Jawaban lengkap seputar penggunaan game Tuntasia di kelas maupun di rumah.
+            Jawaban lengkap seputar penggunaan game Tuntasia City di kelas maupun di rumah.
           </p>
         </div>
 
@@ -1442,7 +1490,7 @@
               Apakah game ini memerlukan instalasi aplikasi khusus?
             </h4>
             <p class="text-xs sm:text-sm text-[#D9BE96] leading-relaxed">
-              Tidak. Tuntasia berjalan langsung di peramban web modern (Google Chrome, Microsoft Edge, Safari, Mozilla Firefox) tanpa perlu memasang aplikasi tambahan apapun.
+              Tidak. Tuntasia City berjalan langsung di peramban web modern (Google Chrome, Microsoft Edge, Safari, Mozilla Firefox) tanpa perlu memasang aplikasi tambahan apapun.
             </p>
           </div>
 
@@ -1500,7 +1548,7 @@
             <i class="fa-solid fa-graduation-cap text-lg"></i>
           </div>
           <div>
-            <h4 class="font-display font-bold text-base text-white">TUNTASIA 3D</h4>
+            <h4 class="font-display font-bold text-base text-white">TUNTASIA CITY 3D</h4>
             <p class="text-xs text-[#D9BE96]">Belajar Semua Mapel: Menyenangkan, Berkah, dan Interaktif</p>
           </div>
         </div>
@@ -1583,8 +1631,8 @@
             <span id="hudCoinCount" class="font-display font-bold text-xs sm:text-base text-[#D5A94F]">0</span>
           </div>
 
-          <!-- Desktop / Tablet Horizontal Actions (ikon saja < 1280px; menu titik tiga < 768px) -->
-          <div class="hidden md:flex items-center gap-2">
+          <!-- Desktop / Tablet Horizontal Actions (ikon saja < 1280px; menu titik tiga < 1024px) -->
+          <div class="hidden lg:flex items-center gap-2">
             <button onclick="GameApp.openCityMap()" class="qb-hud-btn" title="Buka Peta Kota">
               <i class="fa-solid fa-map-location-dot"></i>
               <span>Peta</span>
@@ -1613,8 +1661,8 @@
             </button>
           </div>
 
-          <!-- Mobile Compact Dropdown Trigger (shown on < 640px) -->
-          <div class="relative md:hidden">
+          <!-- Mobile & Tablet-Tegak Compact Dropdown Trigger (shown on < 1024px) -->
+          <div class="relative lg:hidden">
             <button onclick="GameApp.toggleMobileSoloMenu()" class="glass-navy hover:bg-[#203858] rounded-2xl px-2.5 py-1.5 border border-[#D5A94F]/60 text-[#D5A94F] text-xs font-bold transition flex items-center gap-1 shadow-xl" title="Menu Cepat">
               <i class="fa-solid fa-ellipsis-vertical text-sm"></i>
             </button>
@@ -2111,11 +2159,11 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <div class="text-center mb-6">
-        <span class="px-3.5 py-1 rounded-full text-xs font-black bg-[#D5A94F]/20 text-[#D5A94F] border border-[#D5A94F]/40 uppercase tracking-widest">
-          Persiapan Petualangan Tuntasia
+      <div class="text-center mb-6 px-8 sm:px-10">
+        <span class="inline-block max-w-full px-3.5 py-1 rounded-full text-[10px] sm:text-xs font-black bg-[#D5A94F]/20 text-[#D5A94F] border border-[#D5A94F]/40 uppercase tracking-wider sm:tracking-widest">
+          Persiapan Petualangan Tuntasia City
         </span>
-        <h3 class="font-display text-2xl sm:text-3xl font-black text-white mt-2">
+        <h3 class="font-display text-xl sm:text-3xl font-black text-white mt-2">
           Pilih Mode & Karakter Resmi
         </h3>
         <p class="text-xs text-[#D9BE96] mt-1">
@@ -2202,7 +2250,7 @@
         <div class="lg:col-span-7 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-2.5">
             <span class="text-xs font-bold text-[#D9BE96] uppercase tracking-wider">
-              Pilih 1 dari 6 Karakter Resmi Tuntasia:
+              Pilih 1 dari 6 Karakter Resmi Tuntasia City:
             </span>
             <span class="text-[10px] text-[#D5A94F]/80"><i class="fa-solid fa-hand-pointer mr-1"></i>Geser karakter 3D untuk putar</span>
           </div>
@@ -2290,7 +2338,7 @@
             <i class="fa-solid fa-chalkboard-user"></i>
           </div>
           <div>
-            <h3 class="font-display text-lg sm:text-xl font-bold text-white">Teacher Studio Tuntasia</h3>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white">Teacher Studio Tuntasia City</h3>
             <p class="text-[11px] text-[#D9BE96]">Pusat pengelolaan gedung, mapel, materi, bank soal acak, ujian, rekap nilai &amp; backup — <span id="tsActivePackLabel" class="text-[#D5A94F] font-bold">Ilmu Tajwid</span></p>
           </div>
         </div>
@@ -2790,12 +2838,12 @@
       <!-- Wardrobe Header -->
       <div class="flex items-center justify-between pb-3 border-b border-[#203858]">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-[#D5A94F]/20 text-[#D5A94F] flex items-center justify-center text-lg shadow">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-[#D5A94F]/20 text-[#D5A94F] flex items-center justify-center text-lg shadow">
             <i class="fa-solid fa-shirt"></i>
           </div>
           <div>
-            <h3 class="font-display text-lg sm:text-xl font-bold text-white">Lemari Gaya Tuntasia</h3>
-            <p class="text-[11px] text-[#D9BE96]">Pilih, beli, dan pasang busana 3D impianmu • <span data-world-label="wardrobeNote">Busana Islami khas Kota Qurani</span></p>
+            <h3 class="font-display text-base sm:text-xl font-bold text-white leading-tight">Lemari Gaya Tuntasia City</h3>
+            <p class="hidden sm:block text-[11px] text-[#D9BE96]">Pilih, beli, dan pasang busana 3D impianmu • <span data-world-label="wardrobeNote">Busana Islami khas Kota Qurani</span></p>
           </div>
         </div>
         <div class="flex items-center gap-3">
@@ -2817,7 +2865,7 @@
           <span class="absolute top-3 left-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D5A94F]/20 text-[#D5A94F] border border-[#D5A94F]/30 uppercase">
             3D Avatar Live Preview
           </span>
-          <div id="wardrobe3dCanvasContainer" class="w-full h-64 sm:h-80 relative flex items-center justify-center">
+          <div id="wardrobe3dCanvasContainer" class="w-full h-44 sm:h-64 lg:h-80 relative flex items-center justify-center">
             <canvas id="wardrobeCanvas" class="w-full h-full block rounded-xl"></canvas>
           </div>
           <p class="text-[11px] text-[#D9BE96] text-center mt-2">
@@ -2829,7 +2877,7 @@
         <div class="lg:col-span-7 flex flex-col">
           
           <!-- Category Tabs (Horizontal Scroll) -->
-          <div class="flex overflow-x-auto gap-1.5 pb-2.5 border-b border-[#203858] text-[11px] font-bold scrollbar-none mb-3">
+          <div class="flex overflow-x-auto lg:flex-wrap gap-1.5 pb-2.5 border-b border-[#203858] text-[11px] font-bold scrollbar-none mb-3">
             <button id="wtab_atasan" onclick="WardrobeEngine.switchCategory('atasan')" class="px-3 py-1.5 rounded-xl bg-[#D5A94F] text-[#101D38] whitespace-nowrap shadow">Atasan</button>
             <button id="wtab_bawahan" onclick="WardrobeEngine.switchCategory('bawahan')" class="px-3 py-1.5 rounded-xl bg-[#203858] text-[#D9BE96] hover:text-white whitespace-nowrap">Bawahan</button>
             <button id="wtab_topi_peci" onclick="WardrobeEngine.switchCategory('topi_peci')" class="px-3 py-1.5 rounded-xl bg-[#203858] text-[#D9BE96] hover:text-white whitespace-nowrap">Topi / Peci</button>
@@ -2872,7 +2920,7 @@
             <i class="fa-solid fa-scroll"></i>
           </div>
           <div>
-            <h3 class="font-display text-lg sm:text-xl font-bold text-white">Papan Misi Tuntasia</h3>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white">Papan Misi Tuntasia City</h3>
             <p class="text-[11px] text-[#D9BE96]">Selesaikan tantangan belajar dan bantu warga untuk klaim hadiah!</p>
           </div>
         </div>
@@ -3024,7 +3072,7 @@
           <i class="fa-solid fa-store"></i>
         </div>
         <div>
-          <h3 class="font-display text-lg font-bold text-white">Toko Ornamen Tuntasia</h3>
+          <h3 class="font-display text-lg font-bold text-white">Toko Ornamen Tuntasia City</h3>
           <p class="text-[11px] text-[#D9BE96]"><span class="font-bold text-[#6ee7b7] bg-[#247B69]/30 px-2 py-0.5 rounded-md border border-[#247B69]/50 mr-1.5">Dekorasi Kota Bersama</span> Beli ornamen kota menggunakan koin emas hasil belajarmu!</p>
         </div>
       </div>
@@ -3349,7 +3397,7 @@
           <i class="fa-solid fa-triangle-exclamation"></i>
         </div>
         <div>
-          <h3 class="font-display font-bold text-lg text-white">TUNTASIA STARTUP DIAGNOSTICS</h3>
+          <h3 class="font-display font-bold text-lg text-white">TUNTASIA CITY STARTUP DIAGNOSTICS</h3>
           <p class="text-xs text-[#D9BE96]">Status Pelacakan WebGL &amp; Engine Grafis 3D</p>
         </div>
       </div>
@@ -3527,9 +3575,9 @@
       {
         id: "raja_blox",
         name: "Raja Blox Ceria",
-        role: "Pemimpin Tuntasia",
+        role: "Pemimpin Tuntasia City",
         gender: "putra",
-        desc: "Pemimpin Tuntasia yang ceria, berani, dan penuh semangat dalam menjelajahi ilmu. Peci putih bermahkota emas.",
+        desc: "Pemimpin Tuntasia City yang ceria, berani, dan penuh semangat dalam menjelajahi ilmu. Peci putih bermahkota emas.",
         skinColor: 0xfcd9b6,
         hairColor: 0x1f2937,
         eyeColor: "#5b3a1e",
@@ -3640,7 +3688,7 @@
       {
         id: "putri_anggun",
         name: "Putri Blox Anggun",
-        role: "Putri Tuntasia",
+        role: "Putri Tuntasia City",
         gender: "putri",
         desc: "Penyayang, ramah, dan anggun. Bersemangat belajar Ilmu Tajwid dan mengajak teman mencintai Al-Qur'an. Jilbab pink bermahkota bunga.",
         skinColor: 0xffe4cc,
@@ -5027,7 +5075,7 @@
           id: DEFAULT_PACK_ID,
           subjectName: "Ilmu Tajwid",
           gradeLabel: "Kelas IX SMP",
-          description: "Paket bawaan Tuntasia: 5 bab Ilmu Tajwid Kelas IX karya Vanytrihazhiyah, S.Ag.",
+          description: "Paket bawaan Tuntasia City: 5 bab Ilmu Tajwid Kelas IX karya Vanytrihazhiyah, S.Ag.",
           builtIn: true,
           createdAt: Date.now(),
           updatedAt: Date.now(),
@@ -5612,7 +5660,7 @@
 
       function validateImport(obj, expectedType) {
         if (!obj || typeof obj !== "object") return "File bukan JSON yang valid.";
-        if (obj.app !== APP_SIGNATURE) return "File ini bukan file cadangan Tuntasia.";
+        if (obj.app !== APP_SIGNATURE) return "File ini bukan file cadangan Tuntasia City.";
         if (expectedType && obj.type !== expectedType) return `Jenis file tidak sesuai (diharapkan "${expectedType}", ditemukan "${obj.type}").`;
         if (!obj.payload || typeof obj.payload !== "object") return "Isi file cadangan kosong atau rusak.";
         if (obj.type === "full" && (!Array.isArray(obj.payload.players) || !obj.payload.players.length)) return "Data pemain pada file cadangan tidak valid.";
@@ -7851,7 +7899,7 @@ ${errMsg}`);
 
       // Player Movement parameters
       const keys = { w: false, a: false, s: false, d: false, space: false };
-      let playerPos = new THREE.Vector3(0, 0, 15);
+      let playerPos = new THREE.Vector3(0, 0, 40);
       let playerVelocityY = 0;
       const playerSpeed = 19;
       let isGrounded = true;
@@ -8387,7 +8435,7 @@ ${errMsg}`);
           ctx.fillStyle = "#0b1324"; ctx.fillRect(0, 0, w, h);
           ctx.strokeStyle = "#D5A94F"; ctx.lineWidth = 6; ctx.strokeRect(5, 5, w - 10, h - 10);
           ctx.fillStyle = "#F3E5AB"; ctx.font = "bold 44px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText((typeof QBWorld !== "undefined" ? QBWorld.current().gateText : "TUNTASIA"), w / 2, h / 2 + 2);
+          ctx.fillText((typeof QBWorld !== "undefined" ? QBWorld.current().gateText : "TUNTASIA CITY"), w / 2, h / 2 + 2);
         });
         if (!IS_SEKOLAH) [1.65, -1.65].forEach((zz, i) => {
           const face = new THREE.Mesh(new THREE.PlaneGeometry(11, 2.06), new THREE.MeshBasicMaterial({ map: gateSign }));
@@ -9667,7 +9715,7 @@ ${errMsg}`);
           if (Math.hypot(x - zebras[i].x, z - zebras[i].z) < 4.5 + fp) return false;
         }
         // 5. Player Spawn Areas
-        const spawns = [{ x: 0, z: 15 }, { x: -6, z: 15 }, { x: 6, z: 15 }, { x: 0, z: 20 }];
+        const spawns = [{ x: 0, z: 15 }, { x: -6, z: 15 }, { x: 6, z: 15 }, { x: 0, z: 20 }, { x: 0, z: 40 }, { x: -4, z: 42 }, { x: 4, z: 42 }, { x: 0, z: 45 }];
         for (let i = 0; i < spawns.length; i++) {
           if (Math.hypot(x - spawns[i].x, z - spawns[i].z) < 3.5 + fp) return false;
         }
@@ -10795,11 +10843,13 @@ ${errMsg}`);
       }
 
       // --- TRUE SIMULTANEOUS MULTI-CHARACTER CO-OP RUNTIME (P1 - P4) ---
+      // Tuntasia City: titik muncul di jalan utama selatan pasar, menghadap utara.
+      // Kamera berada di jalan (tanpa penghalang) dan langsung melihat pasar/kantin, alun-alun, gedung mapel, dan landmark utara.
       const PLAYER_SPAWN_POINTS = [
-        { x: 0, y: 0, z: 15 },    // P1: South Plaza Central
-        { x: -6, y: 0, z: 15 },   // P2: South Plaza West Promenade
-        { x: 6, y: 0, z: 15 },    // P3: South Plaza East Promenade
-        { x: 0, y: 0, z: 20 }     // P4: South Plaza South Avenue
+        { x: 0, y: 0, z: 40 },    // P1: Jalan utama selatan (tengah)
+        { x: -4, y: 0, z: 42 },   // P2: sisi barat
+        { x: 4, y: 0, z: 42 },    // P3: sisi timur
+        { x: 0, y: 0, z: 45 }     // P4: belakang
       ];
 
       const PLAYER_BADGE_COLORS = [
@@ -11037,6 +11087,7 @@ ${errMsg}`);
           });
 
           mesh.position.set(spawnPt.x, spawnPt.y, spawnPt.z);
+          mesh.rotation.y = Math.PI; // menghadap utara: alun-alun & gedung mapel langsung terlihat
           mesh.visible = !isShowcaseMode;
 
           // Attach overhead player nameplate badge (Solo & Co-op), proportional to avatar height
@@ -11056,16 +11107,16 @@ ${errMsg}`);
             mesh: mesh,
             position: mesh.position,
             velocityY: 0,
-            yaw: 0,
+            yaw: Math.PI,
             isGrounded: true,
             walkCycleTime: 0,
             input: { forward: 0, right: 0, jump: false, interact: false },
             collisionRadius: 0.85,
             cameraState: {
               camera: pCam,
-              yaw: 0,
-              pitch: 0.35,
-              distance: 14,
+              yaw: Math.PI,
+              pitch: 0.38,
+              distance: 15.5,
               targetPosition: new THREE.Vector3(),
               viewport: { domX: 0, domY: 0, domW: window.innerWidth, domH: window.innerHeight },
               aspect: 1.0
@@ -11908,8 +11959,10 @@ ${errMsg}`);
         playersRuntime.forEach(p => {
           // Adaptive distance if portrait aspect ratio
           let effDistance = p.cameraState.distance;
-          if (isPortrait && p.cameraState.aspect < 1.0) {
-            effDistance = Math.max(p.cameraState.distance, 17.5);
+          if (p.cameraState.aspect < 1.0) {
+            // Layar sempit (HP/tablet tegak, kolom split-screen): mundurkan kamera sesuai rasio agar kota tetap terlihat
+            const a = Math.max(0.4, p.cameraState.aspect);
+            effDistance = Math.max(p.cameraState.distance / Math.sqrt(a), isPortrait ? 17.5 : 0);
           }
 
           const camTarget = new THREE.Vector3(p.position.x, p.position.y + 2.8, p.position.z);
@@ -12382,13 +12435,15 @@ ${errMsg}`);
           playersRuntime.forEach((p, idx) => {
             const spawnPt = PLAYER_SPAWN_POINTS[idx] || { x: idx * 4 - 6, y: 0, z: 15 };
             p.position.set(spawnPt.x, spawnPt.y, spawnPt.z);
-            if (p.mesh) p.mesh.position.copy(p.position);
+            if (p.mesh) { p.mesh.position.copy(p.position); p.mesh.rotation.y = Math.PI; }
+            p.yaw = Math.PI;
+            if (p.cameraState) { p.cameraState.yaw = Math.PI; p.cameraState.pitch = 0.38; }
           });
           if (playersRuntime[0]) {
             playerPos.copy(playersRuntime[0].position);
           }
-          camYaw = 0;
-          camPitch = 0.35;
+          camYaw = Math.PI;
+          camPitch = 0.38;
         },
         getPlayerPosition() {
           return { x: playerPos.x, y: playerPos.y, z: playerPos.z };
@@ -13277,7 +13332,7 @@ ${errMsg}`);
       function copyDiagnosticsReport() {
         const diag = (typeof World3D !== "undefined" && World3D.getDiagnostics) ? World3D.getDiagnostics() : {};
         const errVal = document.getElementById("diagErrorMessage") ? document.getElementById("diagErrorMessage").value : "";
-        const report = `=== TUNTASIA STARTUP DIAGNOSTICS ===
+        const report = `=== TUNTASIA CITY STARTUP DIAGNOSTICS ===
 ` +
           `Three.js: ${diag.threeStatus || "UNKNOWN"}
 ` +
@@ -14639,12 +14694,32 @@ Silakan berikan perangkat kepada ${p.name}.`);
           }
         }
 
+        // Tuntasia City: bilah alat tengah tidak boleh menabrak bilah atas pemain
+        try {
+          const center = document.getElementById("splitScreenCenterMenu");
+          const stacked = count === 2 && canvasW < canvasH;
+          if (center) center.classList.toggle("qb-center-mid", stacked);
+          const qbz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--qbz")) || 1;
+          const half = (center && !stacked) ? Math.ceil(center.getBoundingClientRect().width / 2) + 10 : 0;
+          for (let i = 0; i < 4; i++) {
+            const vpEl = document.getElementById(`playerViewportHUD_P${i + 1}`);
+            const bar = vpEl ? vpEl.firstElementChild : null;
+            if (!bar) continue;
+            bar.style.paddingLeft = ""; bar.style.paddingRight = "";
+            if (i >= count || !half) continue;
+            const vp = layout[i];
+            if (vp.domY > 1) continue;
+            if (Math.abs(vp.domX + vp.domW - canvasW / 2) < 2) bar.style.paddingRight = (half / qbz) + "px";
+            if (Math.abs(vp.domX - canvasW / 2) < 2) bar.style.paddingLeft = (half / qbz) + "px";
+          }
+        } catch (e) {}
+
         // Layout dividers
         if (count === 2) {
           if (divV) {
             divV.classList.remove("hidden");
             divV.style.left = canvasW >= canvasH ? "50%" : "0";
-            divV.style.top = "0";
+            divV.style.top = canvasW >= canvasH ? "0" : "50%";
             divV.style.width = canvasW >= canvasH ? "2px" : "100%";
             divV.style.height = canvasW >= canvasH ? "100%" : "2px";
           }
@@ -16884,7 +16959,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         data.history.filter(Boolean).forEach(h => {
           rows.push([h.id, h.timestamp, h.playerName, h.playerClass, h.subjectName || "Ilmu Tajwid", h.buildingName, h.chapter || "", h.mode, h.gameMode || "", h.score, h.kkm !== undefined ? h.kkm : "", h.status || "", h.totalQuestions, h.correctCount, h.wrongCount !== undefined ? h.wrongCount : "", h.unansweredCount || 0, h.earnedCoins || 0, h.earnedXp || 0, h.durationSec || ""].map(c).join(","));
         });
-        QBUtil.downloadFile("\uFEFF" + rows.join("\r\n"), `Rekap_Nilai_Tuntasia_${new Date().toISOString().slice(0,10)}.csv`, "text/csv;charset=utf-8;");
+        QBUtil.downloadFile("\uFEFF" + rows.join("\r\n"), `Rekap_Nilai_Tuntasia_City_${new Date().toISOString().slice(0,10)}.csv`, "text/csv;charset=utf-8;");
       }
 
       // --- Materi, Bank Soal & Pengaturan Ujian (delegated to TeacherStudioPro, API preserved) ---
@@ -17668,7 +17743,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
       function exportActivePack() {
         const pack = ContentManager.getActivePack(StorageManager.getData());
         const out = ContentManager.buildExport("pack", QBUtil.deepClone(pack));
-        QBUtil.downloadFile(JSON.stringify(out, null, 2), `Tuntasia_Paket_${String(pack.subjectName).replace(/[^\w-]+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
+        QBUtil.downloadFile(JSON.stringify(out, null, 2), `Tuntasia_City_Paket_${String(pack.subjectName).replace(/[^\w-]+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
         toast("Paket mapel diekspor.");
       }
 
@@ -18165,7 +18240,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         const banks = {};
         Object.values(pack.buildings).forEach(r => { banks[r.id] = { name: r.displayName || r.name, chapter: r.chapter, questions: r.questions }; });
         const out = ContentManager.buildExport("qbank", { packId: pack.id, subjectName: pack.subjectName, banks });
-        QBUtil.downloadFile(JSON.stringify(out, null, 2), `Tuntasia_BankSoal_${String(pack.subjectName).replace(/[^\w-]+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
+        QBUtil.downloadFile(JSON.stringify(out, null, 2), `Tuntasia_City_BankSoal_${String(pack.subjectName).replace(/[^\w-]+/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
         toast("Bank soal paket aktif diekspor.");
       }
 
@@ -18406,7 +18481,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
       function exportFull() {
         const data = StorageManager.getData();
         const out = ContentManager.buildExport("full", data);
-        QBUtil.downloadFile(JSON.stringify(out), `Tuntasia_Backup_Lengkap_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
+        QBUtil.downloadFile(JSON.stringify(out), `Tuntasia_City_Backup_Lengkap_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
         toast("Backup lengkap diunduh.");
       }
 
@@ -19760,7 +19835,7 @@ module.exports = QRCode;
             { id: "c_xp", type: "total_xp", enabled: false, required: false, params: { xp: 500 } },
             { id: "c_progress", type: "progress_percent", enabled: false, required: false, params: { percent: 100 } }
           ],
-          award: { title: "Penjaga Cahaya Tajwid", subtitle: "Penghargaan Grand Finale Tuntasia", coins: 200, xp: 300, medal: true },
+          award: { title: "Penjaga Cahaya Tajwid", subtitle: "Penghargaan Grand Finale Tuntasia City", coins: 200, xp: 300, medal: true },
           certificate: { headline: "Sertifikat Penghargaan", schoolName: "", teacherName: "", teacherTitle: "Guru Mata Pelajaran", city: "", logoDataUrl: "", note: "" }
         };
       }
@@ -20196,7 +20271,7 @@ module.exports = QRCode;
         const content = `q\n${W.toFixed(2)} 0 0 ${H.toFixed(2)} 0 0 cm\n/Im0 Do\nQ\n`;
         obj(5, () => push(`<< /Length ${enc.encode(content).length} >>\nstream\n${content}endstream`));
         const m = meta || {};
-        obj(6, () => push(`<< /Title ${pdfString(m.title)} /Author ${pdfString(m.author)} /Subject ${pdfString(m.subject)} /Keywords ${pdfString(m.keywords)} /Creator (Tuntasia Certificate Generator) /Producer (Tuntasia PdfWriter) >>`));
+        obj(6, () => push(`<< /Title ${pdfString(m.title)} /Author ${pdfString(m.author)} /Subject ${pdfString(m.subject)} /Keywords ${pdfString(m.keywords)} /Creator (Tuntasia City Certificate Generator) /Producer (Tuntasia City PdfWriter) >>`));
         const xrefAt = length;
         let xref = `xref\n0 7\n0000000000 65535 f \n`;
         for (let i = 1; i <= 6; i++) xref += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
@@ -20311,9 +20386,11 @@ module.exports = QRCode;
         ctx.beginPath(); ctx.arc(cx, cy, r * 0.74, 0, Math.PI * 2); ctx.strokeStyle = "#8C6A22"; ctx.lineWidth = 4; ctx.stroke();
         star8(ctx, cx, cy, r * 0.45, "#F9EBC0", "#8C6A22", 3);
         ctx.fillStyle = C.navy; ctx.font = `700 ${Math.round(r * 0.2)}px ${SANS}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText("TUNTASIA", cx, cy - r * 0.02);
-        ctx.font = `600 ${Math.round(r * 0.12)}px ${SANS}`;
-        ctx.fillText("GRAND FINALE", cx, cy + r * 0.2);
+        ctx.fillText("TUNTASIA", cx, cy - r * 0.1);
+        ctx.font = `700 ${Math.round(r * 0.13)}px ${SANS}`;
+        ctx.fillText("CITY", cx, cy + r * 0.07);
+        ctx.font = `600 ${Math.round(r * 0.1)}px ${SANS}`;
+        ctx.fillText("GRAND FINALE", cx, cy + r * 0.24);
         ctx.restore();
       }
 
@@ -20461,7 +20538,7 @@ module.exports = QRCode;
         ctx.fillStyle = C.ink; ctx.font = `400 33px ${SANS}`;
         const subject = [rec.subjectName || s.subjectName, rec.gradeLabel || s.gradeLabel].filter(Boolean).join(" ");
         const roundTxt = (Number(rec.round) || 1) > 1 ? ` pada putaran ke-${rec.round}` : "";
-        const body = `atas keberhasilannya menuntaskan seluruh rangkaian pembelajaran ${subject} — paket "${rec.packTitle || s.packTitle || ""}" (versi ${rec.packVersion || 1})${roundTxt} dalam game edukasi 3D Tuntasia.`;
+        const body = `atas keberhasilannya menuntaskan seluruh rangkaian pembelajaran ${subject} — paket "${rec.packTitle || s.packTitle || ""}" (versi ${rec.packVersion || 1})${roundTxt} dalam game edukasi 3D Tuntasia City.`;
         const lines = wrapText(ctx, body, W - 820);
         lines.slice(0, 3).forEach((ln, i) => ctx.fillText(ln, cx, 832 + i * 44));
         const yAfter = 832 + Math.min(3, lines.length) * 44 + 4;
@@ -20503,7 +20580,7 @@ module.exports = QRCode;
         ctx.fillStyle = C.ink; ctx.font = `400 32px ${SANS}`;
         ctx.fillText(`${cert.city ? cert.city + ", " : ""}${formatDateId(rec.completedAt)}`, leftX, baseY - 30);
         ctx.font = `600 26px ${SANS}`; ctx.fillStyle = C.emerald;
-        ctx.fillText("Tuntasia • Petualangan Belajar 3D", leftX, baseY + 14);
+        ctx.fillText("Tuntasia City • Petualangan Belajar 3D", leftX, baseY + 14);
         drawSeal(ctx, cx, baseY - 10, 92);
         ctx.fillStyle = C.ink; ctx.font = `400 30px ${SANS}`;
         ctx.fillText(cert.teacherTitle || "Guru Mata Pelajaran", rightX, baseY - 70);
@@ -20563,9 +20640,9 @@ module.exports = QRCode;
         const jpeg = PdfWriter.dataUrlToBytes(canvas.toDataURL("image/jpeg", 0.92));
         return PdfWriter.imagePdf(jpeg, canvas.width, canvas.height, {
           title: `Sertifikat ${rec.studentName || ""}`.trim(),
-          author: ((opts && opts.config) || CompletionEngine.getConfig(rec.packId)).certificate.teacherName || "Tuntasia",
+          author: ((opts && opts.config) || CompletionEngine.getConfig(rec.packId)).certificate.teacherName || "Tuntasia City",
           subject: `${rec.packTitle || ""} — ${rec.certificate ? rec.certificate.number : ""}`,
-          keywords: `Tuntasia; ${rec.certificate ? rec.certificate.status : ""}`
+          keywords: `Tuntasia City; ${rec.certificate ? rec.certificate.status : ""}`
         });
       }
 
@@ -20614,10 +20691,10 @@ module.exports = QRCode;
     const BackendConfig = (() => {
       const KEY = "qurablox_backend_config";
       let fileConfig = null;
-      // Repositori berganti nama (Qurablox-City → Tuntasia): perbarui alamat verifikasi lama yang tersimpan di perangkat
+      // Repositori berganti nama (Qurablox-City → Tuntasia → Tuntasia-City): perbarui alamat verifikasi lama yang tersimpan di perangkat
       function migrateVerifyUrl(cfg) {
-        if (cfg && typeof cfg.verifyPageUrl === "string" && /\.github\.io\/Qurablox-City(\/|$)/i.test(cfg.verifyPageUrl)) {
-          cfg.verifyPageUrl = cfg.verifyPageUrl.replace(/\/Qurablox-City(\/|$)/i, "/Tuntasia$1");
+        if (cfg && typeof cfg.verifyPageUrl === "string" && /\.github\.io\/(Qurablox-City|Tuntasia)(\/|$)/i.test(cfg.verifyPageUrl)) {
+          cfg.verifyPageUrl = cfg.verifyPageUrl.replace(/\/(Qurablox-City|Tuntasia)(\/|$)/i, "/Tuntasia-City$2");
           try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {}
         }
         return cfg;
@@ -21918,7 +21995,7 @@ module.exports = QRCode;
         } else if (sc.id === "gate") {
           html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 2</p><h3 class="gf-title">Gerbang ${QBWorld.isSekolah() ? "Gedung Wisuda" : "Istana Emas"} Terbuka</h3><p class="gf-sub">Kamera terbang melewati Gerbang Kota menuju ${QBWorld.finaleVenue()}. Pintu istana terbuka menyambut sang pejuang ilmu.</p></div>`;
         } else if (sc.id === "celebrate") {
-          html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 3</p><h3 class="gf-title">Perayaan Agung</h3><p class="gf-sub">Enam sahabat resmi Tuntasia menyambutmu:</p>
+          html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 3</p><h3 class="gf-title">Perayaan Agung</h3><p class="gf-sub">Enam sahabat resmi Tuntasia City menyambutmu:</p>
             <div class="gf-chips">${AVATARS_DATA.slice(0, 6).map(av => `<span class="gf-chip">${esc(av.name)}</span>`).join("")}</div></div>`;
         } else if (sc.id === "award") {
           html = `<div class="gf-caption"><p class="gf-kicker">ADEGAN 4 • UPACARA PENGHARGAAN</p>
@@ -22028,7 +22105,7 @@ module.exports = QRCode;
             ctx.fillStyle = "#EDE3D0"; ctx.font = "600 26px 'Plus Jakarta Sans', Arial, sans-serif";
             ctx.fillText(`${a.award && a.award.title ? a.award.title + " • " : ""}${a.packTitle || ""}`, 48, H - 50);
             ctx.textAlign = "right"; ctx.fillStyle = "#D5A94F"; ctx.font = "700 26px 'Plus Jakarta Sans', Arial, sans-serif";
-            ctx.fillText(`Tuntasia • ${CertificateGenerator.formatDateId(a.completedAt)}`, W - 48, H - 50);
+            ctx.fillText(`Tuntasia City • ${CertificateGenerator.formatDateId(a.completedAt)}`, W - 48, H - 50);
             resolve(c.toDataURL("image/png"));
           };
           const fallback = () => {
@@ -22618,7 +22695,7 @@ module.exports = QRCode;
         toast("Tersimpan. Menguji koneksi ke Google Sheets…", "ok");
         try {
           const ok = await BackendClient.testConnection();
-          toast(ok ? "Koneksi berhasil: Google Sheet Tuntasia siap menerima nilai." : "Alamat merespons, tetapi bukan skrip Tuntasia. Periksa skrip yang ditempel.", ok ? "ok" : "bad");
+          toast(ok ? "Koneksi berhasil: Google Sheet Tuntasia City siap menerima nilai." : "Alamat merespons, tetapi bukan skrip Tuntasia City. Periksa skrip yang ditempel.", ok ? "ok" : "bad");
         } catch (e) { toast("Koneksi gagal: " + e.message, "bad"); }
         NetStatus.render();
         renderTeacherTab();
@@ -22708,7 +22785,7 @@ module.exports = QRCode;
         toast("Konfigurasi disimpan. Menguji koneksi…", "ok");
         try {
           const ok = await BackendClient.testConnection();
-          toast(ok ? "Koneksi berhasil: server merespons dan skema Tuntasia terpasang." : "Server merespons, tetapi fungsi verifikasi tidak sesuai. Jalankan file migrasi SQL.", ok ? "ok" : "bad");
+          toast(ok ? "Koneksi berhasil: server merespons dan skema Tuntasia City terpasang." : "Server merespons, tetapi fungsi verifikasi tidak sesuai. Jalankan file migrasi SQL.", ok ? "ok" : "bad");
         } catch (e) {
           toast("Koneksi gagal: " + e.message + " (pastikan migrasi SQL sudah dijalankan).", "bad");
         }
@@ -24039,7 +24116,7 @@ module.exports = QRCode;
         const walk = (sec) => Math.max(2, Math.round(sec / 0.3 / 2) * 2);
         return [
           {
-            dur: 6.5, step: "", title: "Selamat datang di Tuntasia!",
+            dur: 6.5, step: "", title: "Selamat datang di Tuntasia City!",
             text: "Kamu adalah seorang santri pencari ilmu. Ayo jelajahi kotanya!",
             svg: () => `${sky()}${mosque(760)}${palm(-30, 1.1)}${palm(980, 0.9)}${ground()}
               ${mover(santri({ walk: walk(3.4), delay: 0.3, wave: 4 }), -160, 430, 3.4, 0.3)}
@@ -24207,7 +24284,7 @@ module.exports = QRCode;
               <defs><linearGradient id="qbiSky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600"><stop offset="0" stop-color="#5fb3e6"/><stop offset=".6" stop-color="#a9daf0"/><stop offset="1" stop-color="#f7e3b6"/></linearGradient><linearGradient id="qbiScore" x1="0" x2="1"><stop offset="0" stop-color="#247B69"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient></defs>
               <g id="qbIntroScene"></g>
             </svg>
-            <div class="qbi-title-card" id="qbIntroTitleCard"><p>TUNTASIA</p><h2>Kisah Santri Pencari Ilmu</h2></div>
+            <div class="qbi-title-card" id="qbIntroTitleCard"><p>TUNTASIA CITY</p><h2>Kisah Santri Pencari Ilmu</h2></div>
           </div>
           <div class="qbi-caption" aria-live="polite">
             <div class="qbi-cap-head"><span class="qbi-step" id="qbIntroStep"></span><h3 id="qbIntroTitle"></h3></div>
@@ -24395,7 +24472,7 @@ module.exports = QRCode;
               <div class="qb-info-badge"><i class="fa-solid fa-book-open"></i></div>
               <div class="min-w-0">
                 <h3 id="qbInfoTitle" class="font-display text-lg sm:text-xl font-black text-white leading-tight">Info Game</h3>
-                <p class="text-[11px] text-[#D9BE96]">Tuntasia • <span data-subject-label="full">Ilmu Tajwid Kelas IX SMP</span></p>
+                <p class="text-[11px] text-[#D9BE96]">Tuntasia City • <span data-subject-label="full">Ilmu Tajwid Kelas IX SMP</span></p>
               </div>
               <button type="button" class="qb-info-x" onclick="LandingLite.closeInfo()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
             </div>
@@ -25101,7 +25178,9 @@ module.exports = QRCode;
         if (!mm || !g) return;
         const card = document.getElementById("hudXpFill") ? document.getElementById("hudXpFill").closest(".qb-hud-card, .glass-navy, div[class*='rounded']") : null;
         const small = Math.min(window.innerWidth, window.innerHeight) < 520;
-        const size = small ? 104 : 150;
+        const shortLandscape = window.innerHeight < 500 && window.innerWidth > window.innerHeight;
+        const qbz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--qbz")) || 1;
+        const size = Math.round((shortLandscape ? 84 : small ? 104 : 150) * qbz);
         let top = small ? 96 : 140, left = small ? 12 : 24;
         if (card) {
           let el = card; for (let k = 0; k < 3 && el && el.getBoundingClientRect().height < 50; k++) el = el.parentElement;
@@ -25463,7 +25542,7 @@ module.exports = QRCode;
   <div id="modalVerify" class="fixed inset-0 z-[80] bg-[#0b1324]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto hidden">
     <div class="glass-navy max-w-md w-full rounded-3xl p-5 sm:p-6 border border-[#D5A94F]/50 shadow-2xl relative">
       <button type="button" onclick="OnlineUI.closeVerify()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#203858] text-[#D9BE96] hover:text-white flex items-center justify-center" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-      <h3 class="font-display text-lg font-bold text-white mb-2"><i class="fa-solid fa-shield-halved text-[#F5C542]"></i> Verifikasi Sertifikat Tuntasia</h3>
+      <h3 class="font-display text-lg font-bold text-white mb-2"><i class="fa-solid fa-shield-halved text-[#F5C542]"></i> Verifikasi Sertifikat Tuntasia City</h3>
       <div id="verifyBody" class="text-[12px] text-[#EDE3D0]"></div>
     </div>
   </div>

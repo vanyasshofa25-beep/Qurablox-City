@@ -1,4 +1,4 @@
-/* Tuntasia (dulu Qurablox City) — Service Worker (PWA offline cache)
+/* Tuntasia City (dulu Qurablox City) — Service Worker (PWA offline cache)
  * Aktif hanya bila aplikasi dibuka lewat https:// atau http://localhost (bukan file://).
  * Strategi:
  *  - Halaman HTML: network-first, jatuh ke salinan cache saat offline.
@@ -7,7 +7,7 @@
  *    disimpan saat pertama kali dimuat online sehingga game tetap bisa dibuka offline.
  *  - API Supabase (/rest/v1, /auth/v1): TIDAK pernah di-cache (selalu jaringan).
  */
-const VERSION = "qurablox-v8-tuntasia-2026-11-30";
+const VERSION = "qurablox-v9-tuntasia-city-2026-12-01";
 const CORE_CACHE = `${VERSION}-core`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const CORE_ASSETS = [
