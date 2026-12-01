@@ -3971,12 +3971,43 @@
         putra: { atasan: "top_seragam_smp", bawahan: "bot_celana_biru", rambut: "hair_cepak_pelajar", warna_rambut: "hcol_hitam", topi_peci: "head_none", wajah: "face_ceria", jilbab: "hijab_none", aksesori: "acc_none", sepatu: "shoe_pantofel", tas: "bag_ransel_biru" },
         putri: { atasan: "top_seragam_smp", bawahan: "bot_rok_biru", rambut: "hair_none", warna_rambut: "hcol_hitam", topi_peci: "head_none", wajah: "face_ceria", jilbab: "hijab_sekolah_putih", aksesori: "acc_none", sepatu: "shoe_pantofel", tas: "bag_ransel_biru" }
       };
+      // Gaya khas 6 karakter resmi di Kota Sekolah (peran, deskripsi, busana bawaan)
+      const SEKOLAH_CHAR = {
+        raja_blox: { role: "Ketua OSIS", desc: "Ketua OSIS yang ceria dan berani. Selalu rapi dengan jas almamater biru dan lencana OSIS kebanggaannya.",
+          outfit: { atasan: "top_almamater", bawahan: "bot_celana_abu", rambut: "hair_sisir_samping", topi_peci: "head_none", aksesori: "acc_lencana_osis", sepatu: "shoe_pantofel", tas: "bag_ransel_biru" } },
+        pangeran_qurani: { role: "Pramuka Penggalang", desc: "Anggota pramuka yang sigap dan suka menolong. Siap menjelajahi setiap sudut Kota Sekolah.",
+          outfit: { atasan: "top_pramuka", bawahan: "bot_celana_pramuka", rambut: "hair_belah_tengah", topi_peci: "head_baret_pramuka", aksesori: "acc_none", sepatu: "shoe_boots", tas: "bag_ransel_hijau" } },
+        kesatria_tajwid: { role: "Atlet Sekolah", desc: "Atlet sekolah yang lincah dan sportif. Belajar sambil bergerak adalah gayanya.",
+          outfit: { atasan: "top_olahraga", bawahan: "bot_celana_training", rambut: "hair_cepak_pelajar", topi_peci: "head_none", aksesori: "acc_none", sepatu: "shoe_olahraga", tas: "bag_ransel_merah" } },
+        putri_anggun: { role: "Siswi Teladan", desc: "Penyayang, ramah, dan rajin. Selalu siap membantu teman belajar di kelas.",
+          outfit: { atasan: "top_seragam_smp", bawahan: "bot_rok_biru", jilbab: "hijab_sekolah_pink", aksesori: "acc_papan_nama", sepatu: "shoe_putri_pink", tas: "bag_tas_bunga" } },
+        ratu_cahaya: { role: "Ketua Kelas", desc: "Bijak, teliti, dan inspiratif. Menjadi teladan di kelas dengan batik kebanggaannya.",
+          outfit: { atasan: "top_batik", bawahan: "bot_rok_abu", jilbab: "hijab_sekolah_lavender", aksesori: "acc_selempang_ketua", sepatu: "shoe_pantofel", tas: "bag_buku_pelajaran" } },
+        putri_bintang: { role: "Siswi Kreatif", desc: "Kreatif, ceria, dan penuh rasa ingin tahu. Gemar bereksperimen dan belajar hal baru.",
+          outfit: { atasan: "top_seragam_sma", bawahan: "bot_rok_abu", jilbab: "hijab_sekolah_mint", aksesori: "acc_none", sepatu: "shoe_putri_mint", tas: "bag_tas_bintang" } }
+      };
+      // Info kartu karakter mengikuti dunia aktif
+      function charInfo(av) {
+        if (!av) return { role: "", desc: "", kind: "" };
+        const sk = isSekolah() ? SEKOLAH_CHAR[av.id] : null;
+        if (sk) return { role: sk.role, desc: sk.desc, kind: av.gender === "putri" ? "Siswi" : "Siswa" };
+        return { role: av.role || "", desc: av.desc || "", kind: av.gender === "putri" ? "Santriwati" : "Santri" };
+      }
+      // Busana sekolah bawaan lama (sama untuk semua karakter) — dipakai untuk migrasi ke gaya khas karakter
+      function isGenericSekolah(eq, gender) {
+        if (!eq) return false;
+        const base = SEKOLAH_DEFAULT[gender === "putri" ? "putri" : "putra"];
+        return ["atasan", "bawahan", "topi_peci", "jilbab", "aksesori", "sepatu", "tas"].every(k => (eq[k] || "") === (base[k] || ""));
+      }
+
       // Busana bawaan sebuah karakter untuk dunia tertentu
       function defaultOutfit(avDef, gender, worldId) {
         const w = worldId || currentId();
         const g = gender || (avDef && avDef.gender) || "putra";
         if (w === "sekolah") {
           const base = Object.assign({}, SEKOLAH_DEFAULT[g === "putri" ? "putri" : "putra"]);
+          const sk = avDef && SEKOLAH_CHAR[avDef.id];
+          if (sk && (avDef.gender || g) === g) Object.assign(base, sk.outfit);
           // Pertahankan wajah & warna rambut khas karakter
           if (avDef && avDef.defaultOutfit) {
             ["wajah", "warna_rambut"].forEach(k => { if (avDef.defaultOutfit[k]) base[k] = avDef.defaultOutfit[k]; });
@@ -4039,7 +4070,7 @@
 
       function finaleVenue() { return isSekolah() ? "Gedung Wisuda Tuntasia" : "Istana Emas Tuntasia"; }
 
-      return { WORLDS, currentId, current, get, list, isSekolah, finaleVenue, itemAllowed, itemAllowedById, defaultOutfit, sanitizeOutfit, select, consumeReopenSetup, applyLabels, renderPickers };
+      return { WORLDS, currentId, current, get, list, isSekolah, finaleVenue, charInfo, isGenericSekolah, itemAllowed, itemAllowedById, defaultOutfit, sanitizeOutfit, select, consumeReopenSetup, applyLabels, renderPickers };
     })();
     if (typeof window !== "undefined") window.QBWorld = QBWorld;
 
@@ -4094,6 +4125,9 @@
       ]);
       add("jilbab", [
         { id: "hijab_sekolah_putih", name: "Jilbab Sekolah Putih", cost: 0, color: 0xFFFFFF, icon: "fa-user-nurse", desc: "Jilbab putih rapi untuk seragam sekolah." },
+        { id: "hijab_sekolah_pink", name: "Jilbab Pink Lembut", cost: 0, color: 0xEC6FAE, icon: "fa-user-nurse", desc: "Jilbab pink lembut kesayangan Putri Blox Anggun." },
+        { id: "hijab_sekolah_lavender", name: "Jilbab Ungu Lavender", cost: 0, color: 0x8B5CF6, icon: "fa-user-nurse", desc: "Jilbab ungu lavender khas Ratu Cahaya Qurani." },
+        { id: "hijab_sekolah_mint", name: "Jilbab Mint Segar", cost: 0, color: 0x2FB5A0, icon: "fa-user-nurse", desc: "Jilbab mint segar khas Putri Bintang Hijaiyah." },
         { id: "hijab_sekolah_abu", name: "Jilbab Abu-Abu", cost: 15, color: 0x9CA3AF, icon: "fa-user-nurse", desc: "Jilbab abu-abu pasangan seragam SMA." },
         { id: "hijab_sekolah_biru", name: "Jilbab Biru Dongker", cost: 15, color: 0x1E3A8A, icon: "fa-user-nurse", desc: "Jilbab biru dongker yang serasi dengan rok SMP." },
         { id: "hijab_pramuka", name: "Jilbab Pramuka Cokelat", cost: 20, color: 0x5B4126, icon: "fa-campground", desc: "Jilbab cokelat tua untuk kegiatan pramuka." },
@@ -6401,7 +6435,9 @@
               // Data lama (sebelum ada pilihan dunia) adalah busana Kota Qurani
               p.equippedByWorld = { qurani: Object.assign({}, p.equipped) };
             }
-            const savedForWorld = p.equippedByWorld[worldId];
+            let savedForWorld = p.equippedByWorld[worldId];
+            // Masih memakai seragam bawaan lama yang sama untuk semua karakter → ganti ke gaya khas karakternya
+            if (worldId === "sekolah" && QBWorld.isGenericSekolah(savedForWorld, p.gender)) savedForWorld = null;
             p.equipped = QBWorld.sanitizeOutfit(savedForWorld || null, avDef, p.gender, worldId);
             p.equippedByWorld[worldId] = Object.assign({}, p.equipped);
 
@@ -7898,6 +7934,62 @@ ${errMsg}`);
         updateWalkAnimation
       };
     })();
+
+    /* =======================================================================
+       MODULE 8B: IKON AVATAR DARI 3D (Kota Sekolah)
+       Ikon 2D bawaan bergaya Kota Qurani (peci/jilbab warna-warni). Di Kota Sekolah,
+       ikon dibuat dari foto 3D avatar dengan busana yang sebenarnya dipakai.
+       ======================================================================= */
+    const AvatarIcons = (() => {
+      const cache = new Map();
+      let r = null, scene = null, cam = null, failed = false;
+      function ensure() {
+        if (r || failed) return !!r;
+        try {
+          const cv = document.createElement("canvas");
+          cv.width = 192; cv.height = 192;
+          r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
+          r.setPixelRatio(1); r.setSize(192, 192, false);
+          if (THREE.sRGBEncoding !== undefined) r.outputEncoding = THREE.sRGBEncoding;
+          scene = new THREE.Scene();
+          scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+          const key = new THREE.DirectionalLight(0xfff4e0, 0.75); key.position.set(3, 6, 8); scene.add(key);
+          cam = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+          cam.position.set(0, 4.35, 8.4);
+          cam.lookAt(0, 3.75, 0);
+          return true;
+        } catch (e) { failed = true; return false; }
+      }
+      function snapshot(cfg) {
+        const key = JSON.stringify([cfg.gender, cfg.skinColor, cfg.eyeColor, cfg.equipped]);
+        if (cache.has(key)) return cache.get(key);
+        if (!ensure()) return null;
+        let url = null;
+        try {
+          const m = AvatarFactory.createAvatarMesh(cfg);
+          m.rotation.y = 0.25;
+          scene.add(m);
+          r.render(scene, cam);
+          url = r.domElement.toDataURL("image/png");
+          scene.remove(m);
+          AvatarFactory.disposeAvatar(m);
+        } catch (e) { url = null; }
+        cache.set(key, url);
+        return url;
+      }
+      // HTML ikon: SVG bawaan di Kota Qurani, foto 3D di Kota Sekolah
+      function html(av, equipped, gender) {
+        if (!av) return "";
+        if (typeof QBWorld === "undefined" || !QBWorld.isSekolah()) return av.svg || "";
+        const g = gender || av.gender;
+        const eq = equipped || QBWorld.defaultOutfit(av, g, "sekolah");
+        const url = snapshot({ gender: g, skinColor: av.skinColor, eyeColor: av.eyeColor, equipped: eq });
+        if (!url) return av.svg || "";
+        return `<img src="${url}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:999px;background:radial-gradient(circle at 50% 38%, #e0f2fe 0%, #93c5fd 70%, #60a5fa 100%);">`;
+      }
+      return { html, snapshot };
+    })();
+    if (typeof window !== "undefined") window.AvatarIcons = AvatarIcons;
 
     /* =======================================================================
        MODULE 9: THREE.JS ARABIAN CITY 3D WORLD & GAME ENGINE
@@ -12816,11 +12908,12 @@ ${errMsg}`);
         if (!qState || !qState.completed || qState.claimed) {
           return; // Anti-exploit check: must be complete and not already claimed
         }
+        if (!qDef) return; // misi milik paket/dunia lain — tidak bisa diklaim di sini
 
         // Grant Rewards
         qState.claimed = true;
-        p.coins += qDef.rewardCoins;
-        p.xp += qDef.rewardXp;
+        p.coins = (Number(p.coins) || 0) + (qDef.rewardCoins || 0);
+        p.xp = (Number(p.xp) || 0) + (qDef.rewardXp || 0);
 
         // Check Level Up (Every 200 XP = 1 Level)
         const oldLevel = p.level || 1;
@@ -13236,6 +13329,7 @@ ${errMsg}`);
         p.equipped[category] = itemId;
         StorageManager.setData(data);
         GameAudio.playClick();
+        try { GameApp.updateHudStats(); } catch (e) {}
 
         updatePreviewModel();
         renderItems();
@@ -13586,9 +13680,10 @@ ${errMsg}`);
         const avDef = AVATARS_DATA.find(a => a.id === activeP.avatarId) || AVATARS_DATA[0];
 
         const roleBadge = document.getElementById("setupAvatarRoleBadge");
-        if (roleBadge) roleBadge.textContent = avDef.role || (avDef.gender === "putra" ? "Santri Putra" : "Santriwati Putri");
+        const ci = QBWorld.charInfo(avDef);
+        if (roleBadge) roleBadge.textContent = ci.role || (avDef.gender === "putra" ? "Santri Putra" : "Santriwati Putri");
         const descEl = document.getElementById("setupAvatarDesc");
-        if (descEl) descEl.textContent = avDef.desc || "";
+        if (descEl) descEl.textContent = ci.desc || "";
         const labelEl = document.getElementById("selectedAvatarLabel");
         if (labelEl) {
           const pTag = isCoop ? ` (Pemain P${setupPlayerTab + 1})` : "";
@@ -13726,7 +13821,7 @@ ${errMsg}`);
               btn.innerHTML = `
                 <span class="w-5 h-5 rounded-md ${color.bg} ${color.text} font-black text-[10px] flex items-center justify-center">${color.tag}</span>
                 <span class="truncate max-w-[80px] sm:max-w-[100px]">${QBUtil.escapeHtml(p.name || `Pemain ${i+1}`)}</span>
-                <span class="w-4 h-4 rounded-full overflow-hidden inline-block drop-shadow">${av.svg}</span>
+                <span class="w-4 h-4 rounded-full overflow-hidden inline-block drop-shadow">${AvatarIcons.html(av, p.equipped, p.gender)}</span>
               `;
               tabsList.appendChild(btn);
             }
@@ -13795,7 +13890,7 @@ ${errMsg}`);
           card.onclick = () => setSetupPlayerTab(i);
           card.innerHTML = `
             <div class="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0 bg-[#0b1324] border border-[#203858] p-0.5">
-              ${av.svg}
+              ${AvatarIcons.html(av, p.equipped, p.gender)}
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1">
@@ -13837,10 +13932,10 @@ ${errMsg}`);
           card.onclick = () => selectAvatar(av.id, av.name);
           card.innerHTML = `
             <div class="w-12 h-12 mx-auto rounded-xl overflow-hidden mb-1.5 drop-shadow">
-              ${av.svg}
+              ${AvatarIcons.html(av)}
             </div>
             <span class="text-[11px] font-bold text-white block truncate">${av.name}</span>
-            <span class="text-[9px] text-[#D9BE96] block truncate">${av.gender === "putra" ? "Santri" : "Santriwati"}</span>
+            <span class="text-[9px] text-[#D9BE96] block truncate">${QBWorld.charInfo(av).kind}</span>
             ${isSelected ? `<span class="mt-1 inline-block px-1.5 py-0.2 rounded-full bg-[#D5A94F] text-[#101D38] font-black text-[8px] uppercase tracking-wider">Terpilih</span>` : ''}
           `;
           grid.appendChild(card);
@@ -13963,7 +14058,7 @@ ${errMsg}`);
             const bookEl = document.getElementById(`vpBooksCount_P${i + 1}`);
             if (bookEl) bookEl.textContent = `${(p.booksFound || []).length}/5`;
             const avBox = document.getElementById(`vpAvatarBox_P${i + 1}`);
-            if (avBox) avBox.innerHTML = av.svg;
+            if (avBox) { const ih = AvatarIcons.html(av, p.equipped, p.gender); if (avBox.__ih !== ih) { avBox.innerHTML = ih; avBox.__ih = ih; } }
 
             const qPill = document.getElementById(`vpActiveQuest_P${i + 1}`);
             if (qPill) {
@@ -14003,8 +14098,9 @@ ${errMsg}`);
           const booksEl = document.getElementById("hudBooksText");
           if (booksEl) booksEl.textContent = `${(p.booksFound || []).length}/5`;
 
-          let rank = "Santri Pemula";
-          const subjShort = (GAME_DATA.activePack && GAME_DATA.activePack.subjectName) ? String(GAME_DATA.activePack.subjectName).replace(/^Ilmu\s+/i, "") : "Tajwid";
+          let rank = QBWorld.isSekolah() ? (p.gender === "putri" ? "Siswi Pemula" : "Siswa Pemula") : "Santri Pemula";
+          let subjShort = (GAME_DATA.activePack && GAME_DATA.activePack.subjectName) ? String(GAME_DATA.activePack.subjectName).replace(/^Ilmu\s+/i, "") : "Tajwid";
+          if (/^semua mapel$/i.test(subjShort.trim())) subjShort = "Ilmu";
           if (p.level >= 5) rank = "Master " + subjShort;
           else if (p.level >= 3) rank = "Pakar " + subjShort;
           else if (p.level >= 2) rank = "Penuntut Ilmu";
@@ -14013,7 +14109,7 @@ ${errMsg}`);
 
           const av = AVATARS_DATA.find(a => a.id === p.avatarId) || AVATARS_DATA[0];
           const avBox = document.getElementById("hudAvatarBox");
-          if (avBox) avBox.innerHTML = av.svg;
+          if (avBox) { const ih = AvatarIcons.html(av, p.equipped, p.gender); if (avBox.__ih !== ih) { avBox.innerHTML = ih; avBox.__ih = ih; } }
 
           if (controlsGuideBadge && controlsGuideText) {
             controlsGuideBadge.classList.remove("hidden");
@@ -14042,7 +14138,7 @@ ${errMsg}`);
               pill.className = `glass-navy rounded-2xl px-2.5 py-1.5 flex items-center gap-2 border ${color.border}/50 shadow-xl min-w-[125px] sm:min-w-[145px]`;
               pill.innerHTML = `
                 <div class="w-8 h-8 rounded-lg bg-[#0b1324] border ${color.border}/50 overflow-hidden flex items-center justify-center p-0.5 shadow-sm">
-                  ${av.svg}
+                  ${AvatarIcons.html(av, p.equipped, p.gender)}
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-1.5">
@@ -14122,7 +14218,7 @@ ${errMsg}`);
           card.innerHTML = `
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-12 h-12 rounded-xl bg-[#101D38] border ${color.border}/50 p-0.5 overflow-hidden flex items-center justify-center flex-shrink-0">
-                ${av.svg}
+                ${AvatarIcons.html(av, p.equipped, p.gender)}
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
