@@ -916,6 +916,25 @@
     .qb-daily-bar span { display: block; height: 100%; background: linear-gradient(90deg, #f59e0b, #f97316); border-radius: 999px; }
     .qb-daily-state { font-size: 11px; font-weight: 800; color: #D9BE96; white-space: nowrap; font-family: "JetBrains Mono", monospace; }
     .qb-daily-state.ok { color: #6ee7b7; font-family: inherit; }
+
+    /* ===== Zoom tulisan & pembaca suara ===== */
+    :root { --qb-text-zoom: 1; }
+    #sessionContentArea > *, [id^="vpSessionModal_P"] > *:not(:first-child) { zoom: var(--qb-text-zoom); }
+    .qb-tool-btn { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-width: 2.25rem; height: 2.25rem; padding: 0 .55rem; border-radius: .75rem; background: #203858; color: #F3E5AB; font-weight: 900; font-size: 12px; border: 1px solid rgba(213,169,79,.4); }
+    .qb-tool-btn:hover { background: #2c4c78; color: #fff; }
+    .qb-speak.is-on { background: linear-gradient(135deg, #f97316, #f59e0b); color: #fff; border-color: transparent; animation: qbSpeakPulse 1.2s ease-in-out infinite; }
+    @keyframes qbSpeakPulse { 50% { box-shadow: 0 0 0 5px rgba(249,115,22,.25); } }
+    /* HP miring: jendela materi/soal memenuhi layar dengan kepala ringkas agar isi mudah di-scroll */
+    @media (max-height: 520px) and (orientation: landscape) {
+      #modalBuildingSession { padding: 4px !important; align-items: stretch !important; }
+      #sessionModalShell { margin: 0 !important; max-height: calc(100dvh - 8px) !important; height: calc(100dvh - 8px); padding: .5rem .8rem !important; border-radius: 1rem !important; }
+      #sessionAccentBar, #sessionAcademyName, #sessionBuildingIcon, #sessionPlayerChip { display: none !important; }
+      #sessionModalShell > div:nth-child(2) { padding-bottom: .35rem !important; }
+      #sessionBuildingTitle { font-size: 1rem !important; margin-top: 0 !important; }
+      #sessionModalShell > div:nth-child(3) { padding-top: .35rem !important; padding-bottom: .35rem !important; }
+      #sessionModalShell .qb-tab { padding-top: .35rem !important; padding-bottom: .35rem !important; font-size: 11px !important; }
+      #sessionContentArea { padding-top: .5rem !important; padding-bottom: .5rem !important; -webkit-overflow-scrolling: touch; }
+    }
 </style>
 </head>
 <body class="relative min-h-screen bg-[#0b1324] text-[#EDE3D0] overflow-x-hidden">
@@ -2709,6 +2728,11 @@
             <p id="sessionAcademyName" class="text-[11px] text-[#D9BE96] font-semibold truncate"></p>
           </div>
         </div>
+        <div class="qb-read-tools flex items-center gap-1.5 flex-shrink-0">
+          <button type="button" class="qb-tool-btn" onclick="QBRead.zoom(-1)" title="Perkecil tulisan" aria-label="Perkecil tulisan">A−</button>
+          <button type="button" class="qb-tool-btn" onclick="QBRead.zoom(1)" title="Perbesar tulisan" aria-label="Perbesar tulisan">A+</button>
+          <button type="button" id="qbSpeakBtn" class="qb-tool-btn qb-speak" onclick="QBRead.toggleSpeak()" title="Bacakan soal / materi" aria-label="Bacakan soal atau materi"><i class="fa-solid fa-volume-high"></i><span class="hidden sm:inline">Baca</span></button>
+        </div>
         <button onclick="GameApp.closeBuildingSession()" class="w-9 h-9 rounded-full bg-[#203858] text-[#D9BE96] hover:text-white hover:bg-[#2c4c78] flex items-center justify-center flex-shrink-0" title="Tutup &amp; kembali ke kota">
           <i class="fa-solid fa-xmark"></i>
         </button>
@@ -2728,7 +2752,7 @@
       </div>
 
       <!-- Tab Content Area -->
-      <div class="flex-1 overflow-y-auto py-4 pr-1">
+      <div id="sessionContentArea" class="flex-1 overflow-y-auto py-4 pr-1">
 
         <!-- Tab A: Ringkasan Materi -->
         <div id="sessionContent_materi" class="space-y-4 text-xs qb-fade-up">
@@ -6095,6 +6119,82 @@
       return { ensure, track, claim, html, streakOf, dayKey };
     })();
     if (typeof window !== "undefined") window.DailyQuests = DailyQuests;
+
+    /* =======================================================================
+       MODULE 3H: ZOOM TULISAN & PEMBACA SUARA (Text-to-Speech browser)
+       - A− / A+ mengubah ukuran tulisan materi & soal (80%–160%), disimpan di perangkat.
+       - 🔊 Baca: membacakan soal + pilihan jawaban (atau materi) dengan suara
+         bahasa Indonesia bawaan perangkat. Teks Arab dilewati karena suara
+         perangkat tidak dapat melafalkannya dengan benar.
+       ======================================================================= */
+    const QBRead = (() => {
+      const KEY = "qurablox_text_zoom";
+      const STEPS = [0.8, 0.9, 1, 1.15, 1.3, 1.45, 1.6];
+      let level = 1;
+      try { const v = parseFloat(localStorage.getItem(KEY)); if (STEPS.includes(v)) level = v; } catch (e) {}
+      function apply() { try { document.documentElement.style.setProperty("--qb-text-zoom", String(level)); } catch (e) {} }
+      function zoom(dir) {
+        const i = STEPS.indexOf(level);
+        level = STEPS[Math.max(0, Math.min(STEPS.length - 1, (i < 0 ? 2 : i) + (dir > 0 ? 1 : -1)))];
+        try { localStorage.setItem(KEY, String(level)); } catch (e) {}
+        apply();
+        try { if (typeof PlatformBoot !== "undefined") PlatformBoot.systemToast(`Ukuran tulisan ${Math.round(level * 100)}%`, 1200); } catch (e) {}
+      }
+      const supported = () => typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+      let speaking = false;
+      function setBtn(on) { speaking = on; const b = document.getElementById("qbSpeakBtn"); if (b) b.classList.toggle("is-on", on); }
+      function stop() { try { if (supported()) window.speechSynthesis.cancel(); } catch (e) {} setBtn(false); }
+      function visible(el) { return el && !el.classList.contains("hidden") && el.offsetParent !== null; }
+      function cleanText(el) {
+        if (!el) return "";
+        const c = el.cloneNode(true);
+        c.querySelectorAll('[dir="rtl"], [lang="ar"], .font-arabic, .qb-arabic-box, .arabic-inline, button, i, script, style').forEach(x => x.remove());
+        return (c.innerText || c.textContent || "").replace(/\s+\n/g, "\n").replace(/[ \t]+/g, " ").trim();
+      }
+      function currentText() {
+        const quiz = document.getElementById("sessionContent_quiz");
+        if (visible(quiz)) {
+          const q = cleanText(document.getElementById("quizQuestionText"));
+          const opts = Array.from(document.querySelectorAll("#quizOptionsContainer button")).map(b => {
+            const key = (b.getAttribute("data-key") || "").trim();
+            const label = cleanText(b.querySelector(".flex-1") || b).replace(/^[A-E]\s*/, "");
+            return `${key}. ${label}`;
+          });
+          const fb = document.getElementById("quizFeedbackBox");
+          const fbText = visible(fb) ? cleanText(fb) : "";
+          return [q, opts.join(". "), fbText].filter(Boolean).join(". ");
+        }
+        const mat = document.getElementById("sessionContent_materi");
+        if (visible(mat)) return cleanText(mat);
+        const res = document.getElementById("sessionContent_result");
+        if (visible(res)) return [cleanText(document.getElementById("resultTitle")), cleanText(document.getElementById("resultSubtitle"))].join(". ");
+        return "";
+      }
+      function speak(text) {
+        if (!supported()) { try { PlatformBoot.systemToast("Perangkat/browser ini belum mendukung fitur pembaca suara.", 3500); } catch (e) {} return; }
+        const synth = window.speechSynthesis;
+        synth.cancel();
+        if (!text) return;
+        const voices = synth.getVoices() || [];
+        const voice = voices.find(v => /^id/i.test(v.lang)) || voices.find(v => /indonesia/i.test(v.name)) || null;
+        // Dipotong per kalimat agar tidak terhenti di beberapa browser
+        const parts = text.split(/(?<=[.!?])\s+|\n+/).map(t => t.trim()).filter(Boolean);
+        setBtn(true);
+        parts.forEach((t, i) => {
+          const u = new SpeechSynthesisUtterance(t);
+          u.lang = voice ? voice.lang : "id-ID";
+          if (voice) u.voice = voice;
+          u.rate = 0.95;
+          if (i === parts.length - 1) { u.onend = () => setBtn(false); u.onerror = () => setBtn(false); }
+          synth.speak(u);
+        });
+        try { BgMusic.setDuck && BgMusic.setDuck(0.2); } catch (e) {}
+      }
+      function toggleSpeak() { if (speaking) stop(); else speak(currentText()); }
+      apply();
+      return { zoom, toggleSpeak, stop, speak, currentText, supported };
+    })();
+    if (typeof window !== "undefined") window.QBRead = QBRead;
 
     /* =======================================================================
        MODULE 4: QUESTS DATA (MAIN & SIDE MISSIONS)
@@ -16690,6 +16790,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
       }
 
       function closeBuildingSession() {
+        try { QBRead.stop(); } catch (e) {}
         clearMateriReadTimer(getSoloPlayerContext().idx);
         stopQuizTimer();
         quizSession = null;
@@ -16716,6 +16817,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         if (btnContinue) btnContinue.classList.add("hidden");
 
         // Leaving / restarting a quiz always stops the old timer and discards the unfinished attempt
+        try { QBRead.stop(); } catch (e) {}
         stopQuizTimer();
         if (quizSession && !quizSession.finished) quizSession = null;
 
@@ -16791,6 +16893,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
       }
 
       function renderCurrentQuestion() {
+        try { QBRead.stop(); } catch (e) {}
         if (!quizSession || !activeSession) return;
         const qList = quizSession.questions;
         if (quizSession.idx >= qList.length) {
