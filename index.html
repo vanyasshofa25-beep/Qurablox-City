@@ -7438,48 +7438,64 @@ ${errMsg}`);
           const hijabColor = itemJilbab ? itemJilbab.color : 0xD9BE96;
           const hijabMat = new THREE.MeshStandardMaterial({ color: hijabColor, roughness: 0.65 });
 
-          // 1. Rounded Upper Hijab Canopy framing the face softly
-          const canopyGeo = new THREE.SphereGeometry(1.06, 16, 12);
-          const canopyMesh = new THREE.Mesh(canopyGeo, hijabMat);
-          // Digeser ke belakang agar kubah tidak menutupi mata/hidung/mulut (bidang wajah ada di z=0.76)
-          canopyMesh.position.set(0, 0.2, -0.32);
-          canopyMesh.scale.set(0.92, 0.95, 0.95);
-          canopyMesh.castShadow = true;
-          headGroup.add(canopyMesh);
+          // Telinga & mahkota kulit kepala tertutup jilbab (sebelumnya telinga menembus kain di sisi kepala)
+          earL.visible = false; earR.visible = false; crownCap.visible = false;
+          // Tuntasia City: jilbab baru — bingkai wajah rapi + selendang bundar di bahu
+          // (menggantikan kubah bulat di belakang kepala & kerucut runcing di dada).
+          const hijabDark = new THREE.MeshStandardMaterial({ color: darkenColor(hijabColor, 0.82), roughness: 0.7 });
+          const roundedBox = (w, h, d, r, mat) => {
+            const sh = new THREE.Shape();
+            const x = -w / 2, y = -h / 2, rr = Math.min(r, w / 2, h / 2);
+            sh.moveTo(x + rr, y); sh.lineTo(x + w - rr, y); sh.quadraticCurveTo(x + w, y, x + w, y + rr);
+            sh.lineTo(x + w, y + h - rr); sh.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+            sh.lineTo(x + rr, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - rr);
+            sh.lineTo(x, y + rr); sh.quadraticCurveTo(x, y, x + rr, y);
+            const g = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 5 });
+            g.translate(0, 0, -d / 2);
+            const m = new THREE.Mesh(g, mat);
+            m.castShadow = true;
+            return m;
+          };
 
-          // 2. Forehead Awning Visor Band (Inner Ciput + Outer Fold)
-          const visorGeo = new THREE.BoxGeometry(1.76, 0.42, 1.62);
-          const visorMesh = new THREE.Mesh(visorGeo, hijabMat);
-          visorMesh.position.set(0, 0.68, 0.04);
-          headGroup.add(visorMesh);
+          // 1. Penutup kepala: atas membulat lembut, sedikit lebih besar dari kepala
+          const crownWrap = roundedBox(1.9, 0.58, 1.74, 0.26, hijabMat);
+          crownWrap.position.set(0, 0.74, -0.04);
+          headGroup.add(crownWrap);
 
-          // 3. Side Cheek Curtains (Framing left and right sides of face)
-          const sideGeo = new THREE.BoxGeometry(0.24, 1.65, 1.58);
-          const sideL = new THREE.Mesh(sideGeo, hijabMat);
-          sideL.position.set(-0.84, 0.0, -0.02);
-          const sideR = new THREE.Mesh(sideGeo, hijabMat);
-          sideR.position.set(0.84, 0.0, -0.02);
-          headGroup.add(sideL, sideR);
+          // 2. Bagian belakang kepala (rata, tidak menonjol)
+          const backWrap = roundedBox(1.9, 1.72, 0.34, 0.22, hijabMat);
+          backWrap.position.set(0, 0.06, -0.72);
+          headGroup.add(backWrap);
 
-          // 4. Flowing Back Khimar Drape
-          const backDrapeGeo = new THREE.CylinderGeometry(0.88, 1.25, 2.35, 12);
-          const backDrape = new THREE.Mesh(backDrapeGeo, hijabMat);
-          backDrape.position.set(0, -0.65, -0.45);
-          backDrape.scale.set(1.0, 1.0, 0.65);
-          backDrape.castShadow = true;
-          headGroup.add(backDrape);
+          // 3. Sisi kiri-kanan membingkai pipi
+          [-1, 1].forEach(sd => {
+            const side = roundedBox(0.24, 1.62, 1.5, 0.11, hijabMat);
+            side.position.set(sd * 0.9, -0.02, -0.02);
+            headGroup.add(side);
+          });
 
-          // 5. Modest Chest-Covering Syar'i Khimar Front Drape
-          const chestDrapeGeo = new THREE.ConeGeometry(1.38, 1.85, 12);
-          const chestDrape = new THREE.Mesh(chestDrapeGeo, hijabMat);
-          chestDrape.position.set(0, -1.15, 0.12);
-          chestDrape.scale.set(0.96, 1.0, 0.68);
-          headGroup.add(chestDrape);
+          // 4. Ciput di dahi (garis tipis warna lebih gelap) + lipatan depan
+          const fold = roundedBox(1.86, 0.3, 0.16, 0.1, hijabMat);
+          fold.position.set(0, 0.6, 0.73);
+          const ciput = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.07, 0.06), hijabDark);
+          ciput.position.set(0, 0.44, 0.79);
+          headGroup.add(fold, ciput);
 
-          // 6. Golden Jasmine / Star Brooch on Hijab Shoulder
-          const brooch = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), goldMat);
-          // Di bahu/dada (di bawah dagu y=-0.81) — sebelumnya menempel di sudut rahang bidang wajah
-          brooch.position.set(0.6, -0.98, 0.76);
+          // 5. Penutup dagu / leher
+          const chin = roundedBox(1.84, 0.34, 1.0, 0.14, hijabMat);
+          chin.position.set(0, -0.9, 0.12);
+          headGroup.add(chin);
+
+          // 6. Selendang menutup bahu & dada: balok tumpul, sudut bawah membulat (tanpa ujung lancip)
+          const shawl = roundedBox(2.26, 1.02, 1.5, 0.34, hijabMat);
+          shawl.position.set(0, -1.32, 0.0);
+          const hem = roundedBox(2.3, 0.1, 1.54, 0.05, hijabDark);
+          hem.position.set(0, -1.8, 0.0);
+          headGroup.add(shawl, hem);
+
+          // 7. Bros kecil di tengah dada
+          const brooch = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), goldMat);
+          brooch.position.set(0, -1.12, 0.86);
           headGroup.add(brooch);
 
           // Official hijab head ornaments (flower crown / crescent tiara / star crown)
@@ -7864,8 +7880,21 @@ ${errMsg}`);
         if (u.cape) approach(u.cape.rotation, "x", capeX, 0.15);
       }
 
+      // Buang geometri, material, dan tekstur (wajah) avatar lama agar memori kartu grafis tidak menumpuk
+      function disposeAvatar(root) {
+        if (!root) return;
+        try {
+          root.traverse(o => {
+            if (o.geometry && o.geometry.dispose) o.geometry.dispose();
+            const ms = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []);
+            ms.forEach(m => { if (!m) return; if (m.map && m.map.dispose) m.map.dispose(); if (m.dispose) m.dispose(); });
+          });
+        } catch (e) {}
+      }
+
       return {
         createAvatarMesh,
+        disposeAvatar,
         updateWalkAnimation
       };
     })();
@@ -7980,6 +8009,48 @@ ${errMsg}`);
       const IS_SEKOLAH = WORLD_ID === "sekolah";
       let flagCloth = null;
 
+      // ===== Tuntasia City: penghemat performa =====
+      // 1) Batas jumlah piksel (layar raksasa/4K tidak digambar penuh), 2) skala resolusi adaptif
+      //    saat FPS turun (mis. perangkat mulai panas), 3) kota digambar ±7 fps saat tertutup jendela.
+      const PIXEL_BUDGET = 3.2e6;            // ≈ 2400×1350 piksel per frame
+      let basePixelRatio = 1, perfScale = 1;
+      const perfGov = { t0: 0, frames: 0, low: 0, high: 0 };
+      let sceneCovered = false, coverTick = 0;
+      const COVER_IDS = ["modalBuildingSession", "modalWardrobe", "modalQuestBoard", "modalCityMap", "modalOrnamentShop", "modalSettings",
+        "modalPauseMenu", "modalTeacherDashboard", "modalTeacherPin", "modalMyHistory", "modalTeacherGuidance", "modalSwitchPlayer", "modalSyncQueue"];
+      function applyPixelRatio(target) {
+        if (!renderer) return;
+        if (Number.isFinite(target) && target > 0) basePixelRatio = target;
+        const area = Math.max(1, (window.innerWidth || 1) * (window.innerHeight || 1));
+        const budgetDpr = Math.sqrt(PIXEL_BUDGET / area);
+        const eff = Math.max(0.5, Math.min(basePixelRatio, budgetDpr) * perfScale);
+        if (Math.abs(renderer.getPixelRatio() - eff) > 0.01) renderer.setPixelRatio(eff);
+      }
+      function isAutoGraphics() {
+        try { return (localStorage.getItem("qurablox_graphics_quality") || "auto") === "auto"; } catch (e) { return true; }
+      }
+      function governPerformance(now) {
+        if (sceneCovered || isShowcaseMode || cinematicHook || document.hidden || !isAutoGraphics()) { perfGov.t0 = 0; return; }
+        if (!perfGov.t0) { perfGov.t0 = now; perfGov.frames = 0; return; }
+        perfGov.frames++;
+        const span = now - perfGov.t0;
+        if (span < 3000) return;
+        const fps = perfGov.frames * 1000 / span;
+        perfGov.t0 = now; perfGov.frames = 0;
+        if (fps < 38) {
+          perfGov.high = 0;
+          if (++perfGov.low >= 2 && perfScale > 0.6) { perfScale = Math.max(0.6, perfScale * 0.8); perfGov.low = 0; applyPixelRatio(); }
+        } else if (fps > 56) {
+          perfGov.low = 0;
+          if (++perfGov.high >= 5 && perfScale < 1) { perfScale = Math.min(1, perfScale / 0.8); perfGov.high = 0; applyPixelRatio(); }
+        } else { perfGov.low = 0; perfGov.high = 0; }
+      }
+      setInterval(() => {
+        try {
+          sceneCovered = COVER_IDS.some(id => { const el = document.getElementById(id); return el && !el.classList.contains("hidden"); });
+        } catch (e) { sceneCovered = false; }
+      }, 400);
+
       function init() {
         const canvas = document.getElementById("threeCanvas");
         
@@ -8065,7 +8136,7 @@ ${errMsg}`);
             safeDpr = Math.min(window.devicePixelRatio, 2.0);
           }
         }
-        renderer.setPixelRatio(safeDpr);
+        applyPixelRatio(safeDpr);
         startupDiagnostics.dpr = safeDpr;
 
         // Shadow configuration
@@ -8548,9 +8619,11 @@ ${errMsg}`);
         root.traverse(o => {
           if (o.isLight && o.userData && o.userData.lightRole) {
             const role = o.userData.lightRole;
+            // Lampu titik sangat mahal (dihitung untuk setiap piksel). Lampu jalan & lentera siang hari
+            // cukup memakai bola lampu yang menyala (emissive), tanpa lampu titik.
             if (level === "low") o.visible = false;
-            else if (level === "medium") o.visible = (role === "entrance" || role === "book");
-            else o.visible = true;
+            else if (level === "medium") o.visible = (role === "book");
+            else o.visible = (role === "entrance" || role === "book");
           }
         });
       }
@@ -10726,6 +10799,7 @@ ${errMsg}`);
 
           detachedMesh.userData = { ornamentId: id, placementId: placementRecord.placementId };
           scene.add(detachedMesh);
+          try { applyQualityToObject(detachedMesh); } catch (e) {}
           placedOrnamentMeshes[id] = detachedMesh;
 
           // Register Accurate Physical Colliders
@@ -11855,6 +11929,7 @@ ${errMsg}`);
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
           renderer.setSize(w, h);
+          applyPixelRatio();
 
           // Update Split-Screen Layout & Camera Aspect Ratios
           if (typeof GameApp !== "undefined" && GameApp.updateSplitScreenLayout) {
@@ -11987,6 +12062,12 @@ ${errMsg}`);
       function animate() {
         if (!isAnimationRunning || isContextLost || !renderer) return;
         animationFrameId = requestAnimationFrame(animate);
+        // Kota tertutup jendela (materi/kuis/lemari/peta/menu): cukup digambar ±7 fps agar perangkat tidak panas
+        if (sceneCovered && !cinematicHook && !isShowcaseMode) {
+          coverTick = (coverTick + 1) % 8;
+          if (coverTick !== 0) return;
+        }
+        governPerformance(performance.now());
         const delta = Math.min(clock.getDelta(), 0.1);
 
         // Animate Fountain Particles
@@ -12407,6 +12488,7 @@ ${errMsg}`);
         }
         currentNearNpc = null;
         buildInteractiveNpcs();
+        try { applyQualityToObject(scene); } catch (e) {}
         return npcs3DList.length;
       }
 
@@ -12508,12 +12590,12 @@ ${errMsg}`);
 
           if (level === "low") {
             renderer.shadowMap.enabled = false;
-            renderer.setPixelRatio(1.0);
+            applyPixelRatio(1.0);
           } else if (level === "medium") {
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.BasicShadowMap;
             const targetDpr = (Number.isFinite(window.devicePixelRatio) && window.devicePixelRatio > 0) ? Math.min(window.devicePixelRatio, 1.25) : 1.0;
-            renderer.setPixelRatio(targetDpr);
+            applyPixelRatio(targetDpr);
             if (sunLightRef && sunLightRef.shadow) {
               sunLightRef.shadow.mapSize.width = 1024;
               sunLightRef.shadow.mapSize.height = 1024;
@@ -12522,9 +12604,9 @@ ${errMsg}`);
             // High / Standard
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = isTouch ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap;
-            const maxDpr = isTouch ? 1.5 : 2.0;
+            const maxDpr = 1.5; // sebelumnya 2.0 di laptop: 1,8× lebih banyak piksel tanpa beda tampilan berarti
             const targetDpr = (Number.isFinite(window.devicePixelRatio) && window.devicePixelRatio > 0) ? Math.min(window.devicePixelRatio, maxDpr) : 1.0;
-            renderer.setPixelRatio(targetDpr);
+            applyPixelRatio(targetDpr);
             if (sunLightRef && sunLightRef.shadow) {
               sunLightRef.shadow.mapSize.width = isTouch ? 1024 : 2048;
               sunLightRef.shadow.mapSize.height = isTouch ? 1024 : 2048;
@@ -12998,9 +13080,7 @@ ${errMsg}`);
 
         if (previewAvatar) {
           previewScene.remove(previewAvatar);
-          previewAvatar.traverse(child => {
-            if (child.isMesh && child.geometry) child.geometry.dispose();
-          });
+          AvatarFactory.disposeAvatar(previewAvatar);
           previewAvatar = null;
         }
 
@@ -13518,7 +13598,7 @@ ${errMsg}`);
         if (!setupPreviewScene) initSetupAvatarPreview();
         if (!setupPreviewScene) return;
 
-        if (setupPreviewAvatar) setupPreviewScene.remove(setupPreviewAvatar);
+        if (setupPreviewAvatar) { setupPreviewScene.remove(setupPreviewAvatar); AvatarFactory.disposeAvatar(setupPreviewAvatar); }
         setupPreviewAvatar = AvatarFactory.createAvatarMesh({
           gender: avDef.gender,
           skinColor: avDef.skinColor,
