@@ -1231,7 +1231,7 @@
             </div>
             <h3 class="font-display text-lg font-bold text-white mb-2">Siapkan Karakter</h3>
             <p class="text-xs text-[#D9BE96] leading-relaxed mb-4">
-              Pilih mode Solo atau Co-op P1–P4, ketikkan nama serta kelas, lalu pilih 1 dari 6 karakter resmi (Raja Blox Ceria, Pangeran Qurani, Kesatria Tajwid, Putri Blox Anggun, Ratu Cahaya, Putri Bintang).
+              Pilih mode Solo atau Co-op P1–P4, ketikkan nama serta kelas, lalu pilih 1 dari 6 karakter resmi (Raja Blox Ceria, Pangeran Qurani, Kesatria Iman, Putri Blox Anggun, Ratu Cahaya, Putri Bintang).
             </p>
             <div class="p-2.5 rounded-xl bg-[#0b1324] border border-[#203858] text-[11px] text-[#D5A94F] font-semibold flex items-center gap-2">
               <i class="fa-solid fa-id-card"></i> Identitas Tersimpan Otomatis
@@ -3584,16 +3584,16 @@
 
     /* =======================================================================
        MODULE 1: 6 OFFICIAL CHARACTERS DATA
-       Raja Blox Ceria, Pangeran Qurani, Kesatria Tajwid,
+       Raja Blox Ceria, Pangeran Qurani, Kesatria Iman,
        Putri Blox Anggun, Ratu Cahaya Qurani, Putri Bintang Hijaiyah
        ======================================================================= */
     const AVATARS_DATA = [
       {
         id: "raja_blox",
         name: "Raja Blox Ceria",
-        role: "Pemimpin Tuntasia City",
+        role: "Pemimpin Santri",
         gender: "putra",
-        desc: "Pemimpin Tuntasia City yang ceria, berani, dan penuh semangat dalam menjelajahi ilmu. Peci putih bermahkota emas.",
+        desc: "Pemimpin santri yang ceria, berani, dan amanah. Semangat menuntut ilmu agama dan memimpin teman berbuat baik. Peci putih bermahkota emas.",
         skinColor: 0xfcd9b6,
         hairColor: 0x1f2937,
         eyeColor: "#5b3a1e",
@@ -3631,7 +3631,7 @@
         name: "Pangeran Qurani",
         role: "Sahabat Al-Qur'an",
         gender: "putra",
-        desc: "Cerdas, tekun, dan rendah hati. Suka belajar, muroja'ah, dan membantu teman memahami tajwid. Peci hijau berornamen bulan sabit emas.",
+        desc: "Cerdas, tekun, dan rendah hati. Gemar membaca Al-Qur'an, rajin beribadah, dan suka membantu teman belajar. Peci hijau berornamen bulan sabit emas.",
         skinColor: 0xfcd9b6,
         hairColor: 0x1c1917,
         eyeColor: "#5b3a1e",
@@ -3666,10 +3666,10 @@
       },
       {
         id: "kesatria_tajwid",
-        name: "Kesatria Tajwid",
-        role: "Kesatria Ilmu Tajwid",
+        name: "Kesatria Iman",
+        role: "Penjaga Akhlak Mulia",
         gender: "putra",
-        desc: "Teliti, disiplin, dan bertanggung jawab. Berani menghadapi tantangan dan menjaga kemurnian bacaan. Peci navy dengan bintang emas.",
+        desc: "Teguh iman, disiplin, dan bertanggung jawab. Berani membela kebenaran dan menjaga akhlak mulia. Peci navy dengan bintang emas.",
         skinColor: 0xf8d2ae,
         hairColor: 0x111827,
         eyeColor: "#5b3a1e",
@@ -3704,9 +3704,9 @@
       {
         id: "putri_anggun",
         name: "Putri Blox Anggun",
-        role: "Putri Tuntasia City",
+        role: "Sahabat Teladan",
         gender: "putri",
-        desc: "Penyayang, ramah, dan anggun. Bersemangat belajar Ilmu Tajwid dan mengajak teman mencintai Al-Qur'an. Jilbab pink bermahkota bunga.",
+        desc: "Penyayang, ramah, dan santun. Rajin beribadah dan mengajak teman mencintai Al-Qur'an serta sunnah Nabi. Jilbab pink bermahkota bunga.",
         skinColor: 0xffe4cc,
         hairColor: 0x451a03,
         eyeColor: "#6b3e1f",
@@ -3739,9 +3739,9 @@
       {
         id: "ratu_cahaya",
         name: "Ratu Cahaya Qurani",
-        role: "Ratu Ilmu Al-Qur'an",
+        role: "Ratu Ilmu & Hikmah",
         gender: "putri",
-        desc: "Bijak, teliti, dan inspiratif. Menjadi teladan dalam mencintai Al-Qur'an dan mengajak teman memahami ilmu tajwid. Jilbab ungu dengan tiara bulan sabit emas.",
+        desc: "Bijak, teliti, dan inspiratif. Mencintai ilmu agama, sejarah Islam, dan hikmah dalam Al-Qur'an. Jilbab ungu dengan tiara bulan sabit emas.",
         skinColor: 0xffe8d6,
         hairColor: 0x18181b,
         eyeColor: "#5b3a1e",
@@ -3772,10 +3772,10 @@
       },
       {
         id: "putri_bintang",
-        name: "Putri Bintang Hijaiyah",
-        role: "Duta Huruf Hijaiyah",
+        name: "Putri Bintang Sholehah",
+        role: "Duta Kebaikan",
         gender: "putri",
-        desc: "Kreatif, ceria, dan penuh rasa ingin tahu. Gemar mempelajari huruf hijaiyah, makhraj, dan sifat huruf. Jilbab mint dengan hiasan bintang 3D.",
+        desc: "Kreatif, ceria, dan penuh rasa ingin tahu. Gemar berbagi, bersedekah, dan menyebarkan kebaikan kepada sesama. Jilbab mint dengan hiasan bintang 3D.",
         skinColor: 0xffe4cc,
         hairColor: 0x78350f,
         eyeColor: "#1f6f66",
@@ -3866,7 +3866,7 @@
         { id: "acc_tasbih", name: "Tasbih Digital Cincin", cost: 25, color: 0x10b981, icon: "fa-ring", desc: "Tasbih digital di jari untuk memperbanyak dzikir." },
         { id: "acc_selempang", name: "Selempang Duta Al-Qur'an", cost: 40, color: 0xD5A94F, icon: "fa-ribbon", desc: "Selempang sutra penanda santri berprestasi." },
         { id: "acc_pin_bintang", name: "Bros Bintang Emas Delapan", cost: 30, color: 0xfbbf24, icon: "fa-star", desc: "Bros geometris Islam 8 sudut penghias dada." },
-        { id: "acc_medali", name: "Medali Master Tajwid", cost: 75, color: 0xD5A94F, icon: "fa-medal", desc: "Penghargaan bergengsi bagi penakluk 5 akademi." }
+        { id: "acc_medali", name: "Medali Juara Ilmu", cost: 75, color: 0xD5A94F, icon: "fa-medal", desc: "Penghargaan bergengsi bagi penakluk seluruh akademi." }
       ],
       sepatu: [
         { id: "shoe_pantofel", name: "Pantofel Hitam Pelajar", cost: 0, color: 0x18181b, icon: "fa-shoe-prints", desc: "Sepatu formal hitam yang rapi dan mengkilap." },
@@ -3876,9 +3876,9 @@
       ],
       tas: [
         { id: "bag_none", name: "Tanpa Tas", cost: 0, icon: "fa-ban", desc: "Berjalan ringan tanpa membawa tas." },
-        { id: "bag_ransel", name: "Ransel Kitab Tajwid", cost: 35, color: 0x155E63, icon: "fa-briefcase", desc: "Ransel punggung ergonomis untuk menyimpan kitab tajwid." },
+        { id: "bag_ransel", name: "Ransel Kitab Ilmu", cost: 35, color: 0x155E63, icon: "fa-briefcase", desc: "Ransel punggung ergonomis untuk menyimpan kitab dan buku pelajaran." },
         { id: "bag_slempang", name: "Tas Slempang Kulit Mushaf", cost: 40, color: 0x78350f, icon: "fa-bag-shopping", desc: "Tas selempang elegan untuk membawa Mushaf Al-Qur'an saku." },
-        { id: "bag_tabung", name: "Tabung Gulungan Emas", cost: 55, color: 0xD5A94F, icon: "fa-scroll", desc: "Tabung antik pelindung manuskrip sanad tajwid." }
+        { id: "bag_tabung", name: "Tabung Gulungan Emas", cost: 55, color: 0xD5A94F, icon: "fa-scroll", desc: "Tabung antik pelindung manuskrip ilmu para ulama." }
       ]
     };
 
