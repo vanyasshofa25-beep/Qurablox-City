@@ -6158,14 +6158,19 @@
           const opts = Array.from(document.querySelectorAll("#quizOptionsContainer button")).map(b => {
             const key = (b.getAttribute("data-key") || "").trim();
             const label = cleanText(b.querySelector(".flex-1") || b).replace(/^[A-E]\s*/, "");
-            return `${key}. ${label}`;
+            return `Pilihan ${key}: ${label}`;
           });
           const fb = document.getElementById("quizFeedbackBox");
           const fbText = visible(fb) ? cleanText(fb) : "";
-          return [q, opts.join(". "), fbText].filter(Boolean).join(". ");
+          return [q, ...opts, fbText].filter(Boolean).join("\n");
         }
         const mat = document.getElementById("sessionContent_materi");
-        if (visible(mat)) return cleanText(mat);
+        if (visible(mat)) {
+          const c = mat.cloneNode(true);
+          const strip = c.firstElementChild; // penanda langkah "1 Materi → 2 Latihan → 3 Ujian"
+          if (strip && /→/.test(strip.textContent || "")) strip.remove();
+          return cleanText(c);
+        }
         const res = document.getElementById("sessionContent_result");
         if (visible(res)) return [cleanText(document.getElementById("resultTitle")), cleanText(document.getElementById("resultSubtitle"))].join(". ");
         return "";
@@ -6178,7 +6183,7 @@
         const voices = synth.getVoices() || [];
         const voice = voices.find(v => /^id/i.test(v.lang)) || voices.find(v => /indonesia/i.test(v.name)) || null;
         // Dipotong per kalimat agar tidak terhenti di beberapa browser
-        const parts = text.split(/(?<=[.!?])\s+|\n+/).map(t => t.trim()).filter(Boolean);
+        const parts = text.split(/\n+|(?<=[a-z\u00C0-\u024F)]{2}[.!?])\s+/i).map(t => t.trim()).filter(Boolean);
         setBtn(true);
         parts.forEach((t, i) => {
           const u = new SpeechSynthesisUtterance(t);
