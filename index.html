@@ -898,6 +898,24 @@
     .qb-fx-pop.is-heart { color: #fff1f2; background: linear-gradient(135deg, #e11d48, #9f1239); }
     @keyframes qbFxPop { 0% { transform: translate(-50%, -30%) scale(.5); opacity: 0; } 18% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 70% { transform: translate(-50%, -62%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -85%) scale(.95); opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .qb-fx-pop, .qb-combo { animation: none !important; } }
+
+    /* ===== Misi Harian & Streak ===== */
+    .qb-daily { padding: .8rem; border-radius: 1rem; background: linear-gradient(135deg, rgba(249,115,22,.14), rgba(16,29,56,.9)); border: 1.5px solid rgba(249,115,22,.45); margin-bottom: .75rem; }
+    .qb-daily-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .55rem; }
+    .qb-daily-kicker { font-size: 11px; font-weight: 900; letter-spacing: .1em; color: #fdba74; }
+    .qb-daily-sub { font-size: 10.5px; color: #D9BE96; }
+    .qb-streak { display: flex; align-items: baseline; gap: 3px; padding: .3rem .7rem; border-radius: 999px; background: linear-gradient(135deg, #f97316, #ef4444); color: #fff; font-size: 14px; box-shadow: 0 4px 14px rgba(239,68,68,.35); white-space: nowrap; }
+    .qb-streak b { font-size: 18px; font-family: Fredoka, system-ui, sans-serif; }
+    .qb-streak span { font-size: 10px; font-weight: 800; opacity: .9; }
+    .qb-streak.is-zero { background: #203858; box-shadow: none; color: #D9BE96; }
+    .qb-daily-row { display: flex; align-items: center; gap: .6rem; padding: .5rem .6rem; border-radius: .75rem; background: rgba(11,19,36,.75); border: 1px solid #203858; margin-top: .4rem; }
+    .qb-daily-row.is-done { opacity: .65; }
+    .qb-daily-ico { width: 1.6rem; text-align: center; color: #fdba74; }
+    .qb-daily-title { font-size: 12px; font-weight: 700; color: #fff; line-height: 1.3; }
+    .qb-daily-bar { height: 5px; border-radius: 999px; background: #203858; margin-top: .3rem; overflow: hidden; }
+    .qb-daily-bar span { display: block; height: 100%; background: linear-gradient(90deg, #f59e0b, #f97316); border-radius: 999px; }
+    .qb-daily-state { font-size: 11px; font-weight: 800; color: #D9BE96; white-space: nowrap; font-family: "JetBrains Mono", monospace; }
+    .qb-daily-state.ok { color: #6ee7b7; font-family: inherit; }
 </style>
 </head>
 <body class="relative min-h-screen bg-[#0b1324] text-[#EDE3D0] overflow-x-hidden">
@@ -5956,6 +5974,127 @@
       return { init, onAnswer, bonus, heartsHtml, comboHtml, feedback, summary };
     })();
     if (typeof window !== "undefined") window.QuizFX = QuizFX;
+
+    /* =======================================================================
+       MODULE 3G: MISI HARIAN & STREAK
+       - Setiap hari (tanggal perangkat) tiap pemain mendapat 3 misi harian
+         yang dipilih dari daftar, sama untuk satu tanggal (adil satu kelas).
+       - Streak 🔥 = jumlah hari berturut-turut pemain menyelesaikan minimal
+         1 misi harian. Terlewat sehari → mulai lagi dari 1.
+       - Bonus streak (+5 koin per hari, maks. +30) diberikan saat ketiga
+         misi hari itu sudah diklaim.
+       ======================================================================= */
+    const DailyQuests = (() => {
+      const POOL = [
+        { type: "correct", target: 5, coins: 15, title: "Jawab 5 soal dengan benar", icon: "fa-circle-check" },
+        { type: "correct", target: 10, coins: 25, title: "Jawab 10 soal dengan benar", icon: "fa-circle-check" },
+        { type: "quiz", target: 1, coins: 10, title: "Selesaikan 1 latihan atau ujian", icon: "fa-pencil" },
+        { type: "quiz", target: 2, coins: 20, title: "Selesaikan 2 latihan atau ujian", icon: "fa-pencil" },
+        { type: "npc", target: 1, coins: 10, title: "Bantu 1 warga kota menjawab pertanyaan", icon: "fa-hand-holding-heart" },
+        { type: "combo", target: 3, coins: 15, title: "Raih combo 🔥 x3", icon: "fa-fire" },
+        { type: "materi", target: 1, coins: 10, title: "Baca materi di 1 gedung", icon: "fa-book-open" }
+      ];
+      const pad = n => String(n).padStart(2, "0");
+      function dayKey(d) { d = d || new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+      function yesterdayKey() { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); }
+      function hash(str) { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return Math.abs(h); }
+      function pick(key) {
+        // 3 misi berbeda jenis, ditentukan oleh tanggal
+        const order = POOL.map((q, i) => ({ q, i, r: hash(key + ":" + i) })).sort((a, b) => a.r - b.r);
+        const out = [], types = new Set();
+        for (const o of order) { if (types.has(o.q.type)) continue; types.add(o.q.type); out.push(o.i); if (out.length === 3) break; }
+        return out.map((i, k) => Object.assign({ id: `d${k}_${POOL[i].type}${POOL[i].target}`, current: 0, completed: false, claimed: false }, POOL[i]));
+      }
+      function ensure(p) {
+        if (!p) return null;
+        const today = dayKey();
+        if (!p.daily || p.daily.date !== today || !Array.isArray(p.daily.quests)) p.daily = { date: today, quests: pick(today), bonusClaimed: false };
+        if (!p.streak || typeof p.streak !== "object") p.streak = { count: 0, best: 0, lastDay: "" };
+        // Streak terputus bila hari terakhir bukan kemarin/hari ini
+        if (p.streak.lastDay && p.streak.lastDay !== today && p.streak.lastDay !== yesterdayKey()) p.streak.count = 0;
+        return p.daily;
+      }
+      function bonusFor(streak) { return Math.min(30, Math.max(1, streak) * 5); }
+      function notify(msg) { try { if (typeof PlatformBoot !== "undefined") PlatformBoot.systemToast(msg, 4500); } catch (e) {} }
+
+      // Catat kemajuan. value: jumlah (correct/quiz/npc/materi) atau combo tertinggi saat ini (combo)
+      function track(playerIdx, type, value) {
+        try {
+          const d = StorageManager.getData();
+          const p = d.players[playerIdx];
+          if (!p || !p.name) return;
+          const daily = ensure(p);
+          let changed = false, done = [];
+          daily.quests.forEach(q => {
+            if (q.type !== type || q.completed) return;
+            const before = q.current;
+            q.current = type === "combo" ? Math.max(q.current, Number(value) || 0) : q.current + (Number(value) || 1);
+            q.current = Math.min(q.current, q.target);
+            if (q.current !== before) changed = true;
+            if (q.current >= q.target) { q.completed = true; done.push(q); }
+          });
+          if (done.length) {
+            const today = dayKey();
+            if (p.streak.lastDay !== today) {
+              p.streak.count = (p.streak.lastDay === yesterdayKey()) ? (p.streak.count || 0) + 1 : 1;
+              p.streak.lastDay = today;
+              p.streak.best = Math.max(p.streak.best || 0, p.streak.count);
+            }
+          }
+          if (changed) StorageManager.setData(d);
+          done.forEach(q => notify(`<b>🎯 Misi harian selesai!</b><span>${QBUtil.escapeHtml(q.title)} — klaim +${q.coins} koin di Papan Misi. 🔥 Streak ${p.streak.count} hari</span>`));
+          if (done.length) { try { GameApp.updateHudStats(); } catch (e) {} }
+        } catch (e) { console.warn("DailyQuests.track", e); }
+      }
+      function claim(playerIdx, qid) {
+        const d = StorageManager.getData();
+        const p = d.players[playerIdx];
+        if (!p) return;
+        const daily = ensure(p);
+        const q = daily.quests.find(x => x.id === qid);
+        if (!q || !q.completed || q.claimed) return;
+        q.claimed = true;
+        let coins = q.coins;
+        if (!daily.bonusClaimed && daily.quests.every(x => x.claimed)) { daily.bonusClaimed = true; coins += bonusFor(p.streak.count); }
+        p.coins = (Number(p.coins) || 0) + coins;
+        StorageManager.setData(d);
+        try { GameAudio.playCoin(); } catch (e) {}
+        try { GameApp.updateHudStats(); } catch (e) {}
+        try { if (d.gameMode === "coop") GameApp.renderViewportQuestBoard(playerIdx, null); else QuestEngine.renderQuestBoard(); } catch (e) {}
+      }
+      function streakOf(p) { if (!p) return 0; ensure(p); return p.streak.count || 0; }
+      function html(playerIdx) {
+        const d = StorageManager.getData();
+        const p = d.players[playerIdx];
+        if (!p) return "";
+        const daily = ensure(p);
+        const st = p.streak;
+        const esc = QBUtil.escapeHtml;
+        const allClaimed = daily.quests.every(x => x.claimed);
+        const rows = daily.quests.map(q => {
+          const pct = Math.round(q.current / q.target * 100);
+          const btn = q.claimed
+            ? `<span class="qb-daily-state ok"><i class="fa-solid fa-check"></i> Terklaim</span>`
+            : q.completed
+              ? `<button type="button" onclick="DailyQuests.claim(${playerIdx}, '${q.id}')" class="btn-3d btn-3d-gold px-3 py-1.5 rounded-lg text-[11px] font-bold text-[#101D38]">Klaim +${q.coins} 🪙</button>`
+              : `<span class="qb-daily-state">${q.current}/${q.target}</span>`;
+          return `<div class="qb-daily-row${q.claimed ? " is-done" : ""}">
+            <i class="fa-solid ${q.icon} qb-daily-ico"></i>
+            <div class="flex-1 min-w-0"><p class="qb-daily-title">${esc(q.title)}</p><div class="qb-daily-bar"><span style="width:${pct}%"></span></div></div>
+            ${btn}
+          </div>`;
+        }).join("");
+        return `<div class="qb-daily">
+          <div class="qb-daily-head">
+            <div><p class="qb-daily-kicker">MISI HARIAN</p><p class="qb-daily-sub">Berganti setiap hari • Bonus streak +${bonusFor(st.count || 1)} 🪙 bila ketiganya diklaim${allClaimed ? " ✓" : ""}</p></div>
+            <div class="qb-streak${st.count ? "" : " is-zero"}" title="Hari berturut-turut menyelesaikan misi harian (terbaik: ${st.best || 0} hari)">🔥 <b>${st.count || 0}</b><span>hari</span></div>
+          </div>
+          ${rows}
+        </div>`;
+      }
+      return { ensure, track, claim, html, streakOf, dayKey };
+    })();
+    if (typeof window !== "undefined") window.DailyQuests = DailyQuests;
 
     /* =======================================================================
        MODULE 4: QUESTS DATA (MAIN & SIDE MISSIONS)
@@ -13138,6 +13277,11 @@ ${errMsg}`);
         const data = StorageManager.getData();
         const p = data.players[data.activePlayerIndex] || data.players[0];
         const progress = p.questProgress || {};
+        if (currentTab === "all") {
+          const dailyBox = document.createElement("div");
+          dailyBox.innerHTML = DailyQuests.html(data.activePlayerIndex || 0);
+          container.appendChild(dailyBox);
+        }
 
         const filtered = ContentManager.getQuestList().filter(q => {
           if (currentTab === "all") return true;
@@ -14272,7 +14416,8 @@ ${errMsg}`);
           const pCoinEl = document.getElementById("hudCoinCount");
           if (pCoinEl) pCoinEl.textContent = p.coins || 0;
           const pLvlEl = document.getElementById("hudLevelBadge");
-          if (pLvlEl) pLvlEl.textContent = `Lv. ${p.level || 1}`;
+          const stk = DailyQuests.streakOf(p);
+          if (pLvlEl) pLvlEl.textContent = `Lv. ${p.level || 1}${stk ? ` • 🔥${stk}` : ""}`;
 
           const currentLvlXp = (p.xp || 0) % 200;
           const pct = Math.min(100, Math.round((currentLvlXp / 200) * 100));
@@ -15712,6 +15857,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
 
       function playerAfterAnswer(playerIdx, sess, isCorrect) {
         QuizFX.onAnswer(sess, isCorrect);
+        if (isCorrect) { DailyQuests.track(playerIdx, "correct", 1); DailyQuests.track(playerIdx, "combo", sess.combo); }
         const host = document.getElementById(`vpSessionModal_P${playerIdx + 1}`);
         if (host && getComputedStyle(host).position === "static") host.style.position = "relative";
         QuizFX.feedback(host, sess, isCorrect);
@@ -15897,6 +16043,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
           StorageManager.setData(data);
           sess._historySaved = true;
           afterAttemptSaved(rec, playerIdx);
+          DailyQuests.track(playerIdx, "quiz", 1);
           if (earnedCoins > 0 || earnedXp > 0) {
             if (typeof GameAudio !== "undefined" && GameAudio.playLevelUp) GameAudio.playLevelUp();
             QuestEngine.notifyBuildingQuizPassedForPlayer(playerIdx, sess.building.id);
@@ -16144,6 +16291,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
             StorageManager.setData(data);
             QuestEngine.notifyNpcTalkedForPlayer(pIdx, npc.id);
           }
+          DailyQuests.track(pIdx, "npc", 1);
         } else {
           GameAudio.playWrong();
         }
@@ -16324,6 +16472,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
 
           <!-- Quest Cards Grid -->
           <div class="flex-1 overflow-y-auto space-y-2 pr-1">
+            ${(!sess.questTab || sess.questTab === 'all') ? DailyQuests.html(playerIdx) : ""}
             ${questsHtml}
           </div>
 
@@ -16710,6 +16859,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
       }
       function soloAfterAnswer(isCorrect) {
         QuizFX.onAnswer(quizSession, isCorrect);
+        if (isCorrect) { DailyQuests.track(quizSession.playerIdx || 0, "correct", 1); DailyQuests.track(quizSession.playerIdx || 0, "combo", quizSession.combo); }
         QuizFX.feedback(document.getElementById("sessionContent_quiz"), quizSession, isCorrect);
         updateSoloFx();
         if (quizSession.outOfLives) {
@@ -16924,6 +17074,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         const saveRes = StorageManager.setData(data);
         qs.saved = !(saveRes && saveRes.success === false);
         if (qs.saved) afterAttemptSaved(histRecord, pIdx);
+        DailyQuests.track(pIdx, "quiz", 1);
 
         renderSoloResult({
           isChallenge, isPassed, finalScore, correctCount, wrongCount, totalQuestions,
@@ -20366,6 +20517,7 @@ module.exports = QRCode;
           if (pp.materiRead[buildingId]) return false;
           pp.materiRead[buildingId] = new Date().toISOString();
           StorageManager.setData(d);
+          DailyQuests.track(playerIdx, "materi", 1);
           try { if (typeof SyncEngine !== "undefined") SyncEngine.onMateriRead(playerIdx, buildingId); } catch (e) {}
           setTimeout(() => notifyIfEligible(playerIdx), 50);
           return true;
