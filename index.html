@@ -1307,7 +1307,7 @@
             </div>
             <h3 class="font-display text-lg font-bold text-white mb-2">Klaim Misi & Lemari</h3>
             <p class="text-xs text-[#D9BE96] leading-relaxed mb-4">
-              Dapatkan koin emas dan XP dari setiap jawaban benar. Buka Papan Misi untuk klaim hadiah, naikkan level santrimu, dan belanja busana baru di Lemari Gaya!
+              Dapatkan koin emas dan XP dari setiap jawaban benar. Buka Papan Misi untuk klaim hadiah, naikkan levelmu, dan belanja busana baru di Lemari Gaya!
             </p>
             <div class="p-2.5 rounded-xl bg-[#0b1324] border border-[#203858] text-[11px] text-[#c084fc] font-semibold flex items-center gap-2">
               <i class="fa-solid fa-trophy"></i> Koleksi Busana Islami
@@ -2546,7 +2546,7 @@
             <div class="space-y-3 bg-[#080E1C] p-4 rounded-2xl border border-[#203858] flex flex-col justify-between">
               <div>
                 <span class="text-[10px] font-black uppercase tracking-wider text-[#D5A94F] bg-[#101D38] px-2.5 py-1 rounded-md border border-[#203858]">
-                  Tampilan Dialog di Layar Santri
+                  Tampilan Dialog di Layar Murid
                 </span>
                 <div class="mt-3 p-3 bg-[#101D38] rounded-xl border border-[#203858]">
                   <p id="npcPreview_dialogue" class="text-xs text-[#D9BE96] italic leading-relaxed">"Percakapan warga..."</p>
@@ -4134,9 +4134,11 @@
         renderPickers();
       }
 
+      // Sebutan pemain sesuai dunia: "santri" di Kota Qurani, "siswa" di Kota Sekolah
+      function learner(cap) { const w = isSekolah() ? "siswa" : "santri"; return cap ? w.charAt(0).toUpperCase() + w.slice(1) : w; }
       function finaleVenue() { return isSekolah() ? "Gedung Wisuda Tuntasia" : "Istana Emas Tuntasia"; }
 
-      return { WORLDS, currentId, current, get, list, isSekolah, finaleVenue, charInfo, isGenericSekolah, itemAllowed, itemAllowedById, defaultOutfit, sanitizeOutfit, select, consumeReopenSetup, applyLabels, renderPickers };
+      return { WORLDS, currentId, current, get, list, isSekolah, finaleVenue, learner, charInfo, isGenericSekolah, itemAllowed, itemAllowedById, defaultOutfit, sanitizeOutfit, select, consumeReopenSetup, applyLabels, renderPickers };
     })();
     if (typeof window !== "undefined") window.QBWorld = QBWorld;
 
@@ -6291,7 +6293,7 @@
       {
         id: "misi_wardrobe",
         category: "side",
-        title: "Santri Berbusana Rapi",
+        title: "Tampil Berbusana Rapi",
         desc: "Buka Lemari Gaya dan kenakan salah satu busana atau aksesori Islami.",
         target: 1,
         rewardXp: 60,
@@ -14280,7 +14282,7 @@ ${errMsg}`);
               </div>
             </div>
             <div class="sm:col-span-5">
-              <label class="block text-[10px] font-bold text-[#D9BE96] mb-1">Nama Siswa / Santri:</label>
+              <label class="block text-[10px] font-bold text-[#D9BE96] mb-1">Nama ${QBWorld.learner(true)}:</label>
               <input type="text" maxlength="40" data-player-idx="${activeIdx}" data-field="name" value="${QBUtil.escapeHtml(p.name || '')}" placeholder="Masukkan Nama..." class="w-full px-3 py-2 bg-[#101D38] border border-[#203858] rounded-xl text-white text-xs focus:outline-none focus:border-[#D5A94F]" oninput="GameApp.updatePlayerIdentity(${activeIdx}, 'name', this.value)">
             </div>
             <div class="sm:col-span-4">
@@ -14417,7 +14419,7 @@ ${errMsg}`);
           const p = data.players[i];
           if (!p || !p.name || !p.name.trim()) {
             setSetupPlayerTab(i);
-            alert(`Mohon lengkapi Nama Santri / Siswa untuk Pemain ${i + 1}!`);
+            alert(`Mohon lengkapi Nama ${QBWorld.learner(true)} untuk Pemain ${i + 1}!`);
             const inputName = document.querySelector(`#playerInputContainer input[data-player-idx="${i}"][data-field="name"]`);
             if (inputName) inputName.focus();
             return;
@@ -16555,7 +16557,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
           <div class="flex items-center justify-between pb-2 border-b border-[#203858] mb-2">
             <div class="flex items-center gap-2 min-w-0">
               <span class="px-2 py-0.5 rounded font-black text-[9px] text-white" style="background-color: ${pColor};">P${playerIdx + 1}: ${QBUtil.escapeHtml(p.name)}</span>
-              <h4 class="font-bold text-white text-xs truncate">Papan Misi Santri (${allQuests.length} Misi)</h4>
+              <h4 class="font-bold text-white text-xs truncate">Papan Misi ${QBWorld.learner(true)} (${allQuests.length} Misi)</h4>
             </div>
             <button onclick="GameApp.closeViewportSession(${playerIdx})" class="w-6 h-6 rounded-lg bg-[#203858] text-[#D9BE96] hover:text-white flex items-center justify-center text-xs">
               <i class="fa-solid fa-xmark"></i>
@@ -16582,7 +16584,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
           </div>
 
           <div class="pt-2 flex justify-between items-center border-t border-[#203858] mt-2 text-[10px] text-[#D9BE96]">
-            <span>Progres misi tersimpan aman per profil santri</span>
+            <span>Progres misi tersimpan aman per profil pemain</span>
             <button onclick="GameApp.closeViewportSession(${playerIdx})" class="btn-3d btn-3d-gold px-3.5 py-1.5 rounded-xl font-bold text-xs">
               Kembali ke Petualangan
             </button>
@@ -18052,7 +18054,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         data.customNpcQuizzes[currentEditingNpcId] = newQuizRecord;
 
         StorageManager.setData(data);
-        alert(`Kuis untuk ${currentEditingNpcId} berhasil disimpan! Pertanyaan baru kini aktif di seluruh sesi santri.`);
+        alert(`Kuis untuk ${currentEditingNpcId} berhasil disimpan! Pertanyaan baru kini aktif di seluruh sesi murid.`);
         previewNpcQuizForm();
       }
 
@@ -24794,7 +24796,7 @@ module.exports = QRCode;
         return [
           {
             dur: 6.5, step: "", title: "Selamat datang di Tuntasia City!",
-            text: "Kamu adalah seorang santri pencari ilmu. Ayo jelajahi kotanya!",
+            text: `Kamu adalah seorang ${QBWorld.learner()} pencari ilmu. Ayo jelajahi kotanya!`,
             svg: () => `${sky()}${mosque(760)}${palm(-30, 1.1)}${palm(980, 0.9)}${ground()}
               ${mover(santri({ walk: walk(3.4), delay: 0.3, wave: 4 }), -160, 430, 3.4, 0.3)}
               ${bubble(470, 290, ["Assalamu'alaikum!"], { delay: 4.0 })}`,
@@ -24961,7 +24963,7 @@ module.exports = QRCode;
               <defs><linearGradient id="qbiSky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600"><stop offset="0" stop-color="#5fb3e6"/><stop offset=".6" stop-color="#a9daf0"/><stop offset="1" stop-color="#f7e3b6"/></linearGradient><linearGradient id="qbiScore" x1="0" x2="1"><stop offset="0" stop-color="#247B69"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient></defs>
               <g id="qbIntroScene"></g>
             </svg>
-            <div class="qbi-title-card" id="qbIntroTitleCard"><p>TUNTASIA CITY</p><h2>Kisah Santri Pencari Ilmu</h2></div>
+            <div class="qbi-title-card" id="qbIntroTitleCard"><p>TUNTASIA CITY</p><h2>Kisah ${QBWorld.isSekolah() ? "Pelajar" : "Santri"} Pencari Ilmu</h2></div>
           </div>
           <div class="qbi-caption" aria-live="polite">
             <div class="qbi-cap-head"><span class="qbi-step" id="qbIntroStep"></span><h3 id="qbIntroTitle"></h3></div>
