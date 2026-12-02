@@ -4007,7 +4007,10 @@
 
       function storageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
       function storageSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
-      function currentId() { const v = storageGet(KEY); return WORLDS[v] ? v : DEFAULT_ID; }
+      // Dunia dikunci saat halaman dibuka; berganti dunia selalu memuat ulang halaman.
+      // (Mencegah simpanan yang terjadi sesaat sebelum muat ulang tercatat ke dunia baru.)
+      const LOADED_ID = (() => { const v = storageGet(KEY); return WORLDS[v] ? v : DEFAULT_ID; })();
+      function currentId() { return LOADED_ID; }
       function current() { return WORLDS[currentId()]; }
       function get(id) { return WORLDS[id] || WORLDS[DEFAULT_ID]; }
       function list() { return Object.values(WORLDS); }
@@ -5200,6 +5203,105 @@
       // ---- Tuntasia: paket contoh lintas mapel untuk dunia Kota Sekolah ----
       // ID gedung b11–b15 (bukan b1–b5) agar hadiah ujian & misi tidak tercampur dengan paket Tajwid.
       const SEKOLAH_PACK_ID = "sekolah_umum";
+      // ---- Paket contoh PAI (dapat dipakai di Kota Qurani). ID gedung b21–b25 ----
+      const PAI_PACK_ID = "pai_umum";
+      function createPaiSamplePack() {
+        const Q = (q, opts, ansIdx, exp, difficulty) => ({ q, opts, ansIdx, exp, difficulty: difficulty || "sedang", category: "pg", source: "bawaan_pai" });
+        const sec = (title, text, example) => ({ title, subtitle: "", text, arabic: "", example: example || "", videoUrl: "" });
+        const B = (id, slot, order, f) => Object.assign({ id, slot, order, enabled: true, arabic: "", cardArabic: "", videoUrl: "", materi: "", accentText: "", quiz: null }, f, { displayName: f.name });
+        const buildings = {
+          b21: B("b21", "s1", 1, {
+            name: "Akademi Akidah", academyName: "Akademi Akidah Islam", chapter: "Bab 1", subtitle: "Rukun Iman, Malaikat, dan Kitab Allah",
+            color: 0x247B69, icon: "fa-star-and-crescent", style: "academy",
+            bullets: ["Enam rukun iman", "Tugas para malaikat", "Kitab-kitab Allah", "Asmaul Husna"],
+            materiSections: [
+              sec("Rukun Iman", "Rukun iman ada enam: iman kepada Allah, malaikat-malaikat-Nya, kitab-kitab-Nya, rasul-rasul-Nya, hari akhir, serta qada dan qadar.", "Iman kepada hari akhir adalah rukun iman yang kelima."),
+              sec("Malaikat dan Kitab Allah", "Malaikat Jibril menyampaikan wahyu, Mikail membagikan rezeki, Israfil meniup sangkakala, Izrail mencabut nyawa, Raqib mencatat amal baik, dan Atid mencatat amal buruk. Kitab Taurat diturunkan kepada Nabi Musa, Zabur kepada Nabi Dawud, Injil kepada Nabi Isa, dan Al-Qur'an kepada Nabi Muhammad saw.", "Al-'Alim artinya Allah Maha Mengetahui.")
+            ],
+            questions: [
+              Q("Jumlah rukun iman ada …", ["4", "5", "6", "7"], 2, "Rukun iman ada enam, dari iman kepada Allah sampai iman kepada qada dan qadar.", "mudah"),
+              Q("Malaikat yang bertugas menyampaikan wahyu adalah …", ["Mikail", "Jibril", "Israfil", "Raqib"], 1, "Malaikat Jibril bertugas menyampaikan wahyu kepada para nabi dan rasul.", "mudah"),
+              Q("Kitab Zabur diturunkan kepada Nabi …", ["Musa", "Isa", "Dawud", "Ibrahim"], 2, "Zabur diturunkan kepada Nabi Dawud a.s."),
+              Q("Asmaul Husna Al-'Alim artinya Allah Maha …", ["Pengasih", "Mengetahui", "Mendengar", "Melihat"], 1, "Al-'Alim berarti Allah Maha Mengetahui segala sesuatu."),
+              Q("Malaikat yang mencatat amal baik manusia adalah …", ["Atid", "Malik", "Raqib", "Ridwan"], 2, "Raqib mencatat amal baik, sedangkan Atid mencatat amal buruk."),
+              Q("Iman kepada hari akhir merupakan rukun iman yang ke- …", ["3", "4", "5", "6"], 2, "Urutannya: Allah, malaikat, kitab, rasul, hari akhir (ke-5), qada dan qadar.", "sulit")
+            ]
+          }),
+          b22: B("b22", "s2", 2, {
+            name: "Akademi Akhlak", academyName: "Akademi Akhlak Mulia", chapter: "Bab 2", subtitle: "Akhlak Terpuji dan Menghindari Akhlak Tercela",
+            color: 0xD5A94F, icon: "fa-hand-holding-heart", style: "hall",
+            bullets: ["Jujur (shiddiq) dan amanah", "Birrul walidain", "Tawadhu dan husnuzan", "Menghindari ghibah"],
+            materiSections: [
+              sec("Akhlak Terpuji", "Akhlak terpuji antara lain jujur (shiddiq), dapat dipercaya (amanah), rendah hati (tawadhu), berprasangka baik (husnuzan), dan berbakti kepada orang tua (birrul walidain).", "Mengembalikan barang titipan tepat waktu adalah contoh sikap amanah."),
+              sec("Akhlak Tercela", "Akhlak tercela harus dihindari, misalnya ghibah (membicarakan keburukan orang lain di belakangnya), berbohong, sombong, dan iri hati.", "Ganti ghibah dengan mendoakan kebaikan untuk teman.")
+            ],
+            questions: [
+              Q("Sifat jujur dalam bahasa Arab disebut …", ["amanah", "shiddiq", "tabligh", "fathanah"], 1, "Shiddiq berarti jujur atau benar.", "mudah"),
+              Q("Berbakti kepada kedua orang tua disebut …", ["birrul walidain", "ukhuwah", "tawadhu", "qana'ah"], 0, "Birrul walidain artinya berbuat baik dan berbakti kepada orang tua.", "mudah"),
+              Q("Membicarakan keburukan orang lain di belakangnya disebut …", ["namimah", "ghibah", "hasad", "riya'"], 1, "Ghibah adalah membicarakan keburukan orang lain yang tidak disukainya."),
+              Q("Sikap rendah hati disebut …", ["tawadhu", "takabur", "tasamuh", "tawakal"], 0, "Tawadhu berarti rendah hati, lawan dari takabur (sombong)."),
+              Q("Berprasangka baik kepada orang lain disebut …", ["su'uzan", "husnuzan", "ikhlas", "sabar"], 1, "Husnuzan berarti berprasangka baik; lawannya su'uzan."),
+              Q("Mengembalikan barang pinjaman tepat waktu mencerminkan sikap …", ["amanah", "tabligh", "riya'", "kufur"], 0, "Amanah artinya dapat dipercaya menjaga titipan dan janji.", "sulit")
+            ]
+          }),
+          b23: B("b23", "s3", 3, {
+            name: "Akademi Fikih", academyName: "Akademi Fikih Ibadah", chapter: "Bab 3", subtitle: "Thaharah, Salat, Puasa, dan Zakat",
+            color: 0x155E63, icon: "fa-mosque", style: "castle",
+            bullets: ["Rukun Islam", "Rakaat salat wajib", "Tayamum dan sujud sahwi", "Zakat fitrah"],
+            materiSections: [
+              sec("Rukun Islam dan Salat", "Rukun Islam ada lima: syahadat, salat, zakat, puasa Ramadan, dan haji bagi yang mampu. Salat wajib berjumlah 17 rakaat sehari: Subuh 2, Zuhur 4, Asar 4, Magrib 3, dan Isya 4.", "Sujud sahwi dilakukan karena lupa dalam salat."),
+              sec("Thaharah dan Zakat", "Tayamum adalah bersuci dengan debu sebagai pengganti wudu bila tidak ada air atau ada halangan memakai air. Zakat fitrah dikeluarkan pada bulan Ramadan sebelum salat Idulfitri.", "Zakat fitrah berupa makanan pokok, misalnya beras.")
+            ],
+            questions: [
+              Q("Jumlah rakaat salat Magrib adalah …", ["2", "3", "4", "5"], 1, "Salat Magrib terdiri atas 3 rakaat.", "mudah"),
+              Q("Jumlah seluruh rakaat salat wajib dalam sehari adalah …", ["15", "16", "17", "18"], 2, "2 + 4 + 4 + 3 + 4 = 17 rakaat."),
+              Q("Bersuci dengan debu sebagai pengganti wudu disebut …", ["istinja'", "tayamum", "mandi wajib", "wudu"], 1, "Tayamum menggunakan debu yang suci sebagai pengganti wudu.", "mudah"),
+              Q("Sujud yang dilakukan karena lupa dalam salat disebut sujud …", ["syukur", "tilawah", "sahwi", "rukuk"], 2, "Sujud sahwi dilakukan karena lupa, misalnya lupa jumlah rakaat."),
+              Q("Rukun Islam yang keempat adalah …", ["zakat", "salat", "puasa Ramadan", "haji"], 2, "Urutannya: syahadat, salat, zakat, puasa Ramadan (ke-4), haji."),
+              Q("Zakat fitrah dikeluarkan pada bulan …", ["Syawal", "Ramadan", "Zulhijah", "Muharam"], 1, "Zakat fitrah dikeluarkan di bulan Ramadan, paling lambat sebelum salat Idulfitri.", "sulit")
+            ]
+          }),
+          b24: B("b24", "s4", 4, {
+            name: "Akademi Sejarah Islam", academyName: "Akademi Sejarah Kebudayaan Islam", chapter: "Bab 4", subtitle: "Kisah Nabi, Khulafaur Rasyidin, dan Islam di Nusantara",
+            color: 0x8B5CF6, icon: "fa-landmark-dome", style: "tower",
+            bullets: ["Wahyu pertama di Gua Hira", "Hijrah ke Madinah", "Khulafaur Rasyidin", "Walisongo"],
+            materiSections: [
+              sec("Masa Nabi Muhammad saw.", "Wahyu pertama, Surah Al-'Alaq ayat 1–5, turun di Gua Hira. Pada tahun 622 M Nabi hijrah dari Makkah ke Madinah (dahulu Yatsrib); peristiwa ini menjadi awal tahun Hijriah.", ""),
+              sec("Khulafaur Rasyidin dan Islam di Nusantara", "Khulafaur Rasyidin adalah Abu Bakar ash-Shiddiq, Umar bin Khattab, Utsman bin Affan, dan Ali bin Abi Thalib. Pada masa Utsman, Al-Qur'an disalin menjadi mushaf standar. Di Pulau Jawa, Islam disebarkan antara lain oleh Walisongo.", "")
+            ],
+            questions: [
+              Q("Wahyu pertama diturunkan kepada Nabi Muhammad saw. di …", ["Gua Tsur", "Gua Hira", "Masjid Nabawi", "Bukit Uhud"], 1, "Wahyu pertama turun di Gua Hira.", "mudah"),
+              Q("Wahyu pertama adalah Surah …", ["Al-Fatihah", "Al-Muddatsir", "Al-'Alaq ayat 1–5", "Al-Ikhlas"], 2, "Wahyu pertama adalah Surah Al-'Alaq ayat 1–5."),
+              Q("Khalifah pertama setelah Nabi Muhammad saw. wafat adalah …", ["Umar bin Khattab", "Ali bin Abi Thalib", "Abu Bakar ash-Shiddiq", "Utsman bin Affan"], 2, "Abu Bakar ash-Shiddiq adalah khalifah pertama.", "mudah"),
+              Q("Nabi Muhammad saw. hijrah dari Makkah ke kota …", ["Thaif", "Madinah", "Yerusalem", "Damaskus"], 1, "Nabi hijrah ke Madinah, yang dahulu bernama Yatsrib."),
+              Q("Penyalinan Al-Qur'an menjadi mushaf standar dilakukan pada masa khalifah …", ["Abu Bakar", "Umar bin Khattab", "Utsman bin Affan", "Ali bin Abi Thalib"], 2, "Mushaf standar (mushaf Utsmani) disusun pada masa Utsman bin Affan.", "sulit"),
+              Q("Tokoh penyebar Islam di Pulau Jawa dikenal dengan sebutan …", ["Walisongo", "Khulafaur Rasyidin", "Tabi'in", "Ulul Azmi"], 0, "Walisongo adalah sembilan wali penyebar Islam di Jawa.")
+            ]
+          }),
+          b25: B("b25", "s5", 5, {
+            name: "Akademi Al-Qur'an & Hadis", academyName: "Akademi Al-Qur'an dan Hadis", chapter: "Bab 5", subtitle: "Mengenal Al-Qur'an, Hadis, dan Sumber Hukum Islam",
+            color: 0xB96F4C, icon: "fa-book-quran", style: "museum",
+            bullets: ["114 surah dan 30 juz", "Pengertian hadis", "Sumber hukum Islam", "Turunnya Al-Qur'an"],
+            materiSections: [
+              sec("Mengenal Al-Qur'an", "Al-Qur'an terdiri atas 114 surah dan 30 juz, diawali Surah Al-Fatihah dan diakhiri Surah An-Nas. Al-Qur'an diturunkan secara berangsur-angsur selama sekitar 23 tahun.", ""),
+              sec("Hadis dan Sumber Hukum", "Hadis adalah perkataan, perbuatan, dan ketetapan Nabi Muhammad saw. Sumber hukum Islam yang utama adalah Al-Qur'an, kemudian Hadis, lalu ijma' dan qiyas.", "")
+            ],
+            questions: [
+              Q("Jumlah surah dalam Al-Qur'an adalah …", ["99", "110", "114", "120"], 2, "Al-Qur'an terdiri atas 114 surah.", "mudah"),
+              Q("Al-Qur'an terdiri atas … juz.", ["20", "25", "30", "40"], 2, "Al-Qur'an terbagi menjadi 30 juz.", "mudah"),
+              Q("Surah terakhir dalam mushaf Al-Qur'an adalah …", ["Al-Falaq", "An-Nas", "Al-Ikhlas", "Al-Kautsar"], 1, "Mushaf diakhiri dengan Surah An-Nas."),
+              Q("Hadis adalah perkataan, perbuatan, dan ketetapan …", ["para sahabat", "Nabi Muhammad saw.", "para ulama", "malaikat Jibril"], 1, "Hadis bersumber dari Nabi Muhammad saw."),
+              Q("Sumber hukum Islam yang pertama dan utama adalah …", ["Hadis", "Ijma'", "Qiyas", "Al-Qur'an"], 3, "Al-Qur'an adalah sumber hukum pertama, disusul Hadis, ijma', dan qiyas."),
+              Q("Al-Qur'an diturunkan secara berangsur-angsur selama sekitar …", ["10 tahun", "13 tahun", "23 tahun", "40 tahun"], 2, "Al-Qur'an turun berangsur-angsur sekitar 23 tahun.", "sulit")
+            ]
+          })
+        };
+        return {
+          id: PAI_PACK_ID, subjectName: "Pendidikan Agama Islam", gradeLabel: "Paket Contoh SMP",
+          description: "Paket contoh PAI: Akidah, Akhlak, Fikih, Sejarah Kebudayaan Islam, serta Al-Qur'an & Hadis. Pilih di Teacher Studio saat berada di Kota Qurani; guru dapat mengubah atau menghapusnya.",
+          createdAt: Date.now(), updatedAt: Date.now(), buildings
+        };
+      }
       function createSekolahSamplePack() {
         const Q = (q, opts, ansIdx, exp, difficulty) => ({ q, opts, ansIdx, exp, difficulty: difficulty || "sedang", category: "pg", source: "bawaan_sekolah" });
         const sec = (title, text, example) => ({ title, subtitle: "", text, arabic: "", example: example || "", videoUrl: "" });
@@ -5356,6 +5458,10 @@
         if (!pf.packs || typeof pf.packs !== "object") pf.packs = {};
         if (!pf.packs[DEFAULT_PACK_ID]) pf.packs[DEFAULT_PACK_ID] = createDefaultPack(data);
         // Tuntasia: paket contoh Kota Sekolah ditambahkan sekali saja (bila guru menghapusnya, tidak dibuat ulang)
+        if (!pf.paiSampleAdded) {
+          if (!pf.packs[PAI_PACK_ID]) pf.packs[PAI_PACK_ID] = createPaiSamplePack();
+          pf.paiSampleAdded = true;
+        }
         if (!pf.sekolahSampleAdded) {
           if (!pf.packs[SEKOLAH_PACK_ID]) pf.packs[SEKOLAH_PACK_ID] = createSekolahSamplePack();
           pf.sekolahSampleAdded = true;
