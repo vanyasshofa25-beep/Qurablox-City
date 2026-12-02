@@ -9,7 +9,7 @@
  *    yang terunduh sebelum Service Worker aktif ikut tersimpan untuk mode offline.
  *  - API Supabase (/rest/v1, /auth/v1): TIDAK pernah di-cache (selalu jaringan).
  */
-const VERSION = "qurablox-v12-tuntasia-city-2026-12-02";
+const VERSION = "qurablox-v13-tuntasia-city-2026-12-02";
 const CORE_CACHE = `${VERSION}-core`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const CORE_ASSETS = [
@@ -18,7 +18,8 @@ const CORE_ASSETS = [
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png"
+  "./icons/icon-maskable-512.png",
+  "./icons/logo.svg"
 ];
 const CDN_ASSETS = [
   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",

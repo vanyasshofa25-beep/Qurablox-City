@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="lbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F3563"/><stop offset="1" stop-color="#101D38"/></linearGradient>
+<linearGradient id="lgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE38A"/><stop offset="1" stop-color="#D5A94F"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#lbg)"/>
+<circle cx="256" cy="236" r="152" fill="#247B69" opacity=".38"/>
+<g fill="#EDE3D0">
+ <rect x="112" y="214" width="92" height="112" rx="6"/><path d="M104 218 L158 176 L212 218 Z"/>
+ <rect x="156" y="132" width="5" height="48" fill="#EDE3D0"/><path d="M161 134 L196 145 L161 156 Z" fill="#E76F51"/>
+ <rect x="214" y="196" width="84" height="130" rx="6"/><path d="M214 198 A42 42 0 0 1 298 198 Z"/>
+ <rect x="253.5" y="134" width="5" height="26"/><circle cx="256" cy="130" r="7" fill="url(#lgd)"/>
+ <rect x="308" y="166" width="60" height="160" rx="6"/><path d="M302 170 L338 128 L374 170 Z"/>
+</g>
+<g fill="#101D38" opacity=".85">
+ <rect x="128" y="236" width="20" height="20" rx="3"/><rect x="168" y="236" width="20" height="20" rx="3"/><rect x="128" y="272" width="20" height="20" rx="3"/><rect x="168" y="272" width="20" height="20" rx="3"/>
+ <path d="M240 326 V276 A16 16 0 0 1 272 276 V326 Z"/><rect x="230" y="222" width="16" height="22" rx="8"/><rect x="266" y="222" width="16" height="22" rx="8"/>
+ <circle cx="338" cy="200" r="14"/><rect x="324" y="240" width="28" height="18" rx="3"/><rect x="324" y="274" width="28" height="18" rx="3"/>
+</g>
+<path d="M88 324 Q172 300 256 340 L256 402 Q172 364 88 388 Z" fill="url(#lgd)"/>
+<path d="M424 324 Q340 300 256 340 L256 402 Q340 364 424 388 Z" fill="url(#lgd)"/>
+<path d="M256 340 L256 402" stroke="#B3862A" stroke-width="5"/>
+<path d="M108 340 Q176 322 240 350 M108 360 Q176 342 240 370 M404 340 Q336 322 272 350 M404 360 Q336 342 272 370" stroke="#B3862A" stroke-width="3" fill="none" opacity=".6"/>
+<path d="M392 96 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z" fill="url(#lgd)"/>
+<path d="M118 112 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#F3E5AB" opacity=".9"/>
+</svg>
