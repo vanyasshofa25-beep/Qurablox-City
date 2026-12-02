@@ -1307,7 +1307,7 @@
             </div>
             <h3 class="font-display text-lg font-bold text-white mb-2">Klaim Misi & Lemari</h3>
             <p class="text-xs text-[#D9BE96] leading-relaxed mb-4">
-              Dapatkan koin emas dan XP dari setiap jawaban benar. Buka Papan Misi untuk klaim hadiah, naikkan level santrimu, dan belanja busana baru di Lemari Gaya!
+              Dapatkan koin emas dan XP dari setiap jawaban benar. Buka Papan Misi untuk klaim hadiah, naikkan levelmu, dan belanja busana baru di Lemari Gaya!
             </p>
             <div class="p-2.5 rounded-xl bg-[#0b1324] border border-[#203858] text-[11px] text-[#c084fc] font-semibold flex items-center gap-2">
               <i class="fa-solid fa-trophy"></i> Koleksi Busana Islami
@@ -2546,7 +2546,7 @@
             <div class="space-y-3 bg-[#080E1C] p-4 rounded-2xl border border-[#203858] flex flex-col justify-between">
               <div>
                 <span class="text-[10px] font-black uppercase tracking-wider text-[#D5A94F] bg-[#101D38] px-2.5 py-1 rounded-md border border-[#203858]">
-                  Tampilan Dialog di Layar Santri
+                  Tampilan Dialog di Layar Murid
                 </span>
                 <div class="mt-3 p-3 bg-[#101D38] rounded-xl border border-[#203858]">
                   <p id="npcPreview_dialogue" class="text-xs text-[#D9BE96] italic leading-relaxed">"Percakapan warga..."</p>
@@ -4007,7 +4007,10 @@
 
       function storageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
       function storageSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
-      function currentId() { const v = storageGet(KEY); return WORLDS[v] ? v : DEFAULT_ID; }
+      // Dunia dikunci saat halaman dibuka; berganti dunia selalu memuat ulang halaman.
+      // (Mencegah simpanan yang terjadi sesaat sebelum muat ulang tercatat ke dunia baru.)
+      const LOADED_ID = (() => { const v = storageGet(KEY); return WORLDS[v] ? v : DEFAULT_ID; })();
+      function currentId() { return LOADED_ID; }
       function current() { return WORLDS[currentId()]; }
       function get(id) { return WORLDS[id] || WORLDS[DEFAULT_ID]; }
       function list() { return Object.values(WORLDS); }
@@ -4134,9 +4137,11 @@
         renderPickers();
       }
 
+      // Sebutan pemain sesuai dunia: "santri" di Kota Qurani, "siswa" di Kota Sekolah
+      function learner(cap) { const w = isSekolah() ? "siswa" : "santri"; return cap ? w.charAt(0).toUpperCase() + w.slice(1) : w; }
       function finaleVenue() { return isSekolah() ? "Gedung Wisuda Tuntasia" : "Istana Emas Tuntasia"; }
 
-      return { WORLDS, currentId, current, get, list, isSekolah, finaleVenue, charInfo, isGenericSekolah, itemAllowed, itemAllowedById, defaultOutfit, sanitizeOutfit, select, consumeReopenSetup, applyLabels, renderPickers };
+      return { WORLDS, currentId, current, get, list, isSekolah, finaleVenue, learner, charInfo, isGenericSekolah, itemAllowed, itemAllowedById, defaultOutfit, sanitizeOutfit, select, consumeReopenSetup, applyLabels, renderPickers };
     })();
     if (typeof window !== "undefined") window.QBWorld = QBWorld;
 
@@ -5198,6 +5203,105 @@
       // ---- Tuntasia: paket contoh lintas mapel untuk dunia Kota Sekolah ----
       // ID gedung b11–b15 (bukan b1–b5) agar hadiah ujian & misi tidak tercampur dengan paket Tajwid.
       const SEKOLAH_PACK_ID = "sekolah_umum";
+      // ---- Paket contoh PAI (dapat dipakai di Kota Qurani). ID gedung b21–b25 ----
+      const PAI_PACK_ID = "pai_umum";
+      function createPaiSamplePack() {
+        const Q = (q, opts, ansIdx, exp, difficulty) => ({ q, opts, ansIdx, exp, difficulty: difficulty || "sedang", category: "pg", source: "bawaan_pai" });
+        const sec = (title, text, example) => ({ title, subtitle: "", text, arabic: "", example: example || "", videoUrl: "" });
+        const B = (id, slot, order, f) => Object.assign({ id, slot, order, enabled: true, arabic: "", cardArabic: "", videoUrl: "", materi: "", accentText: "", quiz: null }, f, { displayName: f.name });
+        const buildings = {
+          b21: B("b21", "s1", 1, {
+            name: "Akademi Akidah", academyName: "Akademi Akidah Islam", chapter: "Bab 1", subtitle: "Rukun Iman, Malaikat, dan Kitab Allah",
+            color: 0x247B69, icon: "fa-star-and-crescent", style: "academy",
+            bullets: ["Enam rukun iman", "Tugas para malaikat", "Kitab-kitab Allah", "Asmaul Husna"],
+            materiSections: [
+              sec("Rukun Iman", "Rukun iman ada enam: iman kepada Allah, malaikat-malaikat-Nya, kitab-kitab-Nya, rasul-rasul-Nya, hari akhir, serta qada dan qadar.", "Iman kepada hari akhir adalah rukun iman yang kelima."),
+              sec("Malaikat dan Kitab Allah", "Malaikat Jibril menyampaikan wahyu, Mikail membagikan rezeki, Israfil meniup sangkakala, Izrail mencabut nyawa, Raqib mencatat amal baik, dan Atid mencatat amal buruk. Kitab Taurat diturunkan kepada Nabi Musa, Zabur kepada Nabi Dawud, Injil kepada Nabi Isa, dan Al-Qur'an kepada Nabi Muhammad saw.", "Al-'Alim artinya Allah Maha Mengetahui.")
+            ],
+            questions: [
+              Q("Jumlah rukun iman ada …", ["4", "5", "6", "7"], 2, "Rukun iman ada enam, dari iman kepada Allah sampai iman kepada qada dan qadar.", "mudah"),
+              Q("Malaikat yang bertugas menyampaikan wahyu adalah …", ["Mikail", "Jibril", "Israfil", "Raqib"], 1, "Malaikat Jibril bertugas menyampaikan wahyu kepada para nabi dan rasul.", "mudah"),
+              Q("Kitab Zabur diturunkan kepada Nabi …", ["Musa", "Isa", "Dawud", "Ibrahim"], 2, "Zabur diturunkan kepada Nabi Dawud a.s."),
+              Q("Asmaul Husna Al-'Alim artinya Allah Maha …", ["Pengasih", "Mengetahui", "Mendengar", "Melihat"], 1, "Al-'Alim berarti Allah Maha Mengetahui segala sesuatu."),
+              Q("Malaikat yang mencatat amal baik manusia adalah …", ["Atid", "Malik", "Raqib", "Ridwan"], 2, "Raqib mencatat amal baik, sedangkan Atid mencatat amal buruk."),
+              Q("Iman kepada hari akhir merupakan rukun iman yang ke- …", ["3", "4", "5", "6"], 2, "Urutannya: Allah, malaikat, kitab, rasul, hari akhir (ke-5), qada dan qadar.", "sulit")
+            ]
+          }),
+          b22: B("b22", "s2", 2, {
+            name: "Akademi Akhlak", academyName: "Akademi Akhlak Mulia", chapter: "Bab 2", subtitle: "Akhlak Terpuji dan Menghindari Akhlak Tercela",
+            color: 0xD5A94F, icon: "fa-hand-holding-heart", style: "hall",
+            bullets: ["Jujur (shiddiq) dan amanah", "Birrul walidain", "Tawadhu dan husnuzan", "Menghindari ghibah"],
+            materiSections: [
+              sec("Akhlak Terpuji", "Akhlak terpuji antara lain jujur (shiddiq), dapat dipercaya (amanah), rendah hati (tawadhu), berprasangka baik (husnuzan), dan berbakti kepada orang tua (birrul walidain).", "Mengembalikan barang titipan tepat waktu adalah contoh sikap amanah."),
+              sec("Akhlak Tercela", "Akhlak tercela harus dihindari, misalnya ghibah (membicarakan keburukan orang lain di belakangnya), berbohong, sombong, dan iri hati.", "Ganti ghibah dengan mendoakan kebaikan untuk teman.")
+            ],
+            questions: [
+              Q("Sifat jujur dalam bahasa Arab disebut …", ["amanah", "shiddiq", "tabligh", "fathanah"], 1, "Shiddiq berarti jujur atau benar.", "mudah"),
+              Q("Berbakti kepada kedua orang tua disebut …", ["birrul walidain", "ukhuwah", "tawadhu", "qana'ah"], 0, "Birrul walidain artinya berbuat baik dan berbakti kepada orang tua.", "mudah"),
+              Q("Membicarakan keburukan orang lain di belakangnya disebut …", ["namimah", "ghibah", "hasad", "riya'"], 1, "Ghibah adalah membicarakan keburukan orang lain yang tidak disukainya."),
+              Q("Sikap rendah hati disebut …", ["tawadhu", "takabur", "tasamuh", "tawakal"], 0, "Tawadhu berarti rendah hati, lawan dari takabur (sombong)."),
+              Q("Berprasangka baik kepada orang lain disebut …", ["su'uzan", "husnuzan", "ikhlas", "sabar"], 1, "Husnuzan berarti berprasangka baik; lawannya su'uzan."),
+              Q("Mengembalikan barang pinjaman tepat waktu mencerminkan sikap …", ["amanah", "tabligh", "riya'", "kufur"], 0, "Amanah artinya dapat dipercaya menjaga titipan dan janji.", "sulit")
+            ]
+          }),
+          b23: B("b23", "s3", 3, {
+            name: "Akademi Fikih", academyName: "Akademi Fikih Ibadah", chapter: "Bab 3", subtitle: "Thaharah, Salat, Puasa, dan Zakat",
+            color: 0x155E63, icon: "fa-mosque", style: "castle",
+            bullets: ["Rukun Islam", "Rakaat salat wajib", "Tayamum dan sujud sahwi", "Zakat fitrah"],
+            materiSections: [
+              sec("Rukun Islam dan Salat", "Rukun Islam ada lima: syahadat, salat, zakat, puasa Ramadan, dan haji bagi yang mampu. Salat wajib berjumlah 17 rakaat sehari: Subuh 2, Zuhur 4, Asar 4, Magrib 3, dan Isya 4.", "Sujud sahwi dilakukan karena lupa dalam salat."),
+              sec("Thaharah dan Zakat", "Tayamum adalah bersuci dengan debu sebagai pengganti wudu bila tidak ada air atau ada halangan memakai air. Zakat fitrah dikeluarkan pada bulan Ramadan sebelum salat Idulfitri.", "Zakat fitrah berupa makanan pokok, misalnya beras.")
+            ],
+            questions: [
+              Q("Jumlah rakaat salat Magrib adalah …", ["2", "3", "4", "5"], 1, "Salat Magrib terdiri atas 3 rakaat.", "mudah"),
+              Q("Jumlah seluruh rakaat salat wajib dalam sehari adalah …", ["15", "16", "17", "18"], 2, "2 + 4 + 4 + 3 + 4 = 17 rakaat."),
+              Q("Bersuci dengan debu sebagai pengganti wudu disebut …", ["istinja'", "tayamum", "mandi wajib", "wudu"], 1, "Tayamum menggunakan debu yang suci sebagai pengganti wudu.", "mudah"),
+              Q("Sujud yang dilakukan karena lupa dalam salat disebut sujud …", ["syukur", "tilawah", "sahwi", "rukuk"], 2, "Sujud sahwi dilakukan karena lupa, misalnya lupa jumlah rakaat."),
+              Q("Rukun Islam yang keempat adalah …", ["zakat", "salat", "puasa Ramadan", "haji"], 2, "Urutannya: syahadat, salat, zakat, puasa Ramadan (ke-4), haji."),
+              Q("Zakat fitrah dikeluarkan pada bulan …", ["Syawal", "Ramadan", "Zulhijah", "Muharam"], 1, "Zakat fitrah dikeluarkan di bulan Ramadan, paling lambat sebelum salat Idulfitri.", "sulit")
+            ]
+          }),
+          b24: B("b24", "s4", 4, {
+            name: "Akademi Sejarah Islam", academyName: "Akademi Sejarah Kebudayaan Islam", chapter: "Bab 4", subtitle: "Kisah Nabi, Khulafaur Rasyidin, dan Islam di Nusantara",
+            color: 0x8B5CF6, icon: "fa-landmark-dome", style: "tower",
+            bullets: ["Wahyu pertama di Gua Hira", "Hijrah ke Madinah", "Khulafaur Rasyidin", "Walisongo"],
+            materiSections: [
+              sec("Masa Nabi Muhammad saw.", "Wahyu pertama, Surah Al-'Alaq ayat 1–5, turun di Gua Hira. Pada tahun 622 M Nabi hijrah dari Makkah ke Madinah (dahulu Yatsrib); peristiwa ini menjadi awal tahun Hijriah.", ""),
+              sec("Khulafaur Rasyidin dan Islam di Nusantara", "Khulafaur Rasyidin adalah Abu Bakar ash-Shiddiq, Umar bin Khattab, Utsman bin Affan, dan Ali bin Abi Thalib. Pada masa Utsman, Al-Qur'an disalin menjadi mushaf standar. Di Pulau Jawa, Islam disebarkan antara lain oleh Walisongo.", "")
+            ],
+            questions: [
+              Q("Wahyu pertama diturunkan kepada Nabi Muhammad saw. di …", ["Gua Tsur", "Gua Hira", "Masjid Nabawi", "Bukit Uhud"], 1, "Wahyu pertama turun di Gua Hira.", "mudah"),
+              Q("Wahyu pertama adalah Surah …", ["Al-Fatihah", "Al-Muddatsir", "Al-'Alaq ayat 1–5", "Al-Ikhlas"], 2, "Wahyu pertama adalah Surah Al-'Alaq ayat 1–5."),
+              Q("Khalifah pertama setelah Nabi Muhammad saw. wafat adalah …", ["Umar bin Khattab", "Ali bin Abi Thalib", "Abu Bakar ash-Shiddiq", "Utsman bin Affan"], 2, "Abu Bakar ash-Shiddiq adalah khalifah pertama.", "mudah"),
+              Q("Nabi Muhammad saw. hijrah dari Makkah ke kota …", ["Thaif", "Madinah", "Yerusalem", "Damaskus"], 1, "Nabi hijrah ke Madinah, yang dahulu bernama Yatsrib."),
+              Q("Penyalinan Al-Qur'an menjadi mushaf standar dilakukan pada masa khalifah …", ["Abu Bakar", "Umar bin Khattab", "Utsman bin Affan", "Ali bin Abi Thalib"], 2, "Mushaf standar (mushaf Utsmani) disusun pada masa Utsman bin Affan.", "sulit"),
+              Q("Tokoh penyebar Islam di Pulau Jawa dikenal dengan sebutan …", ["Walisongo", "Khulafaur Rasyidin", "Tabi'in", "Ulul Azmi"], 0, "Walisongo adalah sembilan wali penyebar Islam di Jawa.")
+            ]
+          }),
+          b25: B("b25", "s5", 5, {
+            name: "Akademi Al-Qur'an & Hadis", academyName: "Akademi Al-Qur'an dan Hadis", chapter: "Bab 5", subtitle: "Mengenal Al-Qur'an, Hadis, dan Sumber Hukum Islam",
+            color: 0xB96F4C, icon: "fa-book-quran", style: "museum",
+            bullets: ["114 surah dan 30 juz", "Pengertian hadis", "Sumber hukum Islam", "Turunnya Al-Qur'an"],
+            materiSections: [
+              sec("Mengenal Al-Qur'an", "Al-Qur'an terdiri atas 114 surah dan 30 juz, diawali Surah Al-Fatihah dan diakhiri Surah An-Nas. Al-Qur'an diturunkan secara berangsur-angsur selama sekitar 23 tahun.", ""),
+              sec("Hadis dan Sumber Hukum", "Hadis adalah perkataan, perbuatan, dan ketetapan Nabi Muhammad saw. Sumber hukum Islam yang utama adalah Al-Qur'an, kemudian Hadis, lalu ijma' dan qiyas.", "")
+            ],
+            questions: [
+              Q("Jumlah surah dalam Al-Qur'an adalah …", ["99", "110", "114", "120"], 2, "Al-Qur'an terdiri atas 114 surah.", "mudah"),
+              Q("Al-Qur'an terdiri atas … juz.", ["20", "25", "30", "40"], 2, "Al-Qur'an terbagi menjadi 30 juz.", "mudah"),
+              Q("Surah terakhir dalam mushaf Al-Qur'an adalah …", ["Al-Falaq", "An-Nas", "Al-Ikhlas", "Al-Kautsar"], 1, "Mushaf diakhiri dengan Surah An-Nas."),
+              Q("Hadis adalah perkataan, perbuatan, dan ketetapan …", ["para sahabat", "Nabi Muhammad saw.", "para ulama", "malaikat Jibril"], 1, "Hadis bersumber dari Nabi Muhammad saw."),
+              Q("Sumber hukum Islam yang pertama dan utama adalah …", ["Hadis", "Ijma'", "Qiyas", "Al-Qur'an"], 3, "Al-Qur'an adalah sumber hukum pertama, disusul Hadis, ijma', dan qiyas."),
+              Q("Al-Qur'an diturunkan secara berangsur-angsur selama sekitar …", ["10 tahun", "13 tahun", "23 tahun", "40 tahun"], 2, "Al-Qur'an turun berangsur-angsur sekitar 23 tahun.", "sulit")
+            ]
+          })
+        };
+        return {
+          id: PAI_PACK_ID, subjectName: "Pendidikan Agama Islam", gradeLabel: "Paket Contoh SMP",
+          description: "Paket contoh PAI: Akidah, Akhlak, Fikih, Sejarah Kebudayaan Islam, serta Al-Qur'an & Hadis. Pilih di Teacher Studio saat berada di Kota Qurani; guru dapat mengubah atau menghapusnya.",
+          createdAt: Date.now(), updatedAt: Date.now(), buildings
+        };
+      }
       function createSekolahSamplePack() {
         const Q = (q, opts, ansIdx, exp, difficulty) => ({ q, opts, ansIdx, exp, difficulty: difficulty || "sedang", category: "pg", source: "bawaan_sekolah" });
         const sec = (title, text, example) => ({ title, subtitle: "", text, arabic: "", example: example || "", videoUrl: "" });
@@ -5354,6 +5458,10 @@
         if (!pf.packs || typeof pf.packs !== "object") pf.packs = {};
         if (!pf.packs[DEFAULT_PACK_ID]) pf.packs[DEFAULT_PACK_ID] = createDefaultPack(data);
         // Tuntasia: paket contoh Kota Sekolah ditambahkan sekali saja (bila guru menghapusnya, tidak dibuat ulang)
+        if (!pf.paiSampleAdded) {
+          if (!pf.packs[PAI_PACK_ID]) pf.packs[PAI_PACK_ID] = createPaiSamplePack();
+          pf.paiSampleAdded = true;
+        }
         if (!pf.sekolahSampleAdded) {
           if (!pf.packs[SEKOLAH_PACK_ID]) pf.packs[SEKOLAH_PACK_ID] = createSekolahSamplePack();
           pf.sekolahSampleAdded = true;
@@ -6291,7 +6399,7 @@
       {
         id: "misi_wardrobe",
         category: "side",
-        title: "Santri Berbusana Rapi",
+        title: "Tampil Berbusana Rapi",
         desc: "Buka Lemari Gaya dan kenakan salah satu busana atau aksesori Islami.",
         target: 1,
         rewardXp: 60,
@@ -14280,7 +14388,7 @@ ${errMsg}`);
               </div>
             </div>
             <div class="sm:col-span-5">
-              <label class="block text-[10px] font-bold text-[#D9BE96] mb-1">Nama Siswa / Santri:</label>
+              <label class="block text-[10px] font-bold text-[#D9BE96] mb-1">Nama ${QBWorld.learner(true)}:</label>
               <input type="text" maxlength="40" data-player-idx="${activeIdx}" data-field="name" value="${QBUtil.escapeHtml(p.name || '')}" placeholder="Masukkan Nama..." class="w-full px-3 py-2 bg-[#101D38] border border-[#203858] rounded-xl text-white text-xs focus:outline-none focus:border-[#D5A94F]" oninput="GameApp.updatePlayerIdentity(${activeIdx}, 'name', this.value)">
             </div>
             <div class="sm:col-span-4">
@@ -14417,7 +14525,7 @@ ${errMsg}`);
           const p = data.players[i];
           if (!p || !p.name || !p.name.trim()) {
             setSetupPlayerTab(i);
-            alert(`Mohon lengkapi Nama Santri / Siswa untuk Pemain ${i + 1}!`);
+            alert(`Mohon lengkapi Nama ${QBWorld.learner(true)} untuk Pemain ${i + 1}!`);
             const inputName = document.querySelector(`#playerInputContainer input[data-player-idx="${i}"][data-field="name"]`);
             if (inputName) inputName.focus();
             return;
@@ -16555,7 +16663,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
           <div class="flex items-center justify-between pb-2 border-b border-[#203858] mb-2">
             <div class="flex items-center gap-2 min-w-0">
               <span class="px-2 py-0.5 rounded font-black text-[9px] text-white" style="background-color: ${pColor};">P${playerIdx + 1}: ${QBUtil.escapeHtml(p.name)}</span>
-              <h4 class="font-bold text-white text-xs truncate">Papan Misi Santri (${allQuests.length} Misi)</h4>
+              <h4 class="font-bold text-white text-xs truncate">Papan Misi ${QBWorld.learner(true)} (${allQuests.length} Misi)</h4>
             </div>
             <button onclick="GameApp.closeViewportSession(${playerIdx})" class="w-6 h-6 rounded-lg bg-[#203858] text-[#D9BE96] hover:text-white flex items-center justify-center text-xs">
               <i class="fa-solid fa-xmark"></i>
@@ -16582,7 +16690,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
           </div>
 
           <div class="pt-2 flex justify-between items-center border-t border-[#203858] mt-2 text-[10px] text-[#D9BE96]">
-            <span>Progres misi tersimpan aman per profil santri</span>
+            <span>Progres misi tersimpan aman per profil pemain</span>
             <button onclick="GameApp.closeViewportSession(${playerIdx})" class="btn-3d btn-3d-gold px-3.5 py-1.5 rounded-xl font-bold text-xs">
               Kembali ke Petualangan
             </button>
@@ -17407,6 +17515,40 @@ Silakan berikan perangkat kepada ${p.name}.`);
         renderHistoryRows();
       }
 
+      // Ringkasan streak & misi harian murid di perangkat ini
+      function renderStreakSummary(data) {
+        const tbody = document.getElementById("historyTableBody");
+        const table = tbody ? tbody.closest("table") : null;
+        if (!table) return;
+        let box = document.getElementById("teacherStreakBox");
+        if (!box) {
+          box = document.createElement("div");
+          box.id = "teacherStreakBox";
+          box.className = "mb-3 p-3 rounded-xl bg-[#101D38] border border-[#f97316]/40";
+          const host = table.parentElement;
+          host.parentElement.insertBefore(box, host);
+        }
+        const esc = QBUtil.escapeHtml;
+        const today = DailyQuests.dayKey();
+        const players = (data.players || []).filter(p => p && p.name);
+        if (!players.length) { box.classList.add("hidden"); return; }
+        box.classList.remove("hidden");
+        box.innerHTML = `<p class="text-[11px] font-black tracking-wider text-[#fdba74] mb-2"><i class="fa-solid fa-fire"></i> STREAK & MISI HARIAN MURID (perangkat ini)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">${players.map(p => {
+            const st = p.streak || {};
+            const y = new Date(); y.setDate(y.getDate() - 1);
+            const alive = st.lastDay === today || st.lastDay === DailyQuests.dayKey(y);
+            const cur = alive ? (st.count || 0) : 0;
+            const dq = (p.daily && p.daily.date === today && Array.isArray(p.daily.quests)) ? p.daily.quests : [];
+            const done = dq.filter(q => q.completed).length;
+            return `<div class="p-2 rounded-lg bg-[#0b1324] border border-[#203858] text-[11px]">
+              <p class="font-bold text-white truncate">${esc(p.name)} <span class="text-[#D9BE96] font-normal">${esc(p.class || "")}</span></p>
+              <p class="text-[#D9BE96] mt-0.5">🔥 Streak <b class="text-[#fdba74]">${cur}</b> hari • terbaik ${st.best || 0}</p>
+              <p class="text-[#D9BE96]">🎯 Misi hari ini: <b class="text-white">${done}/3</b> selesai</p>
+            </div>`;
+          }).join("")}</div>`;
+      }
+
       function renderHistoryRows() {
         const tbody = document.getElementById("historyTableBody");
         const empty = document.getElementById("historyEmptyMsg");
@@ -17414,6 +17556,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         tbody.innerHTML = "";
 
         const data = StorageManager.getData();
+        renderStreakSummary(data);
         const filtered = (data.history || []).filter(h => {
           if (!h) return false;
           if (!currentQuery) return true;
@@ -17440,7 +17583,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
             <td class="p-3 text-[#D9BE96]">${esc(h.mode)}${h.gameMode === "coop" ? ' <span class="text-[9px] text-[#93c5fd]">(Co-op)</span>' : ""}</td>
             <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full font-bold font-mono text-[11px] ${
               passed ? 'bg-[#247B69]/30 text-[#6ee7b7] border border-[#247B69]/40' : 'bg-[#D5A94F]/30 text-[#D5A94F] border border-[#D5A94F]/40'
-            }" title="KKM ${kkm}">${esc(h.score)}</span></td>
+            }" title="KKM ${kkm}">${esc(h.score)}</span>${(Number(h.maxCombo) >= 2 || h.endedByLives) ? `<span class="block mt-1 text-[9px] font-bold whitespace-nowrap">${Number(h.maxCombo) >= 2 ? `<span class="text-[#fdba74]" title="Combo terbaik">🔥x${esc(h.maxCombo)}</span>` : ""}${h.endedByLives ? ` <span class="text-rose-300" title="Ujian berakhir karena nyawa habis">💔 nyawa habis</span>` : (h.livesMax ? ` <span class="text-[#fda4af]" title="Sisa nyawa">❤️${esc(h.livesLeft)}/${esc(h.livesMax)}</span>` : "")}</span>` : ""}</td>
             <td class="p-3 text-center">
               <button type="button" data-hist-id="${esc(h.id)}" class="hist-detail-btn px-2.5 py-1 bg-[#203858] hover:bg-[#2c4c78] text-[#D9BE96] rounded-lg text-[10px] font-bold">
                 Detail
@@ -17629,9 +17772,9 @@ Silakan berikan perangkat kepada ${p.name}.`);
         }
 
         const c = QBUtil.csvCell;
-        const rows = [["ID Sesi", "Waktu", "Nama Siswa", "Kelas", "Mata Pelajaran", "Gedung", "Bab", "Mode", "Mode Game", "Skor", "KKM", "Status", "Total Soal", "Benar", "Salah", "Tidak Dijawab", "Koin", "XP", "Durasi (detik)"].map(c).join(",")];
+        const rows = [["ID Sesi", "Waktu", "Nama Siswa", "Kelas", "Mata Pelajaran", "Gedung", "Bab", "Mode", "Mode Game", "Skor", "KKM", "Status", "Total Soal", "Benar", "Salah", "Tidak Dijawab", "Koin", "XP", "Durasi (detik)", "Combo Terbaik", "Sisa Nyawa", "Nyawa Habis"].map(c).join(",")];
         data.history.filter(Boolean).forEach(h => {
-          rows.push([h.id, h.timestamp, h.playerName, h.playerClass, h.subjectName || "Ilmu Tajwid", h.buildingName, h.chapter || "", h.mode, h.gameMode || "", h.score, h.kkm !== undefined ? h.kkm : "", h.status || "", h.totalQuestions, h.correctCount, h.wrongCount !== undefined ? h.wrongCount : "", h.unansweredCount || 0, h.earnedCoins || 0, h.earnedXp || 0, h.durationSec || ""].map(c).join(","));
+          rows.push([h.id, h.timestamp, h.playerName, h.playerClass, h.subjectName || "Ilmu Tajwid", h.buildingName, h.chapter || "", h.mode, h.gameMode || "", h.score, h.kkm !== undefined ? h.kkm : "", h.status || "", h.totalQuestions, h.correctCount, h.wrongCount !== undefined ? h.wrongCount : "", h.unansweredCount || 0, h.earnedCoins || 0, h.earnedXp || 0, h.durationSec || "", h.maxCombo || 0, h.livesMax ? h.livesLeft : "", h.endedByLives ? "Ya" : (h.livesMax ? "Tidak" : "")].map(c).join(","));
         });
         QBUtil.downloadFile("\uFEFF" + rows.join("\r\n"), `Rekap_Nilai_Tuntasia_City_${new Date().toISOString().slice(0,10)}.csv`, "text/csv;charset=utf-8;");
       }
@@ -18052,7 +18195,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         data.customNpcQuizzes[currentEditingNpcId] = newQuizRecord;
 
         StorageManager.setData(data);
-        alert(`Kuis untuk ${currentEditingNpcId} berhasil disimpan! Pertanyaan baru kini aktif di seluruh sesi santri.`);
+        alert(`Kuis untuk ${currentEditingNpcId} berhasil disimpan! Pertanyaan baru kini aktif di seluruh sesi murid.`);
         previewNpcQuizForm();
       }
 
@@ -24794,7 +24937,7 @@ module.exports = QRCode;
         return [
           {
             dur: 6.5, step: "", title: "Selamat datang di Tuntasia City!",
-            text: "Kamu adalah seorang santri pencari ilmu. Ayo jelajahi kotanya!",
+            text: `Kamu adalah seorang ${QBWorld.learner()} pencari ilmu. Ayo jelajahi kotanya!`,
             svg: () => `${sky()}${mosque(760)}${palm(-30, 1.1)}${palm(980, 0.9)}${ground()}
               ${mover(santri({ walk: walk(3.4), delay: 0.3, wave: 4 }), -160, 430, 3.4, 0.3)}
               ${bubble(470, 290, ["Assalamu'alaikum!"], { delay: 4.0 })}`,
@@ -24961,7 +25104,7 @@ module.exports = QRCode;
               <defs><linearGradient id="qbiSky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600"><stop offset="0" stop-color="#5fb3e6"/><stop offset=".6" stop-color="#a9daf0"/><stop offset="1" stop-color="#f7e3b6"/></linearGradient><linearGradient id="qbiScore" x1="0" x2="1"><stop offset="0" stop-color="#247B69"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient></defs>
               <g id="qbIntroScene"></g>
             </svg>
-            <div class="qbi-title-card" id="qbIntroTitleCard"><p>TUNTASIA CITY</p><h2>Kisah Santri Pencari Ilmu</h2></div>
+            <div class="qbi-title-card" id="qbIntroTitleCard"><p>TUNTASIA CITY</p><h2>Kisah ${QBWorld.isSekolah() ? "Pelajar" : "Santri"} Pencari Ilmu</h2></div>
           </div>
           <div class="qbi-caption" aria-live="polite">
             <div class="qbi-cap-head"><span class="qbi-step" id="qbIntroStep"></span><h3 id="qbIntroTitle"></h3></div>
