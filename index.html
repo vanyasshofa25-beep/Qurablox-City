@@ -3384,6 +3384,7 @@
           <select id="cfgMusicMode" onchange="BgMusic.setMode(this.value); BgMusic.start()" class="w-full p-2.5 bg-[#0b1324] border border-[#203858] rounded-xl text-white text-xs">
             <option value="ceria">🎵 Ceria Energik (pop riang, semangat)</option>
             <option value="petualangan">⚔️ Petualangan Seru (gagah, penuh semangat)</option>
+            <option value="nasyid">🕌 Nasyid Ceria (nuansa Arab-pop religi, darbuka &amp; qanun)</option>
             <option value="melodi">Melodi lembut (nuansa Timur Tengah)</option>
             <option value="alam">Suara alam saja (angin, air mancur, burung — tanpa alat musik)</option>
             <option value="sendiri">📁 Lagu pilihan sendiri (file MP3 dari perangkat)</option>
@@ -26193,7 +26194,8 @@ module.exports = QRCode;
       // Nada ditulis dalam semitone dari C5; "n:l" = nada n selama l per-enambelas ketukan, "-" = diam.
       const C5 = 523.25;
       const NF = (semi) => C5 * Math.pow(2, semi / 12);
-      const CHORD = { C: [0, 4, 7], Dm: [2, 5, 9], Em: [4, 7, 11], F: [5, 9, 12], G: [7, 11, 14], Am: [9, 12, 16] };
+      const CHORD = { C: [0, 4, 7], Dm: [2, 5, 9], Em: [4, 7, 11], F: [5, 9, 12], G: [7, 11, 14], Am: [9, 12, 16],
+        Gm: [7, 10, 14], D: [2, 6, 9], Cm: [0, 3, 7], Eb: [3, 7, 10], Bb: [10, 14, 17] };
       const MEL = (s) => {
         const ev = []; let pos = 0;
         s.trim().split(/\s+/).forEach(tok => { const [n, l] = tok.split(":"); const len = Number(l); if (n !== "-") ev[pos] = [Number(n), len]; pos += len; });
@@ -26231,6 +26233,24 @@ module.exports = QRCode;
             bridge: { ch: ["Dm", "Am", "F", "G"], drums: "half", bass: "long", comp: "pad", crash: 1, fill: 1,
               mel: MEL("5:4 9:4 14:8  12:4 16:4 21:8  17:4 16:4 12:4 9:4  11:4 14:4 19:8") }
           }
+        }
+      };
+      // Nasyid: nuansa Arab-pop religi — maqam Hijaz di bait, reff terang, darbuka Maqsum, qanun & string bercengkok
+      SONGS.nasyid = {
+        bpm: 100, key: 0, shift: -12, lead: "nay", loopFrom: 1, gain: 1.5,
+        order: ["intro", "verse", "verse2", "chorus", "chorus2", "bridge", "chorus", "chorus2"],
+        sec: {
+          intro: { ch: ["Gm", "D", "Cm", "D"], drums: "maqsum", bass: "long", comp: "qanunPad", fill: 1 },
+          verse: { ch: ["Gm", "D", "Cm", "D"], drums: "maqsum", bass: "sync", comp: "qanunPad",
+            mel: MEL("7:2 9:1 10:1 9:2 7:2 14:4 12:2 10:2  9:2 10:1 9:1 7:2 6:2 9:8  7:2 7:1 9:1 10:2 12:2 15:4 14:2 12:2  15:2 14:2 12:1 10:1 9:2 10:2 9:6") },
+          verse2: { ch: ["Gm", "D", "Cm", "D"], drums: "maqsum", bass: "sync", comp: "qanunPad", fill: 1,
+            mel: MEL("7:2 9:1 10:1 9:2 7:2 14:4 12:2 10:2  9:2 10:1 9:1 7:2 6:2 9:8  7:2 7:1 9:1 10:2 12:2 15:4 14:2 12:2  15:2 14:2 12:2 10:2 9:8") },
+          chorus: { ch: ["Eb", "Bb", "Cm", "D"], drums: "maqsumPop", bass: "bounce", comp: "qanunPad", crash: 1,
+            mel: MEL("10:2 15:2 19:4 17:2 15:2 14:4  14:2 17:2 17:2 15:2 14:4 10:4  12:2 15:2 19:4 17:2 15:2 12:4  14:4 15:2 14:2 12:2 10:2 9:4") },
+          chorus2: { ch: ["Eb", "Bb", "Cm", "D"], drums: "maqsumPop", bass: "bounce", comp: "qanunPad", bell: 1, fill: 1,
+            mel: MEL("10:2 15:2 19:4 17:2 15:2 14:4  14:2 17:2 17:2 15:2 14:4 10:4  12:2 15:2 19:4 17:2 15:2 12:4  15:2 14:2 18:2 15:2 14:8") },
+          bridge: { ch: ["Gm", "Cm", "Eb", "D"], drums: "maqsum", bass: "long", comp: "pad", crash: 1, fill: 1,
+            mel: MEL("19:8 17:4 15:4  15:6 14:2 12:8  10:4 12:4 15:4 14:4  14:12 -:4") }
         }
       };
       // Arena Lari Kilat: lagu petualangan versi cepat & lebih tinggi
@@ -26309,16 +26329,22 @@ module.exports = QRCode;
       function lead(t, semi, dur, kind, bell) {
         const c = ctx, f0 = NF(semi);
         const o1 = c.createOscillator(), o2 = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain();
-        const brass = kind === "brass";
+        const nay = kind === "nay";
+        const brass = kind === "brass" || nay;
         o1.type = kind === "chip" ? "square" : (brass ? "sawtooth" : "square");
         o2.type = brass ? "sawtooth" : "triangle";
-        o1.frequency.setValueAtTime(f0, t); o2.frequency.setValueAtTime(f0, t); o2.detune.value = brass ? 9 : 1200;
+        o1.frequency.setValueAtTime(f0, t); o2.frequency.setValueAtTime(f0, t); o2.detune.value = nay ? 7 : (brass ? 9 : 1200);
+        // Cengkok khas Arab: nada panjang diawali luncuran dari nada di atasnya
+        if (nay && dur > 0.25) {
+          const up = f0 * Math.pow(2, 1 / 12);
+          [o1, o2].forEach(o => { o.frequency.setValueAtTime(up, t); o.frequency.exponentialRampToValueAtTime(f0, t + 0.08); });
+        }
         lp.type = "lowpass"; lp.Q.value = 1.5;
-        lp.frequency.setValueAtTime(brass ? 900 : 4200, t);
-        lp.frequency.linearRampToValueAtTime(brass ? 2600 : 2400, t + (brass ? 0.08 : 0.12));
+        lp.frequency.setValueAtTime(nay ? 700 : (brass ? 900 : 4200), t);
+        lp.frequency.linearRampToValueAtTime(nay ? 2400 : (brass ? 2600 : 2400), t + (nay ? 0.12 : brass ? 0.08 : 0.12));
         const hold = Math.max(0.08, dur - 0.04);
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(kind === "chip" ? 0.075 : 0.085, t + (brass ? 0.025 : 0.008));
+        g.gain.exponentialRampToValueAtTime(kind === "chip" ? 0.075 : 0.085, t + (nay ? 0.05 : brass ? 0.025 : 0.008));
         g.gain.setTargetAtTime(kind === "chip" ? 0.06 : 0.065, t + 0.05, 0.08);
         g.gain.setValueAtTime(kind === "chip" ? 0.06 : 0.065, t + hold);
         g.gain.exponentialRampToValueAtTime(0.0001, t + hold + 0.12);
@@ -26341,7 +26367,10 @@ module.exports = QRCode;
         groove: { k: [0, 7, 8, 10], s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], o: [14], hv: 0.8 },
         full: { k: [0, 4, 8, 12], s: [4, 12], h: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], o: [2, 6, 10, 14], hv: 0.9 },
         half: { k: [0], s: [8], h: [0, 4, 8, 12], hv: 0.6 },
-        toms: { k: [0, 8], s: [], h: [0, 4, 8, 12], t: [10, 12, 14], hv: 0.5 }
+        toms: { k: [0, 8], s: [], h: [0, 4, 8, 12], t: [10, 12, 14], hv: 0.5 },
+        // Maqsum (darbuka): DUM tek . tek DUM . tek . — ditambah "ka" kecil
+        maqsum: { k: [], s: [], h: [], hv: 0, dm: [0, 8], tk: [2, 6, 12], ka: [5, 10, 14, 15] },
+        maqsumPop: { k: [0, 8], s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], hv: 0.45, dm: [0, 8], tk: [2, 6, 12], ka: [10, 14, 15] }
       };
       function songStepAt(sg, n, t) {
         const sixteenth = 60 / sg.bpm / 4;
@@ -26356,8 +26385,13 @@ module.exports = QRCode;
         const fillNow = S.fill && bar === 3 && pos >= 12;
         if (s === 0 && S.crash) crash(t);
         if (D.k.includes(pos) && !fillNow) kick(t, pos === 0 ? 1 : 0.85);
-        if (fillNow) snare(t, 0.5 + (pos - 12) * 0.17);
+        if (fillNow) { if (D.dm) tek(t, 1.2 + (pos - 12) * 0.3); else snare(t, 0.5 + (pos - 12) * 0.17); }
         else if (D.s.includes(pos)) snare(t, 1);
+        if (D.dm && !fillNow) {
+          if (D.dm.includes(pos)) dum(t, pos === 0 ? 1.5 : 1.2);
+          if (D.tk.includes(pos)) tek(t, 1.6);
+          else if (D.ka.includes(pos)) tek(t, 0.7);
+        }
         if (D.h.includes(pos)) hat(t, D.hv * (pos % 2 ? 0.55 : 1) * (0.85 + rnd() * 0.15), D.o && D.o.includes(pos));
         if (D.t && D.t.includes(pos) && bar % 2 === 1) tom(t, pos === 10 ? 180 : pos === 12 ? 140 : 110, 1);
         // bass (dalam oktaf C2)
@@ -26367,7 +26401,12 @@ module.exports = QRCode;
         else if (S.bass === "sync" && [0, 3, 6, 8, 11, 14].includes(pos)) bassNote(t, bRoot + (pos === 14 ? 12 : 0), sixteenth * (pos === 0 || pos === 8 ? 2.6 : 1.8));
         else if (S.bass === "long" && pos % 8 === 0) bassNote(t, bRoot, sixteenth * 7.5);
         // pengiring
-        if (S.comp === "arp") { const seq = [chord[0], chord[1], chord[2], chord[0] + 12]; pluck(t, NF(seq[pos % 4] - 12 + (pos >= 8 ? 12 : 0)), 0.3, sixteenth * 1.6); }
+        if (S.comp === "qanunPad") {
+          // qanun: arpeggio naik-turun + string lembut di belakang
+          const seq = [chord[0], chord[1], chord[2], chord[0] + 12, chord[2], chord[1]];
+          if (pos % 2 === 0 || pos >= 12) pluck(t, NF(seq[pos % 6]), 0.32, sixteenth * 2.2);
+          if (pos === 0) padChord(t, chord, sixteenth * 16);
+        } else if (S.comp === "arp") { const seq = [chord[0], chord[1], chord[2], chord[0] + 12]; pluck(t, NF(seq[pos % 4] - 12 + (pos >= 8 ? 12 : 0)), 0.3, sixteenth * 1.6); }
         else if (S.comp === "stab" && [2, 6, 10, 14].includes(pos)) stab(t, chord, sixteenth * 1.4);
         else if (S.comp === "pad" && pos === 0) padChord(t, chord, sixteenth * 16);
         // melodi utama
@@ -26388,7 +26427,7 @@ module.exports = QRCode;
         ctx = oc; noiseBuf = null; fx = null;
         const cp = oc.createDynamicsCompressor(); cp.threshold.value = -18; cp.ratio.value = 3;
         const og = oc.createGain(); og.gain.value = 0.85;
-        bus = oc.createGain(); bus.connect(cp); cp.connect(og); og.connect(oc.destination);
+        bus = oc.createGain(); bus.gain.value = sg.gain || 1; bus.connect(cp); cp.connect(og); og.connect(oc.destination);
         try {
           const dt = 60 / sg.bpm / 4;
           for (let n = 0, t = 0.05; t < seconds; n++, t += dt) songStepAt(sg, n, t);
@@ -26533,18 +26572,22 @@ module.exports = QRCode;
         runToken++;
         if (SONGS[mode]) {
           song = SONGS[mode]; songStep = 0; nextTime = c.currentTime + 0.15;
+          try { bus.gain.setValueAtTime(song.gain || 1, c.currentTime); } catch (e) {}
           seed = 1 + Math.floor(Math.random() * 100000);
           timer = setInterval(tickSong, 50);
           tickSong();
         } else if (mode === "sendiri") {
+          try { bus.gain.setValueAtTime(1, c.currentTime); } catch (e) {}
           startCustom(runToken);
         } else if (mode === "melodi") {
+          try { bus.gain.setValueAtTime(1, c.currentTime); } catch (e) {}
           nextTime = c.currentTime + 0.15; step = 0; motif = null;
           section = Math.floor(Math.random() * 2) * 2;
           seed = 1 + Math.floor(Math.random() * 100000);
           timer = setInterval(tick, 60);
           tick();
         } else if (mode === "alam") {
+          try { bus.gain.setValueAtTime(1, c.currentTime); } catch (e) {}
           startAmbient();
         }
         try { out.gain.cancelScheduledValues(c.currentTime); out.gain.setValueAtTime(0, c.currentTime); } catch (e) {}
@@ -26581,7 +26624,7 @@ module.exports = QRCode;
         duckLevel = l; applyVolume();
       }
       function isPlaying() { return !!running; }
-      function label(mode) { return ({ ceria: "Ceria", petualangan: "Petualangan", melodi: "Lembut", alam: "Suara Alam", sendiri: "Lagu Sendiri" })[mode] || "Mati"; }
+      function label(mode) { return ({ ceria: "Ceria", petualangan: "Petualangan", nasyid: "Nasyid", melodi: "Lembut", alam: "Suara Alam", sendiri: "Lagu Sendiri" })[mode] || "Mati"; }
       function updateUi() {
         const mode = QBPrefs.get("music");
         const on = mode !== "off";
