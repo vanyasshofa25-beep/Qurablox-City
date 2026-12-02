@@ -935,6 +935,49 @@
       #sessionModalShell .qb-tab { padding-top: .35rem !important; padding-bottom: .35rem !important; font-size: 11px !important; }
       #sessionContentArea { padding-top: .5rem !important; padding-bottom: .5rem !important; -webkit-overflow-scrolling: touch; }
     }
+
+    /* ===== Mini-game Lari Kilat ===== */
+    .lk-root { position: fixed; inset: 0; z-index: 70; background: #0b1324; touch-action: none; -webkit-user-select: none; user-select: none; }
+    .lk-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .lk-top { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; z-index: 3; }
+    .lk-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .lk-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: rgba(11,19,36,.85); color: #fff; font-size: 13px; border: 1px solid rgba(213,169,79,.45); }
+    .lk-pill.lk-coin { color: #F5C542; }
+    .lk-root .qb-hearts { background: rgba(11,19,36,.85); padding: 5px 10px; }
+    .lk-exit { width: 40px; height: 40px; border-radius: 999px; background: rgba(11,19,36,.85); color: #F3E5AB; border: 1px solid rgba(213,169,79,.45); flex-shrink: 0; }
+    .lk-question { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 58px); left: 50%; transform: translateX(-50%); width: min(720px, calc(100% - 20px)); z-index: 2; padding: 10px 14px; border-radius: 16px; background: rgba(11,19,36,.9); border: 1.5px solid rgba(213,169,79,.6); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35); zoom: var(--qb-text-zoom, 1); }
+    .lk-qnum { font-size: 11px; color: #D9BE96; font-weight: 700; }
+    .lk-qtext { font-size: 16px; font-weight: 800; line-height: 1.35; margin: 2px 0 6px; }
+    .lk-qar, .lk-ar { font-family: "Scheherazade New", Amiri, serif; color: #F5C542; font-size: 22px; }
+    .lk-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .lk-opt { display: flex; align-items: flex-start; gap: 6px; padding: 6px 8px; border-radius: 10px; background: rgba(32,56,88,.7); font-size: 13px; font-weight: 700; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }
+    .lk-key { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; color: #fff; }
+    .lk-center { position: absolute; left: 0; right: 0; top: 46%; display: flex; justify-content: center; z-index: 4; pointer-events: none; }
+    .lk-count { font-family: Fredoka, system-ui, sans-serif; font-size: 96px; font-weight: 800; color: #fff; text-shadow: 0 6px 20px rgba(0,0,0,.45); animation: qbComboIn .4s cubic-bezier(.2,1.6,.4,1); }
+    .lk-count.go { font-size: 64px; color: #FDE047; }
+    .lk-flash { padding: 8px 18px; border-radius: 999px; font-family: Fredoka, system-ui, sans-serif; font-size: 22px; font-weight: 800; color: #fff; animation: qbComboIn .35s cubic-bezier(.2,1.6,.4,1); box-shadow: 0 10px 26px rgba(0,0,0,.35); max-width: 92vw; text-align: center; }
+    .lk-flash.good { background: linear-gradient(135deg, #16a34a, #22c55e); }
+    .lk-flash.bad { background: linear-gradient(135deg, #e11d48, #9f1239); }
+    .lk-flash.info { background: rgba(11,19,36,.92); border: 1.5px solid #D5A94F; font-size: 16px; }
+    .lk-pad { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); left: 0; right: 0; display: flex; justify-content: center; gap: 18px; z-index: 3; }
+    .lk-btn { width: 68px; height: 68px; border-radius: 999px; background: rgba(11,19,36,.75); border: 2px solid rgba(213,169,79,.7); color: #F3E5AB; font-size: 24px; touch-action: manipulation; }
+    .lk-btn:active { transform: scale(.92); background: rgba(213,169,79,.35); }
+    .lk-jump { border-color: #6ee7b7; color: #6ee7b7; }
+    @media (hover: hover) and (pointer: fine) { .lk-pad { opacity: .55; } }
+    .lk-panel { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; background: rgba(11,19,36,.7); padding: 12px; }
+    .lk-card { width: min(460px, 100%); max-height: 100%; overflow-y: auto; text-align: center; padding: 18px; border-radius: 22px; background: linear-gradient(160deg, #162c54, #0f3a48); border: 1.5px solid rgba(213,169,79,.6); color: #fff; }
+    .lk-card h3 { font-family: Fredoka, system-ui, sans-serif; font-size: 24px; font-weight: 800; }
+    .lk-trophy { font-size: 48px; }
+    .lk-sub, .lk-note { font-size: 12px; color: #D9BE96; margin-top: 4px; }
+    .lk-res { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 6px; }
+    .lk-res div { padding: 8px 4px; border-radius: 12px; background: rgba(11,19,36,.7); border: 1px solid #203858; }
+    .lk-res b { display: block; font-size: 17px; }
+    .lk-res span { font-size: 10px; color: #D9BE96; font-weight: 700; }
+    .lk-gold { color: #F5C542; }
+    .lk-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+    .lk-actions button { display: inline-flex; align-items: center; gap: 6px; padding: .65rem 1.1rem; border-radius: 12px; font-weight: 800; font-size: 13px; }
+    @media (max-width: 640px) { .lk-opts { grid-template-columns: 1fr; } .lk-qtext { font-size: 14px; } .lk-btn { width: 60px; height: 60px; } .lk-res { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-height: 500px) and (orientation: landscape) { .lk-question { top: 8px; left: 132px; right: 62px; width: auto; transform: none; padding: 6px 10px; } .lk-qtext { font-size: 13px; margin-bottom: 4px; } .lk-opt { font-size: 12px; padding: 4px 6px; } .lk-top { right: auto; flex-direction: column; align-items: flex-start; } .lk-stats { flex-direction: column; align-items: flex-start; gap: 5px; } .lk-exit { position: fixed; top: 8px; right: 10px; } .lk-pad { justify-content: space-between; padding: 0 16px; } }
 </style>
 </head>
 <body class="relative min-h-screen bg-[#0b1324] text-[#EDE3D0] overflow-x-hidden">
@@ -8637,6 +8680,44 @@ ${errMsg}`);
       const IS_SEKOLAH = WORLD_ID === "sekolah";
       let flagCloth = null;
 
+      // ===== Tuntasia City: Gedung Arena Mini-Game (dekat titik muncul) =====
+      const ARENA_POS = { x: 18, z: 47 };
+      let arenaEmblem = null;
+      function buildArenaPortal() {
+        const g = new THREE.Group();
+        g.position.set(ARENA_POS.x, 0, ARENA_POS.z);
+        g.rotation.y = -Math.PI / 2; // menghadap jalan utama (barat)
+        const main = IS_SEKOLAH ? 0x2563EB : 0x247B69;
+        const trim = IS_SEKOLAH ? 0xF97316 : 0xD5A94F;
+        const mMain = new THREE.MeshStandardMaterial({ color: main, roughness: 0.45 });
+        const mTrim = new THREE.MeshStandardMaterial({ color: trim, metalness: 0.5, roughness: 0.3 });
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.6, 0.4, 28), new THREE.MeshStandardMaterial({ color: 0xE2E8F0, roughness: 0.6 }));
+        base.position.y = 0.2; base.receiveShadow = true;
+        g.add(base);
+        [-2.6, 2.6].forEach(x => {
+          const pil = new THREE.Mesh(new THREE.BoxGeometry(0.9, 6, 0.9), mMain);
+          pil.position.set(x, 3.2, 0); pil.castShadow = true;
+          g.add(pil);
+        });
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.38, 10, 32, Math.PI), mTrim);
+        arch.position.set(0, 6.1, 0);
+        g.add(arch);
+        const glow = new THREE.Mesh(new THREE.CircleGeometry(2.25, 32), new THREE.MeshBasicMaterial({ color: IS_SEKOLAH ? 0x93C5FD : 0x6EE7B7, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
+        glow.position.set(0, 3.4, 0);
+        glow.scale.set(1, 1.55, 1);
+        g.add(glow);
+        const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.3), new THREE.MeshBasicMaterial({ map: makeTextPlaque("⚡ ARENA LARI KILAT", { bg: IS_SEKOLAH ? "#1E3A8A" : "#0b3b33", fg: "#FDE68A", border: IS_SEKOLAH ? "#F97316" : "#D5A94F" }), side: THREE.DoubleSide }));
+        sign.position.set(0, 9.2, 0);
+        g.add(sign);
+        arenaEmblem = new THREE.Mesh(new THREE.OctahedronGeometry(0.7), new THREE.MeshStandardMaterial({ color: 0xFDE047, emissive: 0xF59E0B, emissiveIntensity: 0.6, metalness: 0.4, roughness: 0.3 }));
+        arenaEmblem.position.set(0, 3.4, 0);
+        g.add(arenaEmblem);
+        scene.add(g);
+        registerCircleCollider("Pilar Arena Kiri", ARENA_POS.x, ARENA_POS.z - 2.6, 0.8);
+        registerCircleCollider("Pilar Arena Kanan", ARENA_POS.x, ARENA_POS.z + 2.6, 0.8);
+      }
+      function isNearArena(pos) { return pos && Math.hypot(pos.x - ARENA_POS.x, pos.z - ARENA_POS.z) < 5.5; }
+
       // ===== Tuntasia City: penghemat performa =====
       // 1) Batas jumlah piksel (layar raksasa/4K tidak digambar penuh), 2) skala resolusi adaptif
       //    saat FPS turun (mis. perangkat mulai panas), 3) kota digambar ±7 fps saat tertutup jendela.
@@ -8645,7 +8726,7 @@ ${errMsg}`);
       const perfGov = { t0: 0, frames: 0, low: 0, high: 0 };
       let sceneCovered = false, coverTick = 0;
       const COVER_IDS = ["modalBuildingSession", "modalWardrobe", "modalQuestBoard", "modalCityMap", "modalOrnamentShop", "modalSettings",
-        "modalPauseMenu", "modalTeacherDashboard", "modalTeacherPin", "modalMyHistory", "modalTeacherGuidance", "modalSwitchPlayer", "modalSyncQueue"];
+        "modalPauseMenu", "modalTeacherDashboard", "modalTeacherPin", "modalMyHistory", "modalTeacherGuidance", "modalSwitchPlayer", "modalSyncQueue", "modalLariKilat"];
       function applyPixelRatio(target) {
         if (!renderer) return;
         if (Number.isFinite(target) && target > 0) basePixelRatio = target;
@@ -8852,6 +8933,7 @@ ${errMsg}`);
         if (IS_SEKOLAH) buildSchoolCanteen(); else buildTraditionalBazaar();
         buildPerimeterAndTrees();
         buildStreetLamps();
+        try { buildArenaPortal(); } catch (arenaErr) { console.warn("Arena build notice", arenaErr); }
         try { buildCityGateAndDecor(); } catch (decorErr) { console.warn("QURABLOX: decor build notice", decorErr); }
         buildInteractiveNpcs();
         buildScatteredTajwidBooks();
@@ -11946,7 +12028,7 @@ ${errMsg}`);
           "modalSettings", "modalTeacherGuidance", "modalAuditDetail",
           "modalSwitchPlayer", "modalMultiTouchTest", "modalStartupDiagnostics", "modalQbPreview",
           "modalGrandFinale", "modalFinaleProgress", "modalOnlineJoin", "modalSyncQueue", "modalVerify",
-          "modalPauseMenu", "modalReplayConfirm", "modalMyHistory"
+          "modalPauseMenu", "modalReplayConfirm", "modalMyHistory", "modalLariKilat"
         ];
         for (let i = 0; i < openModals.length; i++) {
           const el = document.getElementById(openModals[i]);
@@ -12401,6 +12483,9 @@ ${errMsg}`);
         } else if (nearNpc) {
           GameAudio.playClick();
           GameApp.openNpcDialogue(nearNpc, playerIdx);
+        } else if (isNearArena(p.position)) {
+          GameAudio.playClick();
+          if (typeof LariKilat !== "undefined") LariKilat.open(playerIdx);
         }
       }
 
@@ -12730,6 +12815,7 @@ ${errMsg}`);
         // Drifting clouds & rotating observatory astrolabes
         if (cloudsGroup && cloudsGroup.visible) cloudsGroup.rotation.y += delta * 0.006;
         if (flagCloth) animateFlag(elapsed);
+        if (arenaEmblem) { arenaEmblem.rotation.y += delta * 1.6; arenaEmblem.position.y = 3.4 + Math.sin(elapsed * 2) * 0.25; }
         Object.values(academyMeta).forEach(m => {
           const orbits = m.group && m.group.visible && m.group.userData.astroOrbits;
           if (orbits) { orbits[0].rotation.y += delta * 0.5; orbits[1].rotation.y -= delta * 0.4; }
@@ -13028,6 +13114,7 @@ ${errMsg}`);
             p.prevPosition.copy(p.position);
           }
 
+          const nearArena = !nearBuilding && !nearNpc && isNearArena(p.position);
           // Update Viewport HUD prompt
           const vpPrompt = document.getElementById(`vpPrompt_P${idx + 1}`);
           const vpText = document.getElementById(`vpPromptText_P${idx + 1}`);
@@ -13040,6 +13127,10 @@ ${errMsg}`);
               vpPrompt.classList.add("opacity-100", "translate-y-0");
             } else if (nearNpc) {
               vpText.textContent = `[${pKey}] Bicara (${nearNpc.name})`;
+              vpPrompt.classList.remove("opacity-0", "translate-y-2");
+              vpPrompt.classList.add("opacity-100", "translate-y-0");
+            } else if (nearArena) {
+              vpText.textContent = `[${pKey}] Main Lari Kilat`;
               vpPrompt.classList.remove("opacity-0", "translate-y-2");
               vpPrompt.classList.add("opacity-100", "translate-y-0");
             } else {
@@ -13066,6 +13157,13 @@ ${errMsg}`);
                 currentNearBuilding = null;
                 promptText.textContent = document.body.classList.contains("qb-touch") ? "Ketuk AKSI untuk bicara" : "Tekan [E] untuk Bicara";
                 promptSub.textContent = `${nearNpc.name} (${nearNpc.role})`;
+                prompt.classList.remove("opacity-0", "translate-y-4");
+                prompt.classList.add("opacity-100", "translate-y-0");
+              } else if (nearArena) {
+                currentNearBuilding = null;
+                currentNearNpc = null;
+                promptText.textContent = document.body.classList.contains("qb-touch") ? "Ketuk AKSI untuk bermain" : "Tekan [E] untuk Bermain";
+                promptSub.textContent = "⚡ Mini-Game Lari Kilat";
                 prompt.classList.remove("opacity-0", "translate-y-4");
                 prompt.classList.add("opacity-100", "translate-y-0");
               } else {
@@ -13157,6 +13255,14 @@ ${errMsg}`);
         },
         getPlayerPosition() {
           return { x: playerPos.x, y: playerPos.y, z: playerPos.z };
+        },
+        teleportPlayer(idx, x, z) {
+          const p = playersRuntime[idx || 0];
+          if (!p) return false;
+          p.position.set(x, 0, z);
+          if (p.mesh) p.mesh.position.copy(p.position);
+          if (!idx) playerPos.copy(p.position);
+          return true;
         },
         getPlayerRotationY() {
           return playerMesh ? playerMesh.rotation.y : 0;
@@ -24212,6 +24318,7 @@ module.exports = QRCode;
         close();
         if (name === "quest") GameApp.openQuestBoard();
         else if (name === "wardrobe") GameApp.openWardrobe(idx);
+        else if (name === "minigame") { if (typeof LariKilat !== "undefined") LariKilat.open(idx); }
         else if (name === "map") GameApp.openCityMap();
         else if (name === "ornament") GameApp.openOrnamentShop();
         else if (name === "finale") GrandFinale.openProgress(idx);
@@ -24268,6 +24375,461 @@ module.exports = QRCode;
       return { open, close };
     })();
     if (typeof window !== "undefined") { window.ReplayManager = ReplayManager; window.PauseMenu = PauseMenu; window.MyHistory = MyHistory; }
+
+    /* =======================================================================
+       MODULE 32: MINI-GAME "LARI KILAT"
+       Lari otomatis 3 lajur. Soal dari paket mapel aktif muncul di atas, lalu
+       gerbang A/B/C datang; pindah ke lajur jawaban benar. Di antara soal ada
+       koin dan rintangan yang harus dilompati. 3 nyawa, 10 soal per putaran.
+       Hadiah: koin di jalan + 5 per jawaban benar (maks. 80 koin/hari/pemain).
+       ======================================================================= */
+    const LariKilat = (() => {
+      const LANES = [-2.6, 0, 2.6];
+      const TOTAL_Q = 10, LIVES = 3, DAILY_CAP = 80, PER_CORRECT = 5;
+      const GATE_COLORS = ["#2563EB", "#F97316", "#9333EA"];
+      const esc = (v) => QBUtil.escapeHtml(v);
+      let el = null, r = null, scene = null, cam = null, avatar = null, track = null, trackTex = null;
+      let st = null, raf = 0, lastT = 0, playerIdx = 0;
+      const pool = { coins: [], obstacles: [], gates: [], deco: [] };
+      const keyHandler = (e) => onKey(e);
+
+      // ---------- tampilan (dibuat sekali) ----------
+      function buildDom() {
+        if (el) return;
+        el = document.createElement("div");
+        el.id = "modalLariKilat";
+        el.className = "lk-root hidden";
+        el.innerHTML = `
+          <canvas id="lkCanvas" class="lk-canvas"></canvas>
+          <div class="lk-top">
+            <div class="lk-stats">
+              <span id="lkHearts" class="qb-hearts"></span>
+              <span class="lk-pill"><i class="fa-solid fa-circle-check"></i> <b id="lkScore">0</b>/${TOTAL_Q}</span>
+              <span class="lk-pill lk-coin"><i class="fa-solid fa-coins"></i> <b id="lkCoins">0</b></span>
+              <span id="lkCombo"></span>
+            </div>
+            <button type="button" class="lk-exit" onclick="LariKilat.close()" aria-label="Keluar"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div id="lkQuestion" class="lk-question hidden"></div>
+          <div id="lkCenter" class="lk-center"></div>
+          <div class="lk-pad">
+            <button type="button" class="lk-btn" data-lk="left" aria-label="Kiri"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="lk-btn lk-jump" data-lk="jump" aria-label="Lompat"><i class="fa-solid fa-arrow-up"></i></button>
+            <button type="button" class="lk-btn" data-lk="right" aria-label="Kanan"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div id="lkPanel" class="lk-panel hidden"></div>`;
+        document.body.appendChild(el);
+        el.querySelectorAll("[data-lk]").forEach(b => b.addEventListener("pointerdown", (e) => { e.preventDefault(); act(b.getAttribute("data-lk")); }));
+        // Geser layar: kiri/kanan pindah lajur, atas lompat
+        const cv = el.querySelector("#lkCanvas");
+        let sx = 0, sy = 0, sid = null;
+        cv.addEventListener("pointerdown", (e) => { sid = e.pointerId; sx = e.clientX; sy = e.clientY; });
+        cv.addEventListener("pointerup", (e) => {
+          if (e.pointerId !== sid) return; sid = null;
+          const dx = e.clientX - sx, dy = e.clientY - sy;
+          if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+          if (Math.abs(dx) > Math.abs(dy)) act(dx < 0 ? "left" : "right"); else if (dy < 0) act("jump");
+        });
+      }
+
+      // ---------- dunia 3D lari ----------
+      function buildScene() {
+        const cv = el.querySelector("#lkCanvas");
+        if (!r) {
+          r = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: "default" });
+          if (THREE.sRGBEncoding !== undefined) r.outputEncoding = THREE.sRGBEncoding;
+        }
+        const sk = QBWorld.isSekolah();
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(sk ? 0xBFE3FF : 0xF6E7C8);
+        scene.fog = new THREE.Fog(sk ? 0xBFE3FF : 0xF6E7C8, 40, 120);
+        scene.add(new THREE.HemisphereLight(0xffffff, sk ? 0x6aa55e : 0xd9be96, 0.95));
+        const sun = new THREE.DirectionalLight(0xfff1d6, 0.75); sun.position.set(6, 12, 8); scene.add(sun);
+        cam = new THREE.PerspectiveCamera(60, 1, 0.3, 200);
+        cam.position.set(0, 5.4, 8.6);
+        cam.lookAt(0, 1.6, -12);
+        // Lintasan bertekstur yang bergulir
+        trackTex = (() => {
+          const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+          const x = c.getContext("2d");
+          x.fillStyle = sk ? "#64748b" : "#d6b27a"; x.fillRect(0, 0, 256, 256);
+          x.fillStyle = sk ? "#475569" : "#c49a5c";
+          for (let i = 0; i < 8; i++) x.fillRect(0, i * 32, 256, 3);
+          x.fillStyle = "#ffffff";
+          [85, 171].forEach(lx => { for (let y = 0; y < 256; y += 64) x.fillRect(lx - 3, y, 6, 36); });
+          const t = new THREE.CanvasTexture(c);
+          t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 12);
+          if (THREE.sRGBEncoding !== undefined) t.encoding = THREE.sRGBEncoding;
+          return t;
+        })();
+        track = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 200), new THREE.MeshStandardMaterial({ map: trackTex, roughness: 0.9 }));
+        track.rotation.x = -Math.PI / 2; track.position.set(0, 0, -90);
+        scene.add(track);
+        const side = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: sk ? 0x7dbb6f : 0xe8cfa0, roughness: 1 }));
+        side.rotation.x = -Math.PI / 2; side.position.set(0, -0.02, -90);
+        scene.add(side);
+        // Hiasan di kiri-kanan (pohon / pilar) yang terus berulang
+        pool.deco = [];
+        for (let i = 0; i < 14; i++) {
+          const grp = new THREE.Group();
+          if (sk) {
+            const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.4, 2.4, 6), new THREE.MeshStandardMaterial({ color: 0x7a4a24 }));
+            tr.position.y = 1.2;
+            const lf = new THREE.Mesh(new THREE.SphereGeometry(1.5, 8, 6), new THREE.MeshStandardMaterial({ color: i % 2 ? 0x3f8f46 : 0x4ea055 }));
+            lf.position.y = 3.2;
+            grp.add(tr, lf);
+          } else {
+            const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 4, 8), new THREE.MeshStandardMaterial({ color: 0xF2E8D5 }));
+            pl.position.y = 2;
+            const dm = new THREE.Mesh(new THREE.SphereGeometry(0.6, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: i % 2 ? 0x247B69 : 0xD5A94F }));
+            dm.position.y = 4;
+            grp.add(pl, dm);
+          }
+          grp.position.set(i % 2 ? 6.2 : -6.2, 0, -i * 9);
+          scene.add(grp);
+          pool.deco.push(grp);
+        }
+        // Avatar pemain (busana yang sedang dipakai)
+        const d = StorageManager.getData();
+        const p = d.players[playerIdx] || d.players[0];
+        const av = AVATARS_DATA.find(a => a.id === p.avatarId) || AVATARS_DATA[0];
+        avatar = AvatarFactory.createAvatarMesh({ gender: p.gender || av.gender, skinColor: p.skinColor || av.skinColor, eyeColor: av.eyeColor, equipped: p.equipped || av.defaultOutfit });
+        avatar.rotation.y = Math.PI;
+        avatar.scale.setScalar(0.5);
+        scene.add(avatar);
+        resize();
+      }
+      function resize() {
+        if (!r || !el) return;
+        const w = window.innerWidth, h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(2.4e6 / Math.max(1, w * h)));
+        r.setPixelRatio(Math.max(0.6, dpr));
+        r.setSize(w, h, false);
+        if (cam) {
+          cam.aspect = w / h;
+          // Layar tegak: kamera mundur agar ketiga lajur terlihat
+          cam.position.z = w < h ? 12.5 : 8.6;
+          cam.position.y = w < h ? 6.8 : 5.8;
+          cam.lookAt(0, 1.2, -14);
+          cam.updateProjectionMatrix();
+        }
+      }
+      function disposeScene() {
+        if (!scene) return;
+        scene.traverse(o => {
+          if (o.geometry) o.geometry.dispose();
+          const ms = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []);
+          ms.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); });
+        });
+        scene = null; avatar = null; pool.coins = []; pool.obstacles = []; pool.gates = []; pool.deco = [];
+      }
+
+      // ---------- soal ----------
+      function buildQuestions() {
+        const all = [];
+        ContentManager.listBuildings().filter(b => ContentManager.isBuildingActive(b)).forEach(b => (b.questions || []).forEach(q => {
+          if (!q || !q.q || !Array.isArray(q.opts) || q.opts.length < 2) return;
+          const ai = Number.isInteger(q.ansIdx) ? q.ansIdx : q.opts.findIndex(o => o && o.key === q.ans);
+          if (ai < 0 || !q.opts[ai] || !(q.opts[ai].text || q.opts[ai].arabic)) return;
+          all.push({ q, b, ai });
+        }));
+        const shuffled = QBUtil.shuffle ? QBUtil.shuffle(all.slice()) : all.slice().sort(() => Math.random() - 0.5);
+        return shuffled.slice(0, TOTAL_Q).map(({ q, b, ai }) => {
+          const wrong = q.opts.map((o, i) => ({ o, i })).filter(x => x.i !== ai && (x.o.text || x.o.arabic));
+          const pickW = (QBUtil.shuffle ? QBUtil.shuffle(wrong.slice()) : wrong).slice(0, 2);
+          const opts = [{ o: q.opts[ai], ok: true }].concat(pickW.map(x => ({ o: x.o, ok: false })));
+          const mixed = (QBUtil.shuffle ? QBUtil.shuffle(opts.slice()) : opts).map(x => ({ text: String(x.o.text || ""), arabic: String(x.o.arabic || ""), ok: x.ok }));
+          return { id: q.id, text: q.q, arabic: q.arabic || "", exp: q.exp || "", building: b, opts: mixed };
+        });
+      }
+
+      // ---------- objek ----------
+      function laneOf(x) { let best = 0; LANES.forEach((lx, i) => { if (Math.abs(lx - x) < Math.abs(LANES[best] - x)) best = i; }); return best; }
+      function letterTex(letter, color) {
+        const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+        const x = c.getContext("2d");
+        x.fillStyle = color; x.beginPath(); x.arc(64, 64, 60, 0, Math.PI * 2); x.fill();
+        x.fillStyle = "#fff"; x.font = "900 78px Fredoka, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(letter, 64, 70);
+        const t = new THREE.CanvasTexture(c); if (THREE.sRGBEncoding !== undefined) t.encoding = THREE.sRGBEncoding; return t;
+      }
+      function spawnGates(q, z) {
+        q.opts.forEach((opt, i) => {
+          const g = new THREE.Group();
+          const col = new THREE.Color(GATE_COLORS[i]);
+          const mat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.4, emissive: col, emissiveIntensity: 0.15 });
+          [-1, 1].forEach(sd => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.25, 3.2, 0.25), mat); p.position.set(sd * 1.15, 1.6, 0); g.add(p); });
+          const top = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.3, 0.3), mat); top.position.y = 3.25; g.add(top);
+          const film = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.9), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.28, side: THREE.DoubleSide }));
+          film.position.y = 1.5; g.add(film);
+          const badge = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), new THREE.MeshBasicMaterial({ map: letterTex("ABC"[i], GATE_COLORS[i]), transparent: true }));
+          badge.position.y = 4.2; g.add(badge);
+          g.position.set(LANES[i], 0, z);
+          g.userData = { lane: i, ok: opt.ok };
+          scene.add(g);
+          pool.gates.push(g);
+        });
+      }
+      function spawnCoins(lane, z0) {
+        for (let k = 0; k < 5; k++) {
+          const c = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.12, 14), new THREE.MeshStandardMaterial({ color: 0xF5C542, metalness: 0.7, roughness: 0.25, emissive: 0x7a5200, emissiveIntensity: 0.3 }));
+          c.rotation.x = Math.PI / 2;
+          c.position.set(LANES[lane], 1.0, z0 - k * 2.4);
+          scene.add(c); pool.coins.push(c);
+        }
+      }
+      function spawnObstacle(lane, z) {
+        const o = new THREE.Group();
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.9, 0.5), new THREE.MeshStandardMaterial({ color: 0xEF4444, roughness: 0.5 }));
+        bar.position.y = 0.45;
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.18, 0.52), new THREE.MeshStandardMaterial({ color: 0xFFFFFF }));
+        stripe.position.y = 0.55;
+        o.add(bar, stripe);
+        o.position.set(LANES[lane], 0, z);
+        o.userData = { lane };
+        scene.add(o); pool.obstacles.push(o);
+      }
+      function removeObj(list, o) { scene.remove(o); o.traverse(x => { if (x.geometry) x.geometry.dispose(); const ms = Array.isArray(x.material) ? x.material : (x.material ? [x.material] : []); ms.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); }); const i = list.indexOf(o); if (i >= 0) list.splice(i, 1); }
+
+      // ---------- alur permainan ----------
+      function newState() {
+        return { questions: buildQuestions(), qi: -1, lane: 1, x: LANES[1], y: 0, vy: 0, speed: 13, dist: 0,
+          lives: LIVES, livesMax: LIVES, correct: 0, combo: 0, maxCombo: 0, outOfLives: false,
+          runCoins: 0, phase: "count", phaseT: 3, nextSpawnZ: 0, gatesPending: false, invuln: 0, answers: [], ended: false, paused: false };
+      }
+      function open(idx) {
+        playerIdx = Number.isInteger(idx) ? idx : 0;
+        buildDom();
+        try { QBRead.stop(); } catch (e) {}
+        try { if (typeof PauseMenu !== "undefined" && PauseMenu.isOpen && PauseMenu.isOpen()) PauseMenu.close(); } catch (e) {}
+        el.classList.remove("hidden");
+        disposeScene();
+        buildScene();
+        st = newState();
+        if (st.questions.length < 3) {
+          showPanel(`<h3>Soal belum cukup</h3><p>Mini-game membutuhkan minimal 3 soal di paket mapel aktif. Minta guru menambahkan soal melalui Teacher Studio → Bank Soal.</p><div class="lk-actions"><button type="button" class="btn-3d btn-3d-gold" onclick="LariKilat.close()">Kembali ke Kota</button></div>`);
+          return;
+        }
+        hidePanel();
+        updateHud();
+        window.addEventListener("keydown", keyHandler, true);
+        window.addEventListener("resize", resize);
+        lastT = performance.now();
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(loop);
+        try { BgMusic.setDuck && BgMusic.setDuck(0.5); } catch (e) {}
+      }
+      function close() {
+        cancelAnimationFrame(raf); raf = 0;
+        window.removeEventListener("keydown", keyHandler, true);
+        window.removeEventListener("resize", resize);
+        if (st && !st.ended && st.qi >= 0) finish(true);
+        if (el) el.classList.add("hidden");
+        disposeScene();
+        st = null;
+        try { GameApp.updateHudStats(); } catch (e) {}
+      }
+      function onKey(e) {
+        if (!st || st.ended || !el || el.classList.contains("hidden")) return;
+        const k = e.key;
+        let handled = true;
+        if (k === "ArrowLeft" || k === "a" || k === "A") act("left");
+        else if (k === "ArrowRight" || k === "d" || k === "D") act("right");
+        else if (k === "ArrowUp" || k === "w" || k === "W" || k === " ") act("jump");
+        else if (k === "Escape") close();
+        else handled = false;
+        if (handled) { e.preventDefault(); e.stopPropagation(); }
+      }
+      function act(a) {
+        if (!st || st.ended || st.phase === "count") return;
+        if (a === "left") st.lane = Math.max(0, st.lane - 1);
+        else if (a === "right") st.lane = Math.min(LANES.length - 1, st.lane + 1);
+        else if (a === "jump" && st.y <= 0.01) { st.vy = 10; try { GameAudio.playClick(); } catch (e) {} }
+      }
+      function nextQuestion() {
+        st.qi++;
+        if (st.qi >= st.questions.length) { finish(false); return; }
+        const q = st.questions[st.qi];
+        const z = -Math.max(70, st.speed * 6.2); // ±6 detik untuk membaca
+        spawnGates(q, z);
+        st.gatesPending = true;
+        showQuestion(q);
+      }
+      function showQuestion(q) {
+        const box = el.querySelector("#lkQuestion");
+        box.innerHTML = `<p class="lk-qnum">Soal ${st.qi + 1} dari ${st.questions.length} • ${esc(GameApp.getBuildingDisplayName ? GameApp.getBuildingDisplayName(q.building) : "")}</p>
+          <p class="lk-qtext">${QBUtil.formatInline(q.text)}</p>
+          ${q.arabic ? `<p class="lk-qar" dir="rtl" lang="ar">${esc(q.arabic)}</p>` : ""}
+          <div class="lk-opts">${q.opts.map((o, i) => `<div class="lk-opt"><span class="lk-key" style="background:${GATE_COLORS[i]}">${"ABC"[i]}</span><span>${QBUtil.formatInline(o.text)}${o.arabic ? ` <span class="lk-ar" dir="rtl" lang="ar">${esc(o.arabic)}</span>` : ""}</span></div>`).join("")}</div>`;
+        box.classList.remove("hidden");
+      }
+      function flash(html, cls) {
+        const c = el.querySelector("#lkCenter");
+        c.innerHTML = `<div class="lk-flash ${cls || ""}">${html}</div>`;
+        clearTimeout(flash._t); flash._t = setTimeout(() => { c.innerHTML = ""; }, 1100);
+      }
+      function loseLife(reason) {
+        if (st.invuln > 0) return;
+        st.lives = Math.max(0, st.lives - 1);
+        if (reason === "gate") st.combo = 0; // combo hanya tentang jawaban soal
+        st.invuln = 1.2;
+        try { GameAudio.playWrong(); } catch (e) {}
+        if (st.lives === 0) { st.outOfLives = true; flash("💔 Nyawa habis!", "bad"); setTimeout(() => finish(false), 700); }
+        else flash(reason === "gate" ? `💔 Kurang tepat! (sisa ${st.lives})` : `💥 Menabrak! (sisa ${st.lives})`, "bad");
+        updateHud();
+      }
+      function resolveGates() {
+        const q = st.questions[st.qi];
+        const chosen = q.opts[st.lane];
+        const ok = !!(chosen && chosen.ok);
+        st.answers.push({ q, chosenIdx: chosen ? st.lane : -1, ok });
+        pool.gates.slice().forEach(g => removeObj(pool.gates, g));
+        st.gatesPending = false;
+        el.querySelector("#lkQuestion").classList.add("hidden");
+        if (ok) {
+          st.correct++; st.combo++; st.maxCombo = Math.max(st.maxCombo, st.combo);
+          st.speed = Math.min(24, st.speed + 0.9);
+          try { GameAudio.playCorrect(); } catch (e) {}
+          flash(st.combo >= 3 ? `🔥 COMBO x${st.combo}!` : "✅ Benar! +" + PER_CORRECT, "good");
+          try { DailyQuests.track(playerIdx, "correct", 1); DailyQuests.track(playerIdx, "combo", st.combo); } catch (e) {}
+        } else {
+          const right = q.opts.findIndex(o => o.ok);
+          loseLife("gate");
+          setTimeout(() => { if (st && !st.ended) flash(`Jawaban benar: <b>${"ABC"[right]}</b> — ${QBUtil.formatInline(q.opts[right].text)}`, "info"); }, 900);
+        }
+        updateHud();
+        st.phase = "run"; st.phaseT = 2.6;
+      }
+      function updateHud() {
+        if (!el || !st) return;
+        el.querySelector("#lkHearts").innerHTML = Array.from({ length: st.livesMax }, (_, i) => `<i class="fa-solid fa-heart qb-heart${i < st.lives ? "" : " is-lost"}"></i>`).join("");
+        el.querySelector("#lkScore").textContent = st.correct;
+        el.querySelector("#lkCoins").textContent = st.runCoins;
+        el.querySelector("#lkCombo").innerHTML = st.combo >= 2 ? `<span class="qb-combo${st.combo >= 5 ? " is-hot" : ""}">🔥 x${st.combo}</span>` : "";
+      }
+
+      function loop(now) {
+        if (!st || !scene) return;
+        raf = requestAnimationFrame(loop);
+        const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+        if (!(document.hidden || st.ended)) update(dt, now);
+        r.render(scene, cam);
+      }
+      // Simulasi tanpa menggambar (dipakai pengujian otomatis)
+      function step(sec) { let t = performance.now(); for (let k = 0; k < Math.round(sec * 30) && st && !st.ended; k++) { t += 1000 / 30; update(1 / 30, t); } }
+      function update(dt, now) {
+        if (st.outOfLives) return; // nyawa habis: berhenti, tunggu layar hasil
+        // Hitung mundur
+        if (st.phase === "count") {
+          st.phaseT -= dt;
+          const n = Math.ceil(st.phaseT);
+          el.querySelector("#lkCenter").innerHTML = st.phaseT > 0 ? `<div class="lk-count">${n}</div>` : "";
+          if (st.phaseT <= 0) { st.phase = "run"; st.phaseT = 1.8; el.querySelector("#lkCenter").innerHTML = `<div class="lk-count go">MULAI!</div>`; setTimeout(() => { if (st && st.phase !== "count") el.querySelector("#lkCenter").innerHTML = ""; }, 600); }
+        }
+        const moving = st.phase !== "count";
+        const dz = moving ? st.speed * dt : 0;
+        st.dist += dz;
+        trackTex.offset.y += dz / (200 / 12);
+        // Pemain: geser lajur halus + lompat
+        st.x += (LANES[st.lane] - st.x) * Math.min(1, dt * 14);
+        st.vy -= 26 * dt; st.y = Math.max(0, st.y + st.vy * dt); if (st.y === 0) st.vy = Math.max(0, st.vy);
+        avatar.position.set(st.x, st.y, 0);
+        avatar.rotation.z = (st.x - LANES[st.lane]) * 0.08;
+        AvatarFactory.updateWalkAnimation(avatar, moving, now / 1000 * 1.6, st.y > 0.05);
+        if (st.invuln > 0) { st.invuln -= dt; avatar.visible = Math.floor(st.invuln * 10) % 2 === 0; } else avatar.visible = true;
+        // Hiasan bergulir
+        pool.deco.forEach(g => { g.position.z += dz; if (g.position.z > 12) g.position.z -= 126; });
+        // Fase lari: koin & rintangan, lalu soal berikutnya
+        if (st.phase === "run") {
+          st.phaseT -= dt;
+          st.nextSpawnZ -= dz;
+          if (st.nextSpawnZ <= 0 && st.phaseT > 0.6) {
+            const lane = Math.floor(Math.random() * 3);
+            if (Math.random() < 0.35 && st.qi >= 0) spawnObstacle(lane, -60); else spawnCoins(lane, -60);
+            st.nextSpawnZ = 18;
+          }
+          if (st.phaseT <= 0 && !st.gatesPending) { st.phase = "question"; nextQuestion(); }
+        }
+        // Gerakkan objek & tabrakan
+        pool.coins.slice().forEach(c => {
+          c.position.z += dz; c.rotation.z += dt * 4;
+          if (Math.abs(c.position.z) < 0.9 && laneOf(st.x) === laneOf(c.position.x) && st.y < 2.2) { st.runCoins++; removeObj(pool.coins, c); try { GameAudio.playCoin(); } catch (e) {} updateHud(); }
+          else if (c.position.z > 10) removeObj(pool.coins, c);
+        });
+        pool.obstacles.slice().forEach(o => {
+          o.position.z += dz;
+          if (!o.userData.hit && Math.abs(o.position.z) < 0.6 && laneOf(st.x) === o.userData.lane && st.y < 0.95) { o.userData.hit = true; loseLife("obstacle"); }
+          if (o.position.z > 10) removeObj(pool.obstacles, o);
+        });
+        if (st.gatesPending) {
+          pool.gates.forEach(g => { g.position.z += dz; g.children.forEach(ch => { if (ch.geometry && ch.geometry.type === "PlaneGeometry" && ch.position.y > 4) ch.lookAt(cam.position); }); });
+          if (pool.gates.length && pool.gates[0].position.z >= 0) resolveGates();
+        }
+      }
+
+      // ---------- hasil & hadiah ----------
+      function finish(abandoned) {
+        if (!st || st.ended) return;
+        st.ended = true;
+        const answered = st.answers.length;
+        const total = st.questions.length;
+        const d = StorageManager.getData();
+        const p = d.players[playerIdx] || d.players[0];
+        const today = DailyQuests.dayKey();
+        if (!p.minigame || p.minigame.day !== today) p.minigame = Object.assign({ best: (p.minigame && p.minigame.best) || 0 }, { day: today, earned: 0 });
+        const raw = st.runCoins + st.correct * PER_CORRECT;
+        const coins = Math.max(0, Math.min(raw, DAILY_CAP - p.minigame.earned));
+        p.minigame.earned += coins;
+        const newBest = st.correct > (p.minigame.best || 0);
+        p.minigame.best = Math.max(p.minigame.best || 0, st.correct);
+        p.coins = (Number(p.coins) || 0) + coins;
+        const score = total ? Math.round(st.correct / total * 100) : 0;
+        if (answered > 0) {
+          const id = QBUtil.uid("lari");
+          d.history = Array.isArray(d.history) ? d.history : [];
+          d.history.unshift({
+            id, sessionId: id, playerId: p.id, playerName: p.name, studentName: p.name, playerClass: p.class, studentClass: p.class,
+            gameMode: d.gameMode || "solo", packId: GAME_DATA.activePack ? GAME_DATA.activePack.id : "", subjectName: GAME_DATA.activePack ? GAME_DATA.activePack.subjectName : "",
+            buildingId: "", buildingName: "Arena Lari Kilat", chapter: "Mini-Game", mode: "Mini-Game Lari Kilat",
+            timestamp: new Date().toLocaleString("id-ID"), isoTime: new Date().toISOString(), durationSec: Math.round(st.dist / Math.max(1, st.speed)),
+            score, kkm: 0, status: "MINI-GAME", totalQuestions: total, correctCount: st.correct, wrongCount: answered - st.correct, unansweredCount: total - answered,
+            earnedCoins: coins, earnedXp: 0, maxCombo: st.maxCombo, livesMax: st.livesMax, livesLeft: st.lives, endedByLives: st.outOfLives,
+            snapshots: st.answers.map((a, i) => {
+              const right = a.q.opts.findIndex(o => o.ok);
+              const ch = a.q.opts[a.chosenIdx];
+              return { num: i + 1, questionId: a.q.id, q: a.q.text, arabic: a.q.arabic, studentKey: ch ? "ABC"[a.chosenIdx] : "-", studentText: ch ? ch.text : "-",
+                correctKey: "ABC"[right], correctText: a.q.opts[right].text, isCorrect: a.ok, timedOut: false, exp: a.q.exp };
+            })
+          });
+        }
+        StorageManager.setData(d);
+        try { GameApp.updateHudStats(); } catch (e) {}
+        if (abandoned) return;
+        el.querySelector("#lkQuestion").classList.add("hidden");
+        const capped = raw > coins;
+        try { if (st.correct >= 7) GameAudio.playLevelUp(); } catch (e) {}
+        showPanel(`
+          <div class="lk-trophy">${st.outOfLives ? "💔" : (st.correct >= 8 ? "🏆" : st.correct >= 5 ? "⭐" : "💪")}</div>
+          <h3>${st.outOfLives ? "Nyawa Habis!" : "Garis Finis!"}</h3>
+          <p class="lk-sub">${newBest ? "🎉 Rekor baru! " : ""}Rekor terbaikmu: ${p.minigame.best}/${TOTAL_Q} benar</p>
+          <div class="lk-res">
+            <div><b>${st.correct}/${total}</b><span>Benar</span></div>
+            <div><b>🔥 x${st.maxCombo}</b><span>Combo</span></div>
+            <div><b>${st.runCoins}</b><span>Koin Jalan</span></div>
+            <div><b class="lk-gold">+${coins}</b><span>Koin Didapat</span></div>
+          </div>
+          <p class="lk-note">${capped ? `Batas hadiah mini-game hari ini (${DAILY_CAP} koin) sudah tercapai. Tetap bisa bermain untuk latihan!` : `Koin = koin di jalan + ${PER_CORRECT} per jawaban benar (maks. ${DAILY_CAP} koin per hari).`}</p>
+          <div class="lk-actions">
+            <button type="button" class="btn-3d btn-3d-gold" onclick="LariKilat.restart()"><i class="fa-solid fa-rotate-right"></i> Main Lagi</button>
+            <button type="button" class="btn-3d btn-3d-navy" onclick="LariKilat.close()"><i class="fa-solid fa-city"></i> Kembali ke Kota</button>
+          </div>`);
+      }
+      function showPanel(html) { const pn = el.querySelector("#lkPanel"); pn.innerHTML = `<div class="lk-card">${html}</div>`; pn.classList.remove("hidden"); }
+      function hidePanel() { el.querySelector("#lkPanel").classList.add("hidden"); }
+      function restart() { open(playerIdx); }
+      function isOpen() { return !!(el && !el.classList.contains("hidden")); }
+      return { open, close, restart, isOpen, _state: () => st, _act: act, _step: step };
+    })();
+    if (typeof window !== "undefined") window.LariKilat = LariKilat;
 
     /* =======================================================================
        MODULE 20: PLATFORM BOOT — urutan aman saat aplikasi dibuka
@@ -26033,6 +26595,10 @@ module.exports = QRCode;
         // alun-alun & masjid
         let c = toScr(0, 0); ctx.fillStyle = mm.plaza; ctx.beginPath(); ctx.arc(c[0], c[1], 11 * k, 0, Math.PI * 2); ctx.fill();
         c = toScr(0, -105); ctx.fillStyle = mm.landmark; ctx.beginPath(); ctx.arc(c[0], c[1], 9 * k, 0, Math.PI * 2); ctx.fill();
+        // Arena Lari Kilat
+        c = toScr(18, 47); ctx.fillStyle = "#F97316"; ctx.strokeStyle = "#101D38"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(c[0], c[1], Math.max(6, 3.2 * k), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#fff"; ctx.font = `900 ${Math.max(10, 4 * k)}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("⚡", c[0], c[1] + 1);
         // gedung + pintu
         const passed = CitizenManager.passedSet(activeIdx());
         ContentManager.listBuildings().filter(b => ContentManager.isBuildingActive(b)).forEach((b, i) => {
@@ -26380,6 +26946,7 @@ module.exports = QRCode;
       <div class="qb-pause-grid">
         <button type="button" class="qb-pause-btn" data-solo-only onclick="PauseMenu.action('quest')"><i class="fa-solid fa-scroll"></i><span>Misi</span></button>
         <button type="button" class="qb-pause-btn" data-solo-only onclick="PauseMenu.action('wardrobe')"><i class="fa-solid fa-shirt"></i><span>Lemari Gaya</span></button>
+        <button type="button" class="qb-pause-btn" onclick="PauseMenu.action('minigame')"><i class="fa-solid fa-bolt"></i><span>Mini-Game Lari Kilat</span></button>
         <button type="button" class="qb-pause-btn" onclick="PauseMenu.action('map')"><i class="fa-solid fa-map-location-dot"></i><span>Peta Kota</span></button>
         <button type="button" class="qb-pause-btn" data-solo-only onclick="PauseMenu.action('ornament')"><i class="fa-solid fa-store"></i><span>Ornamen</span></button>
         <button type="button" class="qb-pause-btn" data-coop-only onclick="PauseMenu.action('team')"><i class="fa-solid fa-users"></i><span>Status Tim</span></button>
