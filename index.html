@@ -975,9 +975,9 @@
     .lk-res span { font-size: 10px; color: #D9BE96; font-weight: 700; }
     .lk-gold { color: #F5C542; }
     .lk-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
-    .lk-actions button { padding: .65rem 1.1rem; border-radius: 12px; font-weight: 800; font-size: 13px; }
+    .lk-actions button { display: inline-flex; align-items: center; gap: 6px; padding: .65rem 1.1rem; border-radius: 12px; font-weight: 800; font-size: 13px; }
     @media (max-width: 640px) { .lk-opts { grid-template-columns: 1fr; } .lk-qtext { font-size: 14px; } .lk-btn { width: 60px; height: 60px; } .lk-res { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-height: 500px) and (orientation: landscape) { .lk-question { top: 8px; width: min(620px, calc(100% - 220px)); padding: 6px 10px; } .lk-qtext { font-size: 13px; margin-bottom: 4px; } .lk-opt { font-size: 12px; padding: 4px 6px; } .lk-top { right: auto; flex-direction: column; align-items: flex-start; } .lk-exit { position: fixed; top: 8px; right: 10px; } .lk-pad { justify-content: space-between; padding: 0 16px; } }
+    @media (max-height: 500px) and (orientation: landscape) { .lk-question { top: 8px; left: 132px; right: 62px; width: auto; transform: none; padding: 6px 10px; } .lk-qtext { font-size: 13px; margin-bottom: 4px; } .lk-opt { font-size: 12px; padding: 4px 6px; } .lk-top { right: auto; flex-direction: column; align-items: flex-start; } .lk-stats { flex-direction: column; align-items: flex-start; gap: 5px; } .lk-exit { position: fixed; top: 8px; right: 10px; } .lk-pad { justify-content: space-between; padding: 0 16px; } }
 </style>
 </head>
 <body class="relative min-h-screen bg-[#0b1324] text-[#EDE3D0] overflow-x-hidden">
@@ -13256,6 +13256,14 @@ ${errMsg}`);
         getPlayerPosition() {
           return { x: playerPos.x, y: playerPos.y, z: playerPos.z };
         },
+        teleportPlayer(idx, x, z) {
+          const p = playersRuntime[idx || 0];
+          if (!p) return false;
+          p.position.set(x, 0, z);
+          if (p.mesh) p.mesh.position.copy(p.position);
+          if (!idx) playerPos.copy(p.position);
+          return true;
+        },
         getPlayerRotationY() {
           return playerMesh ? playerMesh.rotation.y : 0;
         },
@@ -24487,7 +24495,7 @@ module.exports = QRCode;
         const av = AVATARS_DATA.find(a => a.id === p.avatarId) || AVATARS_DATA[0];
         avatar = AvatarFactory.createAvatarMesh({ gender: p.gender || av.gender, skinColor: p.skinColor || av.skinColor, eyeColor: av.eyeColor, equipped: p.equipped || av.defaultOutfit });
         avatar.rotation.y = Math.PI;
-        avatar.scale.setScalar(0.62);
+        avatar.scale.setScalar(0.5);
         scene.add(avatar);
         resize();
       }
@@ -24501,7 +24509,8 @@ module.exports = QRCode;
           cam.aspect = w / h;
           // Layar tegak: kamera mundur agar ketiga lajur terlihat
           cam.position.z = w < h ? 12.5 : 8.6;
-          cam.position.y = w < h ? 6.6 : 5.4;
+          cam.position.y = w < h ? 6.8 : 5.8;
+          cam.lookAt(0, 1.2, -14);
           cam.updateProjectionMatrix();
         }
       }
@@ -24661,7 +24670,7 @@ module.exports = QRCode;
       function loseLife(reason) {
         if (st.invuln > 0) return;
         st.lives = Math.max(0, st.lives - 1);
-        st.combo = 0;
+        if (reason === "gate") st.combo = 0; // combo hanya tentang jawaban soal
         st.invuln = 1.2;
         try { GameAudio.playWrong(); } catch (e) {}
         if (st.lives === 0) { st.outOfLives = true; flash("💔 Nyawa habis!", "bad"); setTimeout(() => finish(false), 700); }
@@ -24708,6 +24717,7 @@ module.exports = QRCode;
       // Simulasi tanpa menggambar (dipakai pengujian otomatis)
       function step(sec) { let t = performance.now(); for (let k = 0; k < Math.round(sec * 30) && st && !st.ended; k++) { t += 1000 / 30; update(1 / 30, t); } }
       function update(dt, now) {
+        if (st.outOfLives) return; // nyawa habis: berhenti, tunggu layar hasil
         // Hitung mundur
         if (st.phase === "count") {
           st.phaseT -= dt;
@@ -24734,7 +24744,7 @@ module.exports = QRCode;
           st.nextSpawnZ -= dz;
           if (st.nextSpawnZ <= 0 && st.phaseT > 0.6) {
             const lane = Math.floor(Math.random() * 3);
-            if (Math.random() < 0.45 && st.qi >= 0) spawnObstacle(lane, -60); else spawnCoins(lane, -60);
+            if (Math.random() < 0.35 && st.qi >= 0) spawnObstacle(lane, -60); else spawnCoins(lane, -60);
             st.nextSpawnZ = 18;
           }
           if (st.phaseT <= 0 && !st.gatesPending) { st.phase = "question"; nextQuestion(); }
@@ -26585,6 +26595,10 @@ module.exports = QRCode;
         // alun-alun & masjid
         let c = toScr(0, 0); ctx.fillStyle = mm.plaza; ctx.beginPath(); ctx.arc(c[0], c[1], 11 * k, 0, Math.PI * 2); ctx.fill();
         c = toScr(0, -105); ctx.fillStyle = mm.landmark; ctx.beginPath(); ctx.arc(c[0], c[1], 9 * k, 0, Math.PI * 2); ctx.fill();
+        // Arena Lari Kilat
+        c = toScr(18, 47); ctx.fillStyle = "#F97316"; ctx.strokeStyle = "#101D38"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(c[0], c[1], Math.max(6, 3.2 * k), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#fff"; ctx.font = `900 ${Math.max(10, 4 * k)}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("⚡", c[0], c[1] + 1);
         // gedung + pintu
         const passed = CitizenManager.passedSet(activeIdx());
         ContentManager.listBuildings().filter(b => ContentManager.isBuildingActive(b)).forEach((b, i) => {
