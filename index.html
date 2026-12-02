@@ -3401,7 +3401,7 @@
             <span class="text-[10px] text-[#D9BE96] w-16">Volume</span>
             <input id="cfgMusicVolume" type="range" min="0" max="1" step="0.05" value="0.45" oninput="BgMusic.setVolume(this.value)" class="flex-1 accent-[#D5A94F]">
           </div>
-          <p class="text-[10px] text-[#D9BE96]/80 mt-1">Musik otomatis dikecilkan saat membaca materi dan mengerjakan soal. Saat main Lari Kilat, diputar lagu Arena yang lebih cepat. Lagu sendiri tersimpan di perangkat ini (maks. 20 MB); gunakan lagu bebas lisensi, misalnya dari Pixabay Music atau YouTube Audio Library.</p>
+          <p class="text-[10px] text-[#D9BE96]/80 mt-1">Musik otomatis dikecilkan saat membaca materi dan mengerjakan soal. Pilihan musik diingat terpisah untuk tiap kota (awal: Kota Qurani = Nasyid Ceria, Kota Sekolah = Ceria Energik). Saat main Lari Kilat, diputar lagu Arena yang lebih cepat. Lagu sendiri tersimpan di perangkat ini (maks. 20 MB); gunakan lagu bebas lisensi, misalnya dari Pixabay Music atau YouTube Audio Library.</p>
         </div>
 
         <div>
@@ -26256,6 +26256,7 @@ module.exports = QRCode;
       // Arena Lari Kilat: lagu petualangan versi cepat & lebih tinggi
       SONGS.arena = Object.assign({}, SONGS.petualangan, { bpm: 150, key: 7, lead: "chip", loopFrom: 0, order: ["chorus", "verse", "chorus2", "bridge", "chorus", "chorus2"] });
       const SONG_IDS = Object.keys(SONGS);
+      const WORLD_MUSIC = { qurani: "nasyid", sekolah: "ceria" };
 
       let song = null, songStep = 0, fx = null;
       function ensureFx() {
@@ -26666,8 +26667,27 @@ module.exports = QRCode;
         window.addEventListener("keydown", go, true);
       }
       function init() {
-        // Pembaruan: pemain yang masih memakai musik lama otomatis mendapat lagu baru yang lebih energik (sekali saja)
-        try { if (!QBPrefs.get("musicV2")) { if (QBPrefs.get("music") === "melodi") QBPrefs.set("music", "ceria"); QBPrefs.set("musicV2", true); } } catch (e) {}
+        // Musik per kota: Kota Qurani → Nasyid Ceria, Kota Sekolah → Ceria Energik.
+        // Murid tetap bebas mengganti; pilihannya diingat terpisah untuk tiap kota.
+        try {
+          const world = (QBWorld.currentId && QBWorld.currentId()) || (QBWorld.isSekolah() ? "sekolah" : "qurani");
+          let byW = QBPrefs.get("musicByWorld");
+          if (!byW || typeof byW !== "object") {
+            byW = {};
+            // Pilihan khusus lama (selain lagu bawaan) tetap dihormati di kedua kota
+            const cur = QBPrefs.get("music");
+            if (cur && !["melodi", "ceria"].includes(cur)) { byW.qurani = cur; byW.sekolah = cur; }
+            QBPrefs.set("musicByWorld", byW);
+          }
+          const want = byW[world] || WORLD_MUSIC[world] || "ceria";
+          if (QBPrefs.get("music") !== want) QBPrefs.set("music", want);
+          QBPrefs.onChange((k, v) => {
+            if (k !== "music") return;
+            const m = Object.assign({}, QBPrefs.get("musicByWorld") || {});
+            if (m[world] === v) return;
+            m[world] = v; QBPrefs.set("musicByWorld", m);
+          });
+        } catch (e) { console.warn("musik per kota", e); }
         try { GameAudio.setVolume(QBPrefs.get("sfxVol")); } catch (e) {}
         unlockOnGesture();
         watchFocus();
