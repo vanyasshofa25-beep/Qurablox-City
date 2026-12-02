@@ -978,6 +978,57 @@
     .lk-actions button { display: inline-flex; align-items: center; gap: 6px; padding: .65rem 1.1rem; border-radius: 12px; font-weight: 800; font-size: 13px; }
     @media (max-width: 640px) { .lk-opts { grid-template-columns: 1fr; } .lk-qtext { font-size: 14px; } .lk-btn { width: 60px; height: 60px; } .lk-res { grid-template-columns: repeat(2, 1fr); } }
     @media (max-height: 500px) and (orientation: landscape) { .lk-question { top: 8px; left: 132px; right: 62px; width: auto; transform: none; padding: 6px 10px; } .lk-qtext { font-size: 13px; margin-bottom: 4px; } .lk-opt { font-size: 12px; padding: 4px 6px; } .lk-top { right: auto; flex-direction: column; align-items: flex-start; } .lk-stats { flex-direction: column; align-items: flex-start; gap: 5px; } .lk-exit { position: fixed; top: 8px; right: 10px; } .lk-pad { justify-content: space-between; padding: 0 16px; } }
+    /* ===== Panduan Langkah Awal (QBCoach) ===== */
+    .qb-coach { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(470px, calc(100vw - 24px)); z-index: 30;
+      display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 18px; color: #EDE3D0;
+      background: linear-gradient(160deg, rgba(27,45,85,.97), rgba(16,29,56,.97)); border: 2px solid #D5A94F;
+      box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 4px rgba(213,169,79,.15); pointer-events: auto; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .qb-coach.pop { animation: qbCoachPop .38s cubic-bezier(.2,1.5,.4,1); }
+    @keyframes qbCoachPop { from { opacity: 0; transform: translateX(-50%) translateY(14px) scale(.96); } to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } }
+    .qb-coach-ic { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      background: #F5C542; color: #101D38; font-size: 20px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); animation: qbCoachBob 1.6s ease-in-out infinite; }
+    @keyframes qbCoachBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .qb-coach-body { flex: 1 1 auto; min-width: 0; }
+    .qb-coach-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .qb-coach-tag { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #6ee7b7; }
+    .qb-coach-dots { display: inline-flex; gap: 4px; }
+    .qb-coach-dots i { width: 18px; height: 5px; border-radius: 4px; background: rgba(237,227,208,.22); }
+    .qb-coach-dots i.done { background: #34d399; } .qb-coach-dots i.now { background: #F5C542; }
+    .qb-coach-title { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 17px; color: #fff; margin: 2px 0 2px; }
+    .qb-coach-text { font-size: 13px; line-height: 1.45; color: #EDE3D0; }
+    .qb-coach-text b { color: #F5C542; }
+    .qb-coach-act { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    .qb-coach-act button { font-size: 12px; font-weight: 800; border-radius: 12px; padding: 6px 12px; display: inline-flex; align-items: center; gap: 6px; }
+    .qb-coach-act .ghost { background: rgba(32,56,88,.9); color: #D9BE96; border: 1px solid rgba(213,169,79,.4); }
+    .qb-coach-act .go { background: #F5C542; color: #101D38; box-shadow: 0 3px 0 #b8860b; }
+    @media (pointer: coarse) and (orientation: portrait) { .qb-coach { bottom: 168px; } }
+    @media (max-height: 500px) and (orientation: landscape) {
+      .qb-coach { left: 150px; right: 150px; width: auto; bottom: 8px; transform: none; padding: 8px 10px; gap: 8px; }
+      .qb-coach.pop { animation: none; }
+      .qb-coach-ic { width: 34px; height: 34px; font-size: 16px; border-radius: 10px; }
+      .qb-coach-title { font-size: 14px; } .qb-coach-text { font-size: 11.5px; line-height: 1.35; }
+      .qb-coach-act { margin-top: 4px; } .qb-coach-act button { padding: 4px 10px; font-size: 11px; }
+    }
+    .qb-coach-target { animation: qbCoachTarget 1.1s ease-in-out infinite !important; border-radius: 999px; }
+    #qbGuide.qb-coach-target, #hudInteractionPrompt.qb-coach-target { border-radius: 16px; }
+    @keyframes qbCoachTarget { 0% { box-shadow: 0 0 0 0 rgba(245,197,66,.85); } 100% { box-shadow: 0 0 0 14px rgba(245,197,66,0); } }
+    /* ===== Bantuan Pasang Aplikasi (PWA) ===== */
+    .qb-pwa-card { position: relative; width: 100%; max-width: 420px; border-radius: 24px; padding: 20px; color: #EDE3D0;
+      background: linear-gradient(160deg, #1B2D55, #101D38); border: 2px solid rgba(213,169,79,.6); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .qb-pwa-x { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 999px; background: #203858; color: #D9BE96; }
+    .qb-pwa-top { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; padding-right: 30px; }
+    .qb-pwa-top img { border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+    .qb-pwa-top h3 { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 19px; color: #fff; }
+    .qb-pwa-top p { font-size: 12px; color: #D9BE96; }
+    .qb-pwa-go { width: 100%; padding: 12px; border-radius: 16px; background: #F5C542; color: #101D38; font-weight: 800; font-size: 15px; box-shadow: 0 4px 0 #b8860b; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .qb-pwa-steps { list-style: decimal; padding-left: 22px; display: grid; gap: 6px; font-size: 13px; }
+    .qb-pwa-steps b { color: #F5C542; }
+    .qb-pwa-ok, .qb-pwa-st { display: flex; gap: 10px; align-items: flex-start; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; margin-top: 12px; }
+    .qb-pwa-ok, .qb-pwa-st.ok { background: rgba(36,123,105,.25); border: 1px solid rgba(52,211,153,.5); color: #a7f3d0; }
+    .qb-pwa-st.wait { background: rgba(32,56,88,.7); border: 1px solid rgba(213,169,79,.35); }
+    .qb-pwa-st.warn { background: rgba(180,83,9,.2); border: 1px solid rgba(251,191,36,.45); color: #fde68a; }
+    .qb-pwa-st i, .qb-pwa-ok i { margin-top: 2px; }
+    .qb-pwa-note { font-size: 11px; color: #9fb0c8; margin-top: 10px; line-height: 1.45; }
 </style>
 </head>
 <body class="relative min-h-screen bg-[#0b1324] text-[#EDE3D0] overflow-x-hidden">
@@ -1038,7 +1089,7 @@
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <!-- Button Teacher PIN -->
           <button type="button" data-net-status onclick="OnlineUI.openSyncModal()" class="qb-net-pill hidden xl:inline-flex" aria-label="Status koneksi dan sinkronisasi"></button>
-          <button type="button" data-pwa-install onclick="PwaManager.promptInstall()" class="hidden px-3 py-2 rounded-xl bg-[#247B69]/30 text-[#6ee7b7] border border-[#247B69]/60 text-xs font-bold" title="Pasang Tuntasia City sebagai aplikasi"><i class="fa-solid fa-download"></i><span class="hidden sm:inline"> Pasang</span></button>
+          <button type="button" data-pwa-install onclick="PwaManager.openHelp()" class="px-3 py-2 rounded-xl bg-[#247B69]/30 text-[#6ee7b7] border border-[#247B69]/60 text-xs font-bold" title="Pasang Tuntasia City sebagai aplikasi"><i class="fa-solid fa-download"></i><span class="hidden sm:inline"> Pasang</span></button>
           <button onclick="GameApp.openTeacherPinPrompt()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-[#203858] hover:bg-[#2c4c78] text-[#D5A94F] border border-[#D5A94F]/40 text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm" title="Buka Panel Guru & Asesmen" aria-label="Panel Guru">
             <i class="fa-solid fa-lock text-[#D5A94F]"></i>
             <span class="hidden sm:inline">Panel Guru</span>
@@ -8726,7 +8777,7 @@ ${errMsg}`);
       const perfGov = { t0: 0, frames: 0, low: 0, high: 0 };
       let sceneCovered = false, coverTick = 0;
       const COVER_IDS = ["modalBuildingSession", "modalWardrobe", "modalQuestBoard", "modalCityMap", "modalOrnamentShop", "modalSettings",
-        "modalPauseMenu", "modalTeacherDashboard", "modalTeacherPin", "modalMyHistory", "modalTeacherGuidance", "modalSwitchPlayer", "modalSyncQueue", "modalLariKilat"];
+        "modalPauseMenu", "modalTeacherDashboard", "modalTeacherPin", "modalMyHistory", "modalTeacherGuidance", "modalSwitchPlayer", "modalSyncQueue", "modalLariKilat", "modalPwaInstall"];
       function applyPixelRatio(target) {
         if (!renderer) return;
         if (Number.isFinite(target) && target > 0) basePixelRatio = target;
@@ -12028,7 +12079,7 @@ ${errMsg}`);
           "modalSettings", "modalTeacherGuidance", "modalAuditDetail",
           "modalSwitchPlayer", "modalMultiTouchTest", "modalStartupDiagnostics", "modalQbPreview",
           "modalGrandFinale", "modalFinaleProgress", "modalOnlineJoin", "modalSyncQueue", "modalVerify",
-          "modalPauseMenu", "modalReplayConfirm", "modalMyHistory", "modalLariKilat"
+          "modalPauseMenu", "modalReplayConfirm", "modalMyHistory", "modalLariKilat", "modalPwaInstall"
         ];
         for (let i = 0; i < openModals.length; i++) {
           const el = document.getElementById(openModals[i]);
@@ -22295,7 +22346,9 @@ module.exports = QRCode;
       let installEvent = null;
       const info = { supported: false, registered: false, reason: "", controller: false };
       function init() {
+        try { performance.setResourceTimingBufferSize && performance.setResourceTimingBufferSize(1000); } catch (e) {}
         info.supported = typeof navigator !== "undefined" && "serviceWorker" in navigator;
+        if (isStandalone()) document.querySelectorAll("[data-pwa-install]").forEach(b => b.classList.add("hidden"));
         if (!info.supported) { info.reason = "Browser tidak mendukung Service Worker."; return; }
         if (!/^https:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
           info.reason = location.protocol === "file:" ? "Dibuka sebagai file (file://) — PWA/Service Worker hanya aktif di https:// atau localhost." : "Service Worker butuh HTTPS.";
@@ -22304,8 +22357,77 @@ module.exports = QRCode;
         window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; document.querySelectorAll("[data-pwa-install]").forEach(b => b.classList.remove("hidden")); });
         navigator.serviceWorker.register("service-worker.js").then(reg => {
           registration = reg; info.registered = true; info.controller = !!navigator.serviceWorker.controller;
+          // Simpan juga ikon & huruf yang sudah dimuat sebelum Service Worker aktif (agar offline tetap lengkap)
+          setTimeout(warm, 2500); setTimeout(warm, 12000);
         }).catch(err => { info.reason = "Pendaftaran Service Worker gagal: " + err.message; });
+        navigator.serviceWorker.addEventListener("message", (e) => {
+          const d = e.data || {};
+          if (d.type !== "warmed") return;
+          offlineReady().then(ok => {
+            info.offlineReady = ok;
+            renderHelp();
+            try {
+              if (ok && !QBPrefs.get("offlineNotified")) {
+                QBPrefs.set("offlineNotified", true);
+                PlatformBoot.systemToast("<b>Tuntasia City sudah tersimpan di perangkat ini.</b> Sekarang game bisa dibuka walau tanpa internet. Pasang sebagai aplikasi lewat menu <b>Pasang Aplikasi</b>.", 9000);
+              }
+            } catch (err) {}
+          });
+        });
       }
+      const CDN_RE = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.tailwindcss\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
+      function warm() {
+        try {
+          const urls = Array.from(new Set(performance.getEntriesByType("resource").map(e => e.name).filter(u => CDN_RE.test(u))));
+          navigator.serviceWorker.ready.then(reg => { if (reg.active) reg.active.postMessage({ type: "warm", urls }); });
+        } catch (e) {}
+      }
+      function isStandalone() {
+        try { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; } catch (e) { return false; }
+      }
+      function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+      async function offlineReady() {
+        if (typeof caches === "undefined") return false;
+        try {
+          const lib = await caches.match("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", { ignoreVary: true });
+          const page = await caches.match("./index.html") || await caches.match("./");
+          return !!(lib && page);
+        } catch (e) { return false; }
+      }
+      function buildHelp() {
+        if (document.getElementById("modalPwaInstall")) return;
+        const m = document.createElement("div");
+        m.id = "modalPwaInstall";
+        m.className = "fixed inset-0 z-[75] bg-[#0b1324]/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto hidden";
+        m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "pwaTitle");
+        m.innerHTML = `<div class="qb-pwa-card"><button type="button" class="qb-pwa-x" onclick="PwaManager.closeHelp()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+          <div class="qb-pwa-top"><img src="icons/icon-192.png" alt="" width="56" height="56"><div><h3 id="pwaTitle">Pasang Tuntasia City</h3><p>Main seperti aplikasi, langsung dari layar utama.</p></div></div>
+          <div id="pwaBody"></div></div>`;
+        m.addEventListener("click", (e) => { if (e.target === m) closeHelp(); });
+        document.body.appendChild(m);
+      }
+      async function renderHelp() {
+        const body = document.getElementById("pwaBody");
+        if (!body) return;
+        const ready = info.registered ? await offlineReady() : false;
+        let how = "";
+        if (isStandalone()) how = `<div class="qb-pwa-ok"><i class="fa-solid fa-circle-check"></i> Tuntasia City sudah terpasang dan sedang dibuka sebagai aplikasi.</div>`;
+        else if (installEvent) how = `<button type="button" class="qb-pwa-go" onclick="PwaManager.installNow()"><i class="fa-solid fa-download"></i> Pasang Sekarang</button>`;
+        else if (isIOS()) how = `<ol class="qb-pwa-steps"><li>Buka game ini di <b>Safari</b>.</li><li>Ketuk tombol <b>Bagikan</b> <i class="fa-solid fa-arrow-up-from-bracket"></i> di bawah layar.</li><li>Pilih <b>Tambahkan ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.</li></ol>`;
+        else how = `<ol class="qb-pwa-steps"><li>Buka menu browser <b><i class="fa-solid fa-ellipsis-vertical"></i></b> (pojok kanan atas).</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li><li>Ikon Tuntasia City akan muncul di layar utama.</li></ol>`;
+        let off;
+        if (!info.supported || info.reason) off = `<div class="qb-pwa-st warn"><i class="fa-solid fa-triangle-exclamation"></i><span>Mode tanpa internet belum aktif. ${QBUtil.escapeHtml(info.reason || "Browser ini belum mendukung.")}</span></div>`;
+        else if (ready) off = `<div class="qb-pwa-st ok"><i class="fa-solid fa-wifi"></i><span><b>Siap dimainkan tanpa internet.</b> Game sudah tersimpan di perangkat ini.</span></div>`;
+        else off = `<div class="qb-pwa-st wait"><i class="fa-solid fa-spinner fa-spin"></i><span>Sedang menyimpan game ke perangkat. Biarkan terbuka sebentar saat online.</span></div>`;
+        body.innerHTML = `${how}${off}<p class="qb-pwa-note">Buka game sekali saat ada internet supaya semua tersimpan. Setelah itu game bisa dibuka tanpa internet. Koin, nilai, dan progres tetap tersimpan di perangkat ini.</p>`;
+      }
+      function openHelp() {
+        buildHelp();
+        document.getElementById("modalPwaInstall").classList.remove("hidden");
+        renderHelp();
+      }
+      function closeHelp() { const m = document.getElementById("modalPwaInstall"); if (m) m.classList.add("hidden"); }
+      async function installNow() { const ok = await promptInstall(); if (ok) closeHelp(); else renderHelp(); }
       async function promptInstall() {
         if (!installEvent) return false;
         installEvent.prompt();
@@ -22322,7 +22444,7 @@ module.exports = QRCode;
           return { caches: names, entries: count };
         } catch (e) { return null; }
       }
-      return { init, promptInstall, cacheReport, info, getRegistration: () => registration };
+      return { init, promptInstall, cacheReport, info, getRegistration: () => registration, openHelp, closeHelp, installNow, offlineReady, isStandalone, warm };
     })();
 
     /* =======================================================================
@@ -24832,6 +24954,168 @@ module.exports = QRCode;
     if (typeof window !== "undefined") window.LariKilat = LariKilat;
 
     /* =======================================================================
+       MODULE 33: PANDUAN LANGKAH AWAL (QBCoach) — kartu pemandu di kota untuk
+       pemain baru: bergerak → cari gedung → masuk → belajar & jawab → selesai.
+       Tampil sekali per perangkat (bisa diulang dari Menu Jeda). Mode solo saja.
+       ======================================================================= */
+    const QBCoach = (() => {
+      const esc = (v) => QBUtil.escapeHtml(v);
+      const PREF = "coachDone";
+      let step = -1, startPos = null, entered = false, answered = false, timer = null, forced = false, lastHtmlKey = "";
+      const isTouch = () => { try { return (window.matchMedia && matchMedia("(pointer: coarse)").matches) || navigator.maxTouchPoints > 0; } catch (e) { return false; } };
+      function firstBuilding() {
+        try { const t = QBNavigator.current(); if (t && t.kind === "building" && t.name) return t.name; } catch (e) {}
+        try { const b = ContentManager.listBuildings()[0]; return b ? GameApp.getBuildingDisplayName(b) : "gedung terdekat"; } catch (e) { return "gedung terdekat"; }
+      }
+      function steps() {
+        const t = isTouch();
+        return [
+          { icon: "fa-person-walking", title: "Ayo bergerak!", text: t ? "Geser <b>joystick</b> di kiri bawah untuk berjalan. Geser layar untuk memutar kamera." : "Tekan <b>W A S D</b> atau <b>tombol panah</b> untuk berjalan. Seret mouse untuk memutar kamera." },
+          { icon: "fa-location-arrow", title: "Cari gedung belajar", text: `Ikuti <b>panah emas</b> menuju <b>${esc(firstBuilding())}</b>. Arahnya juga terlihat di minimap.` },
+          { icon: "fa-hand-pointer", title: "Masuk ke gedung", text: t ? "Kamu sudah di depan pintu. Ketuk tombol <b>AKSI</b>." : "Kamu sudah di depan pintu. Tekan <b>E</b> atau <b>Enter</b>." },
+          { icon: "fa-book-open-reader", title: "Belajar lalu jawab", text: "Di dalam gedung, baca <b>Materi</b> lalu kerjakan <b>Kuis</b>. Jawaban benar memberi koin dan XP. Benar berturut-turut menambah <b>combo</b>." },
+          { icon: "fa-star", title: "Hebat, kamu siap!", text: "Kumpulkan koin untuk <b>Lemari Gaya</b>, selesaikan <b>Misi Harian</b>, dan coba <b>⚡ Arena Lari Kilat</b>. Semuanya ada di tombol <b>Menu</b>.", final: true }
+        ];
+      }
+      function build() {
+        if (document.getElementById("qbCoach")) return;
+        const d = document.createElement("div");
+        d.id = "qbCoach"; d.className = "qb-coach hidden";
+        d.setAttribute("role", "status"); d.setAttribute("aria-live", "polite");
+        document.body.appendChild(d);
+      }
+      function hudOn() {
+        const hud = document.getElementById("gameHudContainer");
+        if (!hud || hud.classList.contains("hidden")) return false;
+        try { if (StorageManager.peekData().gameMode === "coop") return false; } catch (e) { return false; }
+        return true;
+      }
+      function coverOpen() {
+        const els = document.querySelectorAll('[id^="modal"]:not(.hidden)');
+        for (const el of els) { const cs = getComputedStyle(el); if (cs.display !== "none" && cs.visibility !== "hidden") return el.id; }
+        const intro = document.getElementById("qbIntro");
+        if (intro && !intro.classList.contains("hidden")) return "qbIntro";
+        return null;
+      }
+      function pos() { try { const p = World3D.getPlayersRuntime()[0]; return p ? p.position : null; } catch (e) { return null; } }
+      function nearBuilding(p) {
+        if (!p) return false;
+        try {
+          for (const b of ContentManager.listBuildings()) {
+            const x = b.doorX !== undefined ? b.doorX : b.posX, z = b.doorZ !== undefined ? b.doorZ : (b.posZ + 10.5);
+            if (Math.hypot(p.x - x, p.z - z) < 4.2) return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+      function render() {
+        const el = document.getElementById("qbCoach"); if (!el) return;
+        const list = steps(), s = list[step]; if (!s) return;
+        const key = step + "|" + s.text;
+        if (key === lastHtmlKey) return;
+        lastHtmlKey = key;
+        const dots = list.slice(0, 4).map((_, i) => `<i class="${i < step ? "done" : i === step ? "now" : ""}"></i>`).join("");
+        const canRead = (() => { try { return QBRead.supported(); } catch (e) { return false; } })();
+        el.innerHTML = `
+          <div class="qb-coach-ic"><i class="fa-solid ${s.icon}"></i></div>
+          <div class="qb-coach-body">
+            <div class="qb-coach-head"><span class="qb-coach-tag">${s.final ? "Panduan selesai" : `Langkah ${step + 1} dari 4`}</span><span class="qb-coach-dots">${dots}</span></div>
+            <p class="qb-coach-title">${s.title}</p>
+            <p class="qb-coach-text">${s.text}</p>
+            <div class="qb-coach-act">
+              ${canRead ? `<button type="button" class="ghost" onclick="QBCoach.read()" aria-label="Bacakan panduan"><i class="fa-solid fa-volume-high"></i></button>` : ""}
+              ${s.final ? `<button type="button" class="go" onclick="QBCoach.finish()"><i class="fa-solid fa-check"></i> Siap bermain!</button>` : `<button type="button" class="ghost" onclick="QBCoach.skip()">Lewati panduan</button>`}
+            </div>
+          </div>`;
+        el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+      }
+      function setStep(n) {
+        if (n === step) return;
+        if (step >= 0 && n > step) { try { GameAudio.playClick(); } catch (e) {} }
+        step = n; lastHtmlKey = ""; render();
+      }
+      function show(on) {
+        const el = document.getElementById("qbCoach"); if (el) el.classList.toggle("hidden", !on);
+        if (!on) mark(null);
+      }
+      // Sorot tombol/penunjuk yang sedang dibahas
+      let marked = null;
+      function mark(sel) {
+        const t = sel ? document.querySelector(sel) : null;
+        if (t === marked) return;
+        if (marked) marked.classList.remove("qb-coach-target");
+        marked = t;
+        if (t) t.classList.add("qb-coach-target");
+      }
+      // Kartu naik bila tulisan "tekan AKSI" sedang tampil, supaya tidak menutupinya
+      function place() {
+        const el = document.getElementById("qbCoach"); if (!el) return;
+        const pr = document.getElementById("hudInteractionPrompt");
+        if (pr && !pr.classList.contains("hidden") && pr.offsetParent !== null) {
+          const r = pr.getBoundingClientRect();
+          if (r.height > 0 && r.top > window.innerHeight * 0.4) { el.style.bottom = Math.round(window.innerHeight - r.top + 8) + "px"; return; }
+        }
+        el.style.bottom = "";
+      }
+      function shouldStart() {
+        if (forced) return true;
+        try { if (QBPrefs.get(PREF)) return false; if (QBPrefs.get("intro") === "off") return false; } catch (e) { return false; }
+        // Pemain lama (sudah punya XP/koin) tidak perlu dipandu lagi
+        try { const d = StorageManager.peekData(); const p = d.players[d.activePlayerIndex || 0]; if (p && ((p.xp || 0) > 0 || (p.coins || 0) > 0)) { QBPrefs.set(PREF, true); return false; } } catch (e) {}
+        return true;
+      }
+      function tick() {
+        if (!hudOn()) { show(false); if (step >= 0 && !forced) { step = -1; lastHtmlKey = ""; } return; }
+        if (step < 0) {
+          if (!shouldStart()) return;
+          const p = pos(); if (!p) return;
+          startPos = { x: p.x, z: p.z }; entered = false; answered = false;
+          build(); setStep(0);
+        }
+        const cover = coverOpen();
+        if (cover === "modalBuildingSession" && step <= 3) { entered = true; if (step < 3) setStep(3); }
+        if (cover) { show(false); return; }
+        const p = pos();
+        if (step === 0 && p && startPos && Math.hypot(p.x - startPos.x, p.z - startPos.z) > 3) setStep(nearBuilding(p) ? 2 : 1);
+        else if (step === 1 && nearBuilding(p)) setStep(2);
+        else if (step === 2 && p && !nearBuilding(p)) setStep(1);
+        else if (step === 3 && answered) setStep(4);
+        else if (step === 1) render(); // nama tujuan dapat berubah
+        show(true); place();
+        const t = isTouch();
+        mark(step === 0 ? (t ? "#mobileJoystickContainer" : null) : step === 1 ? "#qbGuide" : step === 2 ? (t ? "#btnMobileAction" : "#hudInteractionPrompt") : null);
+      }
+      function noteAnswer(type) { if (type === "correct" || type === "quiz") answered = true; }
+      function done() {
+        try { QBPrefs.set(PREF, true); } catch (e) {}
+        forced = false; step = -1; lastHtmlKey = ""; show(false);
+        try { QBRead.stop(); } catch (e) {}
+      }
+      function finish() { try { GameAudio.playLevelUp(); } catch (e) {} done(); }
+      function skip() { done(); }
+      function restart() {
+        forced = true; step = -1; lastHtmlKey = "";
+        try { QBPrefs.set(PREF, false); } catch (e) {}
+        tick();
+      }
+      function read() {
+        const s = steps()[step]; if (!s) return;
+        const tmp = document.createElement("div"); tmp.innerHTML = s.title + ". " + s.text;
+        try { QBRead.speak(tmp.textContent); } catch (e) {}
+      }
+      function init() {
+        if (timer) return;
+        try {
+          const orig = DailyQuests.track;
+          DailyQuests.track = function (idx, type) { try { noteAnswer(type); } catch (e) {} return orig.apply(this, arguments); };
+        } catch (e) {}
+        timer = setInterval(() => { try { tick(); } catch (e) { console.warn("QBCoach", e); } }, 350);
+      }
+      return { init, tick, finish, skip, restart, read, state: () => ({ step, entered, answered, forced }) };
+    })();
+    if (typeof window !== "undefined") window.QBCoach = QBCoach;
+
+    /* =======================================================================
        MODULE 20: PLATFORM BOOT — urutan aman saat aplikasi dibuka
        1) Bila LocalStorage kosong/rusak, coba pulihkan dari salinan IndexedDB
           SEBELUM GameApp membaca data (tidak pernah menghapus data lama).
@@ -24864,6 +25148,7 @@ module.exports = QRCode;
         try { if (QBWorld.consumeReopenSetup()) setTimeout(() => { try { if (typeof IntroStory !== "undefined" && IntroStory.isOpen && IntroStory.isOpen()) return; GameApp.openPlayerSetup(); } catch (e) {} }, 400); } catch (e) {}
         try { GrandFinale.init(); } catch (e) { console.warn("GrandFinale.init", e); }
         try { PwaManager.init(); } catch (e) { console.warn("PwaManager.init", e); }
+        try { QBCoach.init(); } catch (e) { console.warn("QBCoach.init", e); }
         try { NetStatus.render(); } catch (e) {}
         (async () => {
           try { await BackendConfig.loadDeploymentFile(); } catch (e) {}
@@ -26956,6 +27241,8 @@ module.exports = QRCode;
         <button type="button" class="qb-pause-btn" onclick="PauseMenu.action('fullscreen')"><i class="fa-solid fa-expand"></i><span id="pauseFsLabel">Layar Penuh</span></button>
         <button type="button" class="qb-pause-btn" data-music-toggle onclick="BgMusic.toggle()"><i class="fa-solid fa-music"></i><span data-music-label>Musik</span></button>
         <button type="button" class="qb-pause-btn" onclick="PauseMenu.close(); IntroStory.play({ source: 'pause' })"><i class="fa-solid fa-film"></i><span>Cara Bermain</span></button>
+        <button type="button" class="qb-pause-btn" data-solo-only onclick="PauseMenu.close(); QBCoach.restart()"><i class="fa-solid fa-shoe-prints"></i><span>Panduan Langkah</span></button>
+        <button type="button" class="qb-pause-btn" onclick="PwaManager.openHelp()"><i class="fa-solid fa-mobile-screen-button"></i><span>Pasang Aplikasi</span></button>
       </div>
       <button type="button" id="pauseBtnPlayAgain" class="qb-pause-btn again wide" onclick="PauseMenu.action('replay')"><i class="fa-solid fa-rotate-right"></i><span>Main Lagi (Putaran Baru)</span></button>
       <button type="button" id="pauseBtnExit" class="qb-pause-btn exit wide" onclick="PauseMenu.action('exit')"><i class="fa-solid fa-house"></i><span>Keluar ke Beranda</span></button>
