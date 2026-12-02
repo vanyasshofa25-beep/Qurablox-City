@@ -1067,6 +1067,44 @@
     .qb-bd-prog { width: 100%; height: 14px; margin-top: 4px; }
     .qb-bd-prog span { position: relative; display: block; font-size: 9.5px; font-weight: 900; line-height: 14px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
     @media (max-width: 480px) { .qb-bd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .qb-bd-card { padding: 14px; } .qb-bd-medal { width: 46px; height: 46px; font-size: 19px; } }
+    /* ===== Impor Soal Excel / Word (QImport) ===== */
+    .qi-card { position: relative; width: 100%; max-width: 760px; margin: auto; border-radius: 24px; padding: 18px; color: #EDE3D0;
+      background: linear-gradient(160deg, #1B2D55, #101D38); border: 2px solid rgba(213,169,79,.55); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .qi-title { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 20px; color: #fff; padding-right: 36px; }
+    .qi-title i { color: #F5C542; }
+    .qi-sub { font-size: 12px; color: #D9BE96; margin: 2px 0 12px; } .qi-sub b { color: #F5C542; }
+    .qi-step { display: flex; gap: 10px; padding: 12px; border-radius: 16px; background: #0b1324; border: 1px solid #203858; margin-bottom: 10px; }
+    .qi-step > span { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 999px; background: #D5A94F; color: #101D38; font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .qi-step > div { flex: 1; min-width: 0; display: grid; gap: 6px; }
+    .qi-h { font-weight: 800; font-size: 13px; color: #fff; }
+    .qi-hint { font-size: 11px; color: #9fb0c8; line-height: 1.45; }
+    .qi-hint code { background: #203858; color: #F3E5AB; padding: 0 4px; border-radius: 4px; font-size: 10.5px; }
+    .qi-mode { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; } .qi-mode input { accent-color: #D5A94F; margin-right: 4px; }
+    .qi-drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px; border: 2px dashed rgba(213,169,79,.55); border-radius: 14px; cursor: pointer; text-align: center; background: rgba(32,56,88,.35); }
+    .qi-drop:hover { background: rgba(32,56,88,.7); }
+    .qi-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .qi-drop i { font-size: 24px; color: #F5C542; } .qi-drop b { font-size: 13px; color: #fff; } .qi-drop small { font-size: 10.5px; color: #9fb0c8; }
+    .qi-paste summary { cursor: pointer; font-size: 12px; font-weight: 700; color: #7dd3fc; }
+    .qi-paste textarea { margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
+    .qi-sum { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 6px; font-size: 12px; font-weight: 800; }
+    .qi-sum span { padding: 4px 10px; border-radius: 999px; }
+    .qi-sum .ok { background: rgba(36,123,105,.3); color: #6ee7b7; } .qi-sum .bad { background: rgba(190,18,60,.25); color: #fda4af; }
+    .qi-sum .dup { background: rgba(120,83,16,.35); color: #F5C542; } .qi-sum .src { color: #9fb0c8; font-weight: 600; }
+    .qi-per { font-size: 11px; color: #D9BE96; margin-bottom: 6px; } .qi-per b { color: #6ee7b7; }
+    .qi-list { display: grid; gap: 8px; max-height: 46vh; overflow-y: auto; padding-right: 4px; }
+    .qi-item { display: flex; gap: 10px; padding: 10px; border-radius: 14px; background: #0b1324; border: 1px solid #203858; border-left-width: 4px; }
+    .qi-item.ok { border-left-color: #34d399; } .qi-item.bad { border-left-color: #f43f5e; background: rgba(76,5,25,.25); } .qi-item.dup { border-left-color: #F5C542; opacity: .75; }
+    .qi-no { flex: 0 0 auto; width: 24px; font-weight: 900; color: #D5A94F; font-size: 13px; }
+    .qi-body { flex: 1; min-width: 0; }
+    .qi-q { font-size: 12.5px; font-weight: 700; color: #fff; line-height: 1.4; }
+    .qi-ar { font-family: 'Amiri', 'Scheherazade New', serif; font-size: 18px; color: #F3E5AB; margin-top: 2px; }
+    .qi-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 4px; margin-top: 6px; }
+    .qi-opts span { font-size: 11px; padding: 3px 7px; border-radius: 8px; border: 1px solid #203858; color: #EDE3D0; }
+    .qi-opts span b { color: #D5A94F; } .qi-opts span.key { border-color: #34d399; background: rgba(36,123,105,.3); color: #fff; font-weight: 700; }
+    .qi-meta { font-size: 10.5px; color: #9fb0c8; margin-top: 5px; }
+    .qi-err { font-size: 11px; color: #fda4af; font-weight: 700; margin-top: 3px; } .qi-warn { font-size: 11px; color: #F5C542; margin-top: 3px; }
+    .qi-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; position: sticky; bottom: -18px; padding: 10px 0 4px; background: linear-gradient(180deg, transparent, #101D38 35%); }
+    .qi-foot .ts-btn { font-size: 13px; padding: 9px 14px; }
 </style>
 </head>
 <body class="relative min-h-screen bg-[#0b1324] text-[#EDE3D0] overflow-x-hidden">
@@ -15535,6 +15573,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         const isOpen = id => { const el = document.getElementById(id); return el && !el.classList.contains("hidden"); };
         if (typeof GrandFinale !== "undefined" && GrandFinale.handleEscape()) return;
         const closers = [
+          ["modalQImport", () => QImport.close()],
           ["modalReplayConfirm", () => ReplayManager.closeConfirm()],
           ["modalBadges", () => QBBadges.close()],
           ["modalMyHistory", () => MyHistory.close()],
@@ -19012,6 +19051,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
             <div class="relative"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#D9BE96] text-xs"></i><input id="qbankSearch" class="ts-input" style="padding-left:2rem" placeholder="Cari teks soal, pilihan, atau pembahasan..." value="${esc(st.qbSearch)}" oninput="TeacherStudioPro.setQbFilter('search', this.value)"></div>
             <div class="ts-row">
               <button type="button" class="ts-btn emerald" onclick="TeacherAndSync.openAddQuestionForm()"><i class="fa-solid fa-plus"></i> Tambah Soal</button>
+              <button type="button" class="ts-btn gold" onclick="QImport.open(document.getElementById('qbankSelectBab').value)"><i class="fa-solid fa-file-import"></i> Impor Excel / Word</button>
               ${canSync ? `<button type="button" class="ts-btn" onclick="TeacherStudioPro.syncDefaults()"><i class="fa-solid fa-arrows-rotate"></i> Sinkronkan Soal Bawaan</button>` : ""}
               <button type="button" class="ts-btn" onclick="TeacherStudioPro.exportQbank()"><i class="fa-solid fa-download"></i> Backup Bank Soal</button>
               <label class="ts-btn cursor-pointer"><i class="fa-solid fa-upload"></i> Restore Bank Soal<input type="file" accept=".json,application/json" class="hidden" onchange="TeacherStudioPro.importQbankFile(this)"></label>
@@ -25353,6 +25393,539 @@ module.exports = QRCode;
       return { init, check, open, close, countOf, total: () => DEFS.length, defs: DEFS };
     })();
     if (typeof window !== "undefined") window.QBBadges = QBBadges;
+
+    /* =======================================================================
+       MODULE 35: IMPOR SOAL DARI EXCEL / WORD (QImport)
+       - Template Excel (.xlsx) & Word (.docx) diunduh langsung dari game,
+         berisi contoh soal dari paket aktif.
+       - Membaca .xlsx/.xls/.csv (SheetJS), .docx (JSZip; penomoran otomatis Word
+         ikut terbaca), .txt, atau teks yang ditempel.
+       - Pratinjau + pemeriksaan tiap soal sebelum disimpan ke Bank Soal.
+       Pustaka dimuat saat dibutuhkan saja (cdnjs, cadangan jsDelivr).
+       ======================================================================= */
+    const QImport = (() => {
+      const esc = (v) => QBUtil.escapeHtml(v);
+      const LIBS = {
+        XLSX: ["https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"],
+        JSZip: ["https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js", "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"]
+      };
+      const loading = {};
+      let items = [], defB = "", mode = "append", sourceName = "";
+      const toast = (m, k) => { try { TeacherStudioPro.toast(m, k); } catch (e) { alert(m); } };
+
+      function lib(name) {
+        if (window[name]) return Promise.resolve(window[name]);
+        if (loading[name]) return loading[name];
+        loading[name] = new Promise((resolve, reject) => {
+          const urls = LIBS[name].slice();
+          const tryNext = () => {
+            const u = urls.shift();
+            if (!u) { loading[name] = null; reject(new Error("Pembaca file belum bisa dimuat. Pastikan ada koneksi internet, lalu coba lagi.")); return; }
+            const s = document.createElement("script");
+            s.src = u; s.async = true;
+            s.onload = () => (window[name] ? resolve(window[name]) : tryNext());
+            s.onerror = () => { s.remove(); tryNext(); };
+            document.head.appendChild(s);
+          };
+          tryNext();
+        });
+        return loading[name];
+      }
+
+      // ---------- gedung ----------
+      function buildings() { try { return ContentManager.listBuildings({ includeDisabled: true }); } catch (e) { return []; } }
+      const bName = (b) => { try { return GameApp.getBuildingDisplayName(b); } catch (e) { return b.displayName || b.name || b.id; } };
+      function resolveB(raw) {
+        const list = buildings();
+        const v = String(raw == null ? "" : raw).trim();
+        if (!v) return list.find(b => b.id === defB) || null;
+        if (/^\d+$/.test(v)) return list[Number(v) - 1] || null;
+        const n = QBUtil.normText(v);
+        const m = v.match(/^(?:gedung|bab)\s*(\d+)/i);
+        return list.find(b => b.id === v) ||
+          list.find(b => QBUtil.normText(bName(b)) === n || QBUtil.normText(b.chapter || "") === n) ||
+          (m ? list[Number(m[1]) - 1] : null) ||
+          list.find(b => QBUtil.normText(bName(b)).includes(n) && n.length >= 4) || null;
+      }
+
+      // ---------- kategori & kesulitan ----------
+      function mapCat(v) {
+        const n = QBUtil.normText(v || "");
+        if (!n) return { id: "pg" };
+        const c = ContentManager.CATEGORIES.find(c => QBUtil.normText(c.id) === n || QBUtil.normText(c.label) === n || QBUtil.normText(c.label).startsWith(n));
+        return c ? { id: c.id } : { id: "pg", warn: `Kategori "${v}" tidak dikenal, dipakai Pilihan Ganda.` };
+      }
+      function mapDiff(v) {
+        const n = QBUtil.normText(v || "");
+        if (!n) return { id: "sedang" };
+        const d = ContentManager.DIFFICULTIES.find(d => QBUtil.normText(d.id) === n || QBUtil.normText(d.label) === n);
+        return d ? { id: d.id } : { id: "sedang", warn: `Kesulitan "${v}" tidak dikenal, dipakai Sedang.` };
+      }
+
+      // ---------- pembaca teks (Word / tempel) ----------
+      const RX = {
+        gedung: /^(?:gedung|bab)\s*[:=]\s*(.+)$/i,
+        soal: /^(?:soal|pertanyaan)\s*(?:no\.?\s*)?\d*\s*[:.)]\s*(.*)$/i,
+        num: /^(\d{1,3})\s*[.)]\s*(.+)$/,
+        opt: /^\(?([A-Ea-e])\s*[.)]\s*(.*)$/,
+        kunci: /^(?:kunci(?:\s*jawaban)?|jawaban(?:\s*benar)?)\s*[:=]\s*\(?\s*([A-Ea-e])\b/i,
+        exp: /^(?:pembahasan|penjelasan|alasan)\s*[:=]\s*(.*)$/i,
+        arab: /^(?:teks\s*arab|tulisan\s*arab|arab|ayat)\s*[:=]\s*(.*)$/i,
+        cat: /^kategori\s*[:=]\s*(.*)$/i,
+        diff: /^(?:tingkat\s*kesulitan|kesulitan|tingkat|level)\s*[:=]\s*(.*)$/i
+      };
+      function stripMark(t) {
+        const m = String(t).match(/^\s*\*\s*(.*)$|^(.*?)\s*(?:\*|\((?:benar|kunci)\))\s*$/i);
+        if (!m) return { text: String(t).trim(), mark: false };
+        return { text: (m[1] !== undefined ? m[1] : m[2]).trim(), mark: true };
+      }
+      function parseText(text) {
+        const lines = String(text || "").replace(/\r/g, "").split("\n").map(l => l.replace(/[ ​]/g, " ").replace(/\t+/g, " ").trim());
+        const out = [];
+        let cur = null, curB = "", last = null;
+        const push = () => {
+          if (cur) {
+            // Huruf pilihan bisa berlanjut (E, F, G…) bila penomoran Word tidak diulang: kunci disesuaikan
+            if (cur.ans && cur.base && cur.base !== 65) { const c = cur.ans.charCodeAt(0); if (c >= cur.base && c < cur.base + cur.opts.length) cur.ans = String.fromCharCode(65 + c - cur.base); }
+            delete cur.base;
+            // Baris contoh kosong dari template tidak dihitung
+            const blank = /^\(?tulis pertanyaan/i.test(cur.q) && !cur.opts.some(o => o.trim()) && !cur.ans;
+            if (!blank) out.push(cur);
+          }
+          cur = null; last = null;
+        };
+        const start = (q, line) => { push(); cur = { line, bRaw: curB, q: q.trim(), arabic: "", opts: [], ans: "", exp: "", cat: "", diff: "" }; last = "q"; };
+        // Baris tanpa nomor dianggap soal hanya bila pilihan A langsung menyusul (paling jauh 2 baris lanjutan / 1 baris Arab)
+        const optAhead = (i) => {
+          for (let k = i + 1, seen = 0; k < lines.length && seen < 3; k++) {
+            const t = lines[k];
+            if (!t || /^(#|\/\/)/.test(t)) continue;
+            seen++;
+            const m = t.match(RX.opt);
+            if (m && m[1].toUpperCase() === "A") return true;
+            if (RX.num.test(t) || RX.soal.test(t) || RX.gedung.test(t) || RX.kunci.test(t) || RX.exp.test(t)) return false;
+          }
+          return false;
+        };
+        lines.forEach((l, i) => {
+          if (!l || /^(#|\/\/)/.test(l)) return;
+          let m;
+          if ((m = l.match(RX.gedung))) { push(); curB = m[1].trim(); return; }
+          if ((m = l.match(/^(?:kunci(?:\s*jawaban)?|jawaban(?:\s*benar)?)\s*[:=]\s*\(?\s*([A-Za-z])\b/i))) { if (cur) { cur.ans = m[1].toUpperCase(); last = "ans"; } return; }
+          if (/^(?:kunci(?:\s*jawaban)?|jawaban(?:\s*benar)?)\s*[:=]?\s*$/i.test(l)) { if (cur) last = "ans"; return; }
+          if ((m = l.match(RX.exp))) { if (cur) { cur.exp = m[1].trim(); last = "exp"; } return; }
+          if ((m = l.match(RX.arab))) { if (cur) { cur.arabic = m[1].trim(); last = "arabic"; } return; }
+          if ((m = l.match(RX.cat))) { if (cur) cur.cat = m[1].trim(); return; }
+          if ((m = l.match(RX.diff))) { if (cur) cur.diff = m[1].trim(); return; }
+          if ((m = l.match(RX.soal))) { start(m[1], i + 1); return; }
+          if (cur && last !== "exp" && (m = l.match(/^\(?([A-Za-z])\s*[.)]\s*(.*)$/)) && (cur.opts.length ? m[1].toUpperCase().charCodeAt(0) === cur.base + cur.opts.length : last === "q" || last === "arabic")) {
+            if (!cur.opts.length) cur.base = m[1].toUpperCase().charCodeAt(0);
+            const s = stripMark(m[2]);
+            if (s.mark && !cur.ans) cur.ans = m[1].toUpperCase();
+            cur.opts.push(s.text); last = "opt"; return;
+          }
+          if ((m = l.match(RX.num)) && (!cur || cur.opts.length || cur.ans || last === "exp")) { start(m[2], i + 1); return; }
+          if ((!cur || cur.ans || last === "exp") && optAhead(i)) { start(l, i + 1); return; }
+          if (!cur) return;
+          if (last === "q") cur.q += " " + l;
+          else if (last === "opt") cur.opts[cur.opts.length - 1] += " " + l;
+          else if (last === "exp") cur.exp += " " + l;
+          else if (last === "arabic") cur.arabic += " " + l;
+        });
+        push();
+        return out;
+      }
+
+      // ---------- pembaca tabel (Excel / CSV / tempel dari Excel) ----------
+      function parseTable(rows) {
+        const norm = (v) => QBUtil.normText(String(v == null ? "" : v)).replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+        let hi = -1, col = null;
+        for (let r = 0; r < Math.min(rows.length, 15) && hi < 0; r++) {
+          const h = (rows[r] || []).map(norm);
+          const qi = h.findIndex(x => /^(pertanyaan|soal|butir soal|teks soal)$/.test(x));
+          if (qi < 0) continue;
+          hi = r;
+          col = { q: qi, opts: {}, b: -1, arabic: -1, ans: -1, exp: -1, cat: -1, diff: -1 };
+          h.forEach((x, i) => {
+            let m;
+            if ((m = x.match(/^(?:pilihan|opsi|jawaban|option)?\s*([a-e])$/))) col.opts[m[1].toUpperCase()] = i;
+            else if (/^(gedung|bab|gedung bab|no gedung|nomor gedung)$/.test(x)) col.b = i;
+            else if (/arab|ayat/.test(x)) col.arabic = i;
+            else if (/^(kunci|kunci jawaban|jawaban benar|jawaban|kunci jwb)$/.test(x)) col.ans = i;
+            else if (/^(pembahasan|penjelasan|alasan)$/.test(x)) col.exp = i;
+            else if (/kategori/.test(x)) col.cat = i;
+            else if (/kesulitan|tingkat|level/.test(x)) col.diff = i;
+          });
+        }
+        if (hi < 0) return null;
+        const cell = (row, i) => (i >= 0 && row[i] != null) ? String(row[i]).trim() : "";
+        const out = [];
+        for (let r = hi + 1; r < rows.length; r++) {
+          const row = rows[r] || [];
+          const opts = [];
+          ["A", "B", "C", "D", "E"].forEach(k => { if (col.opts[k] !== undefined) { const t = cell(row, col.opts[k]); if (t) opts.push(t); } });
+          const q = cell(row, col.q);
+          if (!q && !opts.length) continue;
+          let ans = cell(row, col.ans);
+          const am = ans.match(/^\(?\s*([A-Ea-e])\s*[.)]?\s*$/);
+          if (am) ans = am[1].toUpperCase();
+          else if (ans) { const k = opts.findIndex(o => QBUtil.normText(o) === QBUtil.normText(ans)); ans = k >= 0 ? String.fromCharCode(65 + k) : "?" + ans; }
+          out.push({ line: r + 1, bRaw: cell(row, col.b), q, arabic: cell(row, col.arabic), opts, ans, exp: cell(row, col.exp), cat: cell(row, col.cat), diff: cell(row, col.diff) });
+        }
+        return out;
+      }
+
+      // ---------- pemeriksaan ----------
+      function check(list) {
+        const seen = {};
+        return list.map(it => {
+          const errors = [], warns = [];
+          const b = resolveB(it.bRaw);
+          if (!b) errors.push(it.bRaw ? `Gedung "${it.bRaw}" tidak ditemukan.` : "Gedung tujuan belum dipilih.");
+          if (!it.q) errors.push("Pertanyaan kosong.");
+          if (it.opts.length < 3) errors.push(`Pilihan jawaban baru ${it.opts.length}; minimal 3 (A–C).`);
+          if (it.opts.length > 5) errors.push("Maksimal 5 pilihan (A–E).");
+          if (it.opts.some(o => !o)) errors.push("Ada pilihan jawaban yang kosong.");
+          if (new Set(it.opts.map(o => QBUtil.normText(o))).size < it.opts.length) errors.push("Ada pilihan jawaban yang sama.");
+          const ai = it.ans && /^[A-E]$/.test(it.ans) ? it.ans.charCodeAt(0) - 65 : -1;
+          if (ai < 0) errors.push(it.ans && it.ans.startsWith("?") ? `Kunci "${it.ans.slice(1)}" tidak cocok dengan pilihan mana pun.` : "Kunci jawaban belum diisi.");
+          else if (ai >= it.opts.length) errors.push(`Kunci ${it.ans} tidak ada di pilihan jawaban.`);
+          if (!it.exp) warns.push("Pembahasan kosong.");
+          const c = mapCat(it.cat), d = mapDiff(it.diff);
+          if (c.warn) warns.push(c.warn);
+          if (d.warn) warns.push(d.warn);
+          let dup = false;
+          if (b && it.q) {
+            const key = b.id + "|" + QBUtil.normText(it.q);
+            if (seen[key]) { dup = true; warns.push("Soal ini muncul dua kali di file; hanya yang pertama diimpor."); }
+            seen[key] = true;
+            if (!dup && mode === "append" && (b.questions || []).some(x => QBUtil.normText(x.q) === QBUtil.normText(it.q))) { dup = true; warns.push("Soal yang sama sudah ada di gedung ini; dilewati."); }
+          }
+          return Object.assign({}, it, { b, errors, warns, dup, ok: !errors.length && !dup,
+            question: { q: it.q, arabic: it.arabic || "", opts: it.opts.map((t, i) => ({ key: String.fromCharCode(65 + i), text: t })), ans: it.ans, exp: it.exp || "", category: c.id, difficulty: d.id, lockOptions: false } });
+        });
+      }
+
+      // ---------- membaca file ----------
+      async function docxText(buf) {
+        const JSZip = await lib("JSZip");
+        const zip = await JSZip.loadAsync(buf);
+        const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+        const docF = zip.file("word/document.xml");
+        if (!docF) throw new Error("File Word tidak valid.");
+        const doc = new DOMParser().parseFromString(await docF.async("string"), "application/xml");
+        // Penomoran otomatis Word (1. 2. / A. B.) tidak tersimpan sebagai teks: hitung ulang dari numbering.xml
+        const nums = {}, abs = {};
+        const numF = zip.file("word/numbering.xml");
+        if (numF) {
+          const nd = new DOMParser().parseFromString(await numF.async("string"), "application/xml");
+          Array.from(nd.getElementsByTagNameNS(W, "abstractNum")).forEach(a => {
+            const lv = {};
+            Array.from(a.getElementsByTagNameNS(W, "lvl")).forEach(l => {
+              const g = (tag) => { const e = l.getElementsByTagNameNS(W, tag)[0]; return e ? e.getAttributeNS(W, "val") || e.getAttribute("w:val") : null; };
+              lv[l.getAttributeNS(W, "ilvl") || l.getAttribute("w:ilvl")] = { fmt: g("numFmt"), start: Number(g("start") || 1), text: g("lvlText") || "%1." };
+            });
+            abs[a.getAttributeNS(W, "abstractNumId") || a.getAttribute("w:abstractNumId")] = lv;
+          });
+          Array.from(nd.getElementsByTagNameNS(W, "num")).forEach(n => {
+            const id = n.getAttributeNS(W, "numId") || n.getAttribute("w:numId");
+            const an = n.getElementsByTagNameNS(W, "abstractNumId")[0];
+            if (an) nums[id] = an.getAttributeNS(W, "val") || an.getAttribute("w:val");
+          });
+        }
+        const counters = {};
+        const label = (fmt, n) => {
+          if (fmt === "upperLetter") return String.fromCharCode(64 + ((n - 1) % 26) + 1);
+          if (fmt === "lowerLetter") return String.fromCharCode(96 + ((n - 1) % 26) + 1);
+          if (fmt === "bullet" || fmt === "none") return null;
+          return String(n);
+        };
+        const lines = [];
+        Array.from(doc.getElementsByTagNameNS(W, "p")).forEach(p => {
+          let t = "";
+          const walk = (node) => {
+            for (const c of Array.from(node.childNodes)) {
+              if (c.nodeType !== 1) continue;
+              if (c.localName === "t") t += c.textContent;
+              else if (c.localName === "tab") t += " ";
+              else if (c.localName === "br" || c.localName === "cr") t += "\n";
+              else if (c.localName !== "pPr" && c.localName !== "rPr") walk(c);
+            }
+          };
+          walk(p);
+          const numPr = p.getElementsByTagNameNS(W, "numPr")[0];
+          if (numPr && t.trim()) {
+            const g = (tag) => { const e = numPr.getElementsByTagNameNS(W, tag)[0]; return e ? (e.getAttributeNS(W, "val") || e.getAttribute("w:val")) : null; };
+            const numId = g("numId"), ilvl = Number(g("ilvl") || 0);
+            const lv = (abs[nums[numId]] || {})[ilvl];
+            if (lv && numId !== "0") {
+              const c = counters[numId] = counters[numId] || {};
+              c[ilvl] = (c[ilvl] === undefined ? lv.start : c[ilvl] + 1);
+              Object.keys(c).forEach(k => { if (Number(k) > ilvl) delete c[k]; });
+              const lab = label(lv.fmt, c[ilvl]);
+              if (lab !== null) t = lv.text.replace(new RegExp("%" + (ilvl + 1), "g"), lab).replace(/%\d/g, "") + " " + t;
+            }
+          }
+          lines.push(t);
+        });
+        return lines.join("\n");
+      }
+      async function readFile(input) {
+        const f = input.files && input.files[0];
+        input.value = "";
+        if (!f) return;
+        sourceName = f.name;
+        const ext = (f.name.split(".").pop() || "").toLowerCase();
+        setStatus(`<i class="fa-solid fa-spinner fa-spin"></i> Membaca ${esc(f.name)}…`);
+        try {
+          let list;
+          if (["xlsx", "xls", "csv", "ods"].includes(ext)) {
+            const XLSX = await lib("XLSX");
+            const wb = ext === "csv" ? XLSX.read(await f.text(), { type: "string" }) : XLSX.read(await f.arrayBuffer(), { type: "array" });
+            list = null;
+            for (const n of wb.SheetNames) {
+              const rows = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: false, defval: "" });
+              list = parseTable(rows);
+              if (list) break;
+            }
+            if (!list) throw new Error('Kolom "Pertanyaan" tidak ditemukan. Gunakan Template Excel dari tombol di atas.');
+          } else if (ext === "docx") {
+            list = parseText(await docxText(await f.arrayBuffer()));
+          } else if (ext === "doc") {
+            throw new Error("Format .doc (Word lama) belum didukung. Di Word pilih File → Simpan Sebagai → Dokumen Word (.docx), lalu unggah lagi.");
+          } else {
+            list = parseText(await f.text());
+          }
+          setItems(list);
+        } catch (e) { setStatus(`<div class="ts-warn">${esc(e.message || String(e))}</div>`); items = []; renderPreview(); }
+      }
+      function readPaste() {
+        const t = (document.getElementById("qiPaste") || {}).value || "";
+        if (!t.trim()) { toast("Tempel dulu soal dari Word atau Excel ke kotak teks.", "error"); return; }
+        sourceName = "teks tempelan";
+        // Salinan dari Excel berbentuk kolom bertab
+        const first = t.split("\n").slice(0, 15).find(l => l.includes("\t"));
+        let list = null;
+        if (first) list = parseTable(t.replace(/\r/g, "").split("\n").map(l => l.split("\t")));
+        setItems(list || parseText(t));
+      }
+      function setItems(list) {
+        items = check(list || []);
+        setStatus(items.length ? "" : `<div class="ts-warn">Tidak ada soal yang terbaca. Pastikan formatnya mengikuti template (nomor soal, pilihan A–E, Kunci, Pembahasan).</div>`);
+        renderPreview();
+      }
+      function setStatus(html) { const el = document.getElementById("qiStatus"); if (el) el.innerHTML = html; }
+
+      // ---------- pratinjau ----------
+      function renderPreview() {
+        const host = document.getElementById("qiPreview"); if (!host) return;
+        if (!items.length) { host.innerHTML = ""; updateBtn(); return; }
+        const ok = items.filter(x => x.ok).length, bad = items.filter(x => x.errors.length).length, dup = items.filter(x => !x.errors.length && x.dup).length;
+        const per = {};
+        items.filter(x => x.ok).forEach(x => { per[x.b.id] = (per[x.b.id] || 0) + 1; });
+        host.innerHTML = `
+          <div class="qi-sum"><span class="ok"><i class="fa-solid fa-circle-check"></i> ${ok} soal siap</span>${bad ? `<span class="bad"><i class="fa-solid fa-circle-xmark"></i> ${bad} perlu diperbaiki</span>` : ""}${dup ? `<span class="dup"><i class="fa-solid fa-clone"></i> ${dup} dilewati (sama)</span>` : ""}<span class="src">dari ${esc(sourceName)}</span></div>
+          ${Object.keys(per).length ? `<p class="qi-per">${Object.keys(per).map(id => { const b = buildings().find(x => x.id === id); return `<b>${per[id]}</b> soal → ${esc(b ? (b.chapter + ": " + bName(b)) : id)}`; }).join(" • ")}</p>` : ""}
+          <div class="qi-list">${items.map((x, i) => `
+            <div class="qi-item ${x.errors.length ? "bad" : x.dup ? "dup" : "ok"}">
+              <div class="qi-no">${i + 1}</div>
+              <div class="qi-body">
+                <p class="qi-q">${esc(x.q || "(pertanyaan kosong)")}</p>
+                ${x.arabic ? `<p class="qi-ar" dir="rtl">${esc(x.arabic)}</p>` : ""}
+                <div class="qi-opts">${x.opts.map((o, k) => `<span class="${x.ans === String.fromCharCode(65 + k) ? "key" : ""}"><b>${String.fromCharCode(65 + k)}.</b> ${esc(o)}</span>`).join("")}</div>
+                <p class="qi-meta">${x.b ? esc(x.b.chapter + ": " + bName(x.b)) : "Gedung ?"} • Kunci ${esc(x.ans && /^[A-E]$/.test(x.ans) ? x.ans : "-")} • baris ${x.line}</p>
+                ${x.errors.map(e => `<p class="qi-err"><i class="fa-solid fa-circle-xmark"></i> ${esc(e)}</p>`).join("")}
+                ${x.warns.map(e => `<p class="qi-warn"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(e)}</p>`).join("")}
+              </div>
+            </div>`).join("")}</div>`;
+        updateBtn();
+      }
+      function updateBtn() {
+        const btn = document.getElementById("qiDoImport"); if (!btn) return;
+        const ok = items.filter(x => x.ok).length;
+        btn.disabled = !ok;
+        btn.innerHTML = `<i class="fa-solid fa-file-import"></i> Impor ${ok || ""} Soal ke Bank Soal`;
+      }
+      function setDefault(id) { defB = id; if (items.length) setItems(items.map(x => ({ line: x.line, bRaw: x.bRaw, q: x.q, arabic: x.arabic, opts: x.opts, ans: x.ans, exp: x.exp, cat: x.cat, diff: x.diff }))); }
+      function setMode(m) { mode = m === "replace" ? "replace" : "append"; setDefault(defB); }
+
+      // ---------- simpan ----------
+      function doImport() {
+        const good = items.filter(x => x.ok);
+        if (!good.length) return;
+        const groups = {};
+        good.forEach(x => { (groups[x.b.id] = groups[x.b.id] || []).push(x.question); });
+        const ids = Object.keys(groups);
+        if (mode === "replace") {
+          const names = ids.map(id => { const b = buildings().find(x => x.id === id); return b ? bName(b) : id; }).join(", ");
+          if (!confirm(`Semua soal lama di gedung berikut akan DIGANTI dengan ${good.length} soal dari file:\n${names}\n\nRiwayat nilai murid tidak terpengaruh. Lanjutkan?`)) return;
+        }
+        let total = 0;
+        for (const id of ids) {
+          const b = GAME_DATA.buildings[id];
+          if (!b) continue;
+          const now = Date.now();
+          const fresh = groups[id].map(q => Object.assign({}, q, { id: QBUtil.uid("q"), source: "impor", updatedAt: now }));
+          const list = mode === "replace" ? fresh : QBUtil.deepClone(b.questions || []).concat(fresh);
+          const res = ContentManager.saveQuestions(id, list);
+          if (!res.success) { toast(res.reason || "Gagal menyimpan soal.", "error"); return; }
+          total += fresh.length;
+        }
+        try { if (ids[0]) TeacherAndSync.renderQuestionBankList(ids.includes(defB) ? defB : ids[0]); } catch (e) {}
+        close();
+        toast(`${total} soal berhasil diimpor ke ${ids.length} gedung.`);
+      }
+
+      // ---------- template & ekspor ----------
+      function sampleQuestions() {
+        const b = buildings().find(x => x.id === defB) || buildings()[0];
+        const qs = (b && b.questions || []).filter(q => q.q && q.opts && q.opts.length >= 3).slice(0, 2);
+        if (qs.length) return qs.map(q => ({ b: 1 + buildings().indexOf(b), q }));
+        return [{ b: 1, q: { q: "Contoh: Ibu kota Indonesia adalah …", arabic: "", opts: [{ text: "Jakarta" }, { text: "Bandung" }, { text: "Surabaya" }, { text: "Medan" }], ans: "A", exp: "Jakarta adalah ibu kota Indonesia.", category: "pg", difficulty: "mudah" } }];
+      }
+      const catName = (id) => (ContentManager.CATEGORIES.find(c => c.id === id) || { label: "Pilihan Ganda" }).label;
+      const diffName = (id) => (ContentManager.DIFFICULTIES.find(d => d.id === id) || { label: "Sedang" }).label;
+      const HEAD = ["No", "Gedung", "Pertanyaan", "Teks Arab", "A", "B", "C", "D", "E", "Kunci", "Pembahasan", "Kategori", "Kesulitan"];
+      function rowOf(n, bNo, q) {
+        const o = (q.opts || []).map(x => x.text || "");
+        return [n, bNo, q.q || "", q.arabic || "", o[0] || "", o[1] || "", o[2] || "", o[3] || "", o[4] || "", q.ans || "A", q.exp || "", catName(q.category), diffName(q.difficulty)];
+      }
+      function guideRows() {
+        return [["PETUNJUK MENGISI SOAL TUNTASIA CITY"], [""],
+          ["1. Isi soal di lembar \"Soal\", satu baris untuk satu soal. Hapus baris contoh bila tidak dipakai."],
+          ["2. Kolom Gedung: isi NOMOR gedung (lihat lembar \"Daftar Gedung\"). Boleh dikosongkan, nanti memakai gedung yang dipilih saat impor."],
+          ["3. Pilihan jawaban A, B, C wajib diisi. D dan E boleh dikosongkan (minimal 3, maksimal 5 pilihan)."],
+          ["4. Kolom Kunci: isi huruf jawaban yang benar (A/B/C/D/E)."],
+          ["5. Pembahasan dianjurkan diisi, karena ditampilkan saat murid menjawab salah."],
+          ["6. Kategori: " + ContentManager.CATEGORIES.map(c => c.label).join(", ") + ". Kesulitan: Mudah, Sedang, Sulit. Boleh dikosongkan."],
+          ["7. Simpan file (.xlsx), lalu buka Panel Guru → Bank Soal → Impor Excel / Word → pilih file ini."],
+          ["8. Jangan mengubah judul kolom di baris pertama lembar \"Soal\"."]];
+      }
+      async function downloadExcel(withAll) {
+        try {
+          const XLSX = await lib("XLSX");
+          const list = buildings();
+          let rows;
+          if (withAll) {
+            const b = list.find(x => x.id === defB);
+            if (!b) return;
+            rows = (b.questions || []).map((q, i) => rowOf(i + 1, list.indexOf(b) + 1, q));
+          } else rows = sampleQuestions().map((s, i) => rowOf(i + 1, s.b, s.q));
+          const ws = XLSX.utils.aoa_to_sheet([HEAD].concat(rows));
+          ws["!cols"] = [4, 8, 50, 24, 22, 22, 22, 22, 22, 7, 45, 16, 11].map(w => ({ wch: w }));
+          ws["!freeze"] = { xSplit: 0, ySplit: 1 };
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "Soal");
+          const gs = XLSX.utils.aoa_to_sheet([["Nomor", "Bab", "Nama Gedung", "Jumlah Soal Sekarang"]].concat(list.map((b, i) => [i + 1, b.chapter || "", bName(b), (b.questions || []).length])));
+          gs["!cols"] = [{ wch: 8 }, { wch: 10 }, { wch: 40 }, { wch: 20 }];
+          XLSX.utils.book_append_sheet(wb, gs, "Daftar Gedung");
+          const ps = XLSX.utils.aoa_to_sheet(guideRows());
+          ps["!cols"] = [{ wch: 120 }];
+          XLSX.utils.book_append_sheet(wb, ps, "Petunjuk");
+          const subj = (GAME_DATA.activePack && GAME_DATA.activePack.subjectName ? GAME_DATA.activePack.subjectName : "Soal").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "_");
+          XLSX.writeFile(wb, withAll ? `Soal_${subj}_${(list.find(x => x.id === defB) || {}).chapter || ""}.xlsx`.replace(/\s+/g, "_") : `Template_Soal_Tuntasia_City_${subj}.xlsx`);
+        } catch (e) { toast(e.message || String(e), "error"); }
+      }
+      function xmlEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      async function downloadWord() {
+        try {
+          const JSZip = await lib("JSZip");
+          const P = (text, o) => {
+            o = o || {};
+            const rpr = `${o.b ? "<w:b/>" : ""}${o.color ? `<w:color w:val="${o.color}"/>` : ""}${o.sz ? `<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>` : ""}${o.rtl ? `<w:rFonts w:cs="Traditional Arabic"/><w:rtl/>` : ""}`;
+            return `<w:p><w:pPr>${o.rtl ? "<w:bidi/>" : ""}<w:spacing w:after="${o.after == null ? 60 : o.after}"/></w:pPr><w:r>${rpr ? `<w:rPr>${rpr}</w:rPr>` : ""}<w:t xml:space="preserve">${xmlEsc(text)}</w:t></w:r></w:p>`;
+          };
+          const list = buildings();
+          let body = P("TEMPLATE SOAL TUNTASIA CITY", { b: 1, sz: 32, color: "1B2D55", after: 120 });
+          [
+            "# Baris yang diawali tanda # adalah petunjuk dan tidak dibaca game. Boleh dihapus.",
+            "# Tulis setiap soal dengan urutan: nomor soal, pilihan A sampai E (minimal A–C), Kunci, Pembahasan.",
+            "# Baris \"Arab:\", \"Kategori:\", dan \"Kesulitan:\" boleh dihapus bila tidak dipakai.",
+            "# \"Gedung: 1\" berarti soal-soal di bawahnya masuk ke gedung nomor 1. Ganti angkanya untuk gedung lain.",
+            "# Daftar gedung: " + list.map((b, i) => `${i + 1} = ${b.chapter || ""} ${bName(b)}`).join("; "),
+            "# Penomoran otomatis Word (1. 2. 3. / A. B. C.) tetap terbaca. Simpan sebagai .docx lalu unggah di Panel Guru → Bank Soal → Impor Excel / Word."
+          ].forEach(t => { body += P(t, { color: "7A6A4F", sz: 18 }); });
+          body += P("", {});
+          const ss = sampleQuestions();
+          let lastB = null;
+          ss.forEach((s, i) => {
+            if (s.b !== lastB) { body += P(`Gedung: ${s.b}`, { b: 1, color: "247B69" }); lastB = s.b; }
+            const q = s.q;
+            body += P(`${i + 1}. ${q.q}`, { b: 1 });
+            if (q.arabic) body += P(`Arab: ${q.arabic}`, { rtl: 1, sz: 28 });
+            (q.opts || []).forEach((o, k) => { body += P(`${String.fromCharCode(65 + k)}. ${o.text || ""}`); });
+            body += P(`Kunci: ${q.ans || "A"}`, { color: "B3862A", b: 1 });
+            body += P(`Pembahasan: ${q.exp || ""}`);
+            body += P(`Kategori: ${catName(q.category)}`, { color: "7A6A4F", sz: 18 });
+            body += P(`Kesulitan: ${diffName(q.difficulty)}`, { color: "7A6A4F", sz: 18, after: 240 });
+          });
+          const n = ss.length + 1;
+          body += P(`${n}. (Tulis pertanyaan baru di sini)`, { b: 1 });
+          ["A. ", "B. ", "C. ", "D. "].forEach(t => { body += P(t); });
+          body += P("Kunci: ", { color: "B3862A", b: 1 });
+          body += P("Pembahasan: ", { after: 240 });
+          const zip = new JSZip();
+          zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+          zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+          zip.file("word/document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+          const blob = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+          const subj = (GAME_DATA.activePack && GAME_DATA.activePack.subjectName ? GAME_DATA.activePack.subjectName : "Soal").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "_");
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob); a.download = `Template_Soal_Tuntasia_City_${subj}.docx`;
+          document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        } catch (e) { toast(e.message || String(e), "error"); }
+      }
+
+      // ---------- jendela ----------
+      function ensureModal() {
+        if (document.getElementById("modalQImport")) return;
+        const m = document.createElement("div");
+        m.id = "modalQImport";
+        m.className = "fixed inset-0 z-[70] bg-[#0b1324]/90 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto hidden";
+        m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "qiTitle");
+        document.body.appendChild(m);
+      }
+      function render() {
+        const m = document.getElementById("modalQImport");
+        const opts = buildings().map((b, i) => `<option value="${esc(b.id)}" ${b.id === defB ? "selected" : ""}>${i + 1}. ${esc(b.chapter || "")}: ${esc(bName(b))} (${(b.questions || []).length} soal)</option>`).join("");
+        m.innerHTML = `<div class="qi-card">
+          <button type="button" class="qb-pwa-x" onclick="QImport.close()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+          <h3 id="qiTitle" class="qi-title"><i class="fa-solid fa-file-import"></i> Impor Soal dari Excel / Word</h3>
+          <p class="qi-sub">Masukkan banyak soal sekaligus ke Bank Soal paket <b>${esc((GAME_DATA.activePack && GAME_DATA.activePack.subjectName) || "aktif")}</b>.</p>
+          <div class="qi-step"><span>1</span><div><p class="qi-h">Unduh template, lalu isi soalnya</p>
+            <div class="ts-row"><button type="button" class="ts-btn emerald" onclick="QImport.downloadExcel()"><i class="fa-solid fa-file-excel"></i> Template Excel</button>
+            <button type="button" class="ts-btn" style="background:#1e40af;color:#fff" onclick="QImport.downloadWord()"><i class="fa-solid fa-file-word"></i> Template Word</button>
+            <button type="button" class="ts-btn" onclick="QImport.downloadExcel(true)"><i class="fa-solid fa-download"></i> Soal gedung ini (Excel)</button></div>
+            <p class="qi-hint">Template sudah berisi contoh soal dari paket ini. Format Word: <code>1. Pertanyaan</code> → <code>A. … B. … C. … D. …</code> → <code>Kunci: B</code> → <code>Pembahasan: …</code></p></div></div>
+          <div class="qi-step"><span>2</span><div><p class="qi-h">Pilih gedung tujuan &amp; cara simpan</p>
+            <select class="ts-input" onchange="QImport.setDefault(this.value)" aria-label="Gedung tujuan">${opts}</select>
+            <p class="qi-hint">Dipakai untuk soal yang kolom/baris <b>Gedung</b>-nya kosong.</p>
+            <div class="qi-mode"><label><input type="radio" name="qiMode" value="append" ${mode === "append" ? "checked" : ""} onchange="QImport.setMode(this.value)"> Tambahkan ke soal yang sudah ada</label>
+            <label><input type="radio" name="qiMode" value="replace" ${mode === "replace" ? "checked" : ""} onchange="QImport.setMode(this.value)"> Ganti semua soal di gedung tujuan</label></div></div></div>
+          <div class="qi-step"><span>3</span><div><p class="qi-h">Unggah file atau tempel teks</p>
+            <label class="qi-drop"><input type="file" accept=".xlsx,.xls,.csv,.ods,.docx,.doc,.txt" onchange="QImport.readFile(this)"><i class="fa-solid fa-cloud-arrow-up"></i><b>Pilih file Excel / Word</b><small>.xlsx, .xls, .csv, .docx, .txt</small></label>
+            <details class="qi-paste"><summary>…atau tempel soal yang disalin dari Word / Excel</summary>
+              <textarea id="qiPaste" class="ts-input" rows="7" placeholder="1. Pertanyaan pertama&#10;A. Pilihan A&#10;B. Pilihan B&#10;C. Pilihan C&#10;D. Pilihan D&#10;Kunci: A&#10;Pembahasan: …"></textarea>
+              <div class="ts-row" style="margin-top:6px"><button type="button" class="ts-btn gold" onclick="QImport.readPaste()"><i class="fa-solid fa-wand-magic-sparkles"></i> Baca Teks</button></div></details>
+            <div id="qiStatus"></div></div></div>
+          <div id="qiPreview"></div>
+          <div class="qi-foot"><button type="button" class="ts-btn" onclick="QImport.close()">Batal</button><button type="button" id="qiDoImport" class="ts-btn gold" onclick="QImport.doImport()" disabled></button></div>
+        </div>`;
+        renderPreview();
+      }
+      function open(bId) {
+        const list = buildings();
+        defB = (bId && list.some(b => b.id === bId)) ? bId : (list[0] ? list[0].id : "");
+        items = []; sourceName = "";
+        ensureModal(); render();
+        document.getElementById("modalQImport").classList.remove("hidden");
+        // Siapkan pustaka di latar belakang
+        lib("XLSX").catch(() => {}); lib("JSZip").catch(() => {});
+      }
+      function close() { const m = document.getElementById("modalQImport"); if (m) m.classList.add("hidden"); }
+      return { open, close, readFile, readPaste, setDefault, setMode, doImport, downloadExcel, downloadWord, _parseText: parseText, _parseTable: parseTable, _items: () => items };
+    })();
+    if (typeof window !== "undefined") window.QImport = QImport;
 
     /* =======================================================================
        MODULE 20: PLATFORM BOOT — urutan aman saat aplikasi dibuka
