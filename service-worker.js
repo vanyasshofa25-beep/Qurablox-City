@@ -3,13 +3,13 @@
  * Strategi:
  *  - Halaman HTML: network-first, jatuh ke salinan cache saat offline.
  *  - Berkas lokal (manifest, ikon): cache-first.
- *  - Library CDN (Three.js, Tailwind, FontAwesome, Google Fonts): stale-while-revalidate,
+ *  - Library CDN (Three.js, FontAwesome, Google Fonts; CSS Tailwind sudah tertanam di index.html): stale-while-revalidate,
  *    disimpan saat pertama kali dimuat online sehingga game tetap bisa dibuka offline.
  *  - Halaman mengirim daftar berkas CDN yang sudah dimuat (pesan "warm") agar ikon & huruf
  *    yang terunduh sebelum Service Worker aktif ikut tersimpan untuk mode offline.
  *  - API Supabase (/rest/v1, /auth/v1): TIDAK pernah di-cache (selalu jaringan).
  */
-const VERSION = "qurablox-v11-tuntasia-city-2026-12-02";
+const VERSION = "qurablox-v12-tuntasia-city-2026-12-02";
 const CORE_CACHE = `${VERSION}-core`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const CORE_ASSETS = [
@@ -22,7 +22,6 @@ const CORE_ASSETS = [
 ];
 const CDN_ASSETS = [
   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
-  "https://cdn.tailwindcss.com",
   "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
   "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Scheherazade+New:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap"
 ];
