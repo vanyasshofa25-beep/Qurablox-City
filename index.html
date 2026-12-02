@@ -17409,6 +17409,40 @@ Silakan berikan perangkat kepada ${p.name}.`);
         renderHistoryRows();
       }
 
+      // Ringkasan streak & misi harian murid di perangkat ini
+      function renderStreakSummary(data) {
+        const tbody = document.getElementById("historyTableBody");
+        const table = tbody ? tbody.closest("table") : null;
+        if (!table) return;
+        let box = document.getElementById("teacherStreakBox");
+        if (!box) {
+          box = document.createElement("div");
+          box.id = "teacherStreakBox";
+          box.className = "mb-3 p-3 rounded-xl bg-[#101D38] border border-[#f97316]/40";
+          const host = table.parentElement;
+          host.parentElement.insertBefore(box, host);
+        }
+        const esc = QBUtil.escapeHtml;
+        const today = DailyQuests.dayKey();
+        const players = (data.players || []).filter(p => p && p.name);
+        if (!players.length) { box.classList.add("hidden"); return; }
+        box.classList.remove("hidden");
+        box.innerHTML = `<p class="text-[11px] font-black tracking-wider text-[#fdba74] mb-2"><i class="fa-solid fa-fire"></i> STREAK & MISI HARIAN MURID (perangkat ini)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">${players.map(p => {
+            const st = p.streak || {};
+            const y = new Date(); y.setDate(y.getDate() - 1);
+            const alive = st.lastDay === today || st.lastDay === DailyQuests.dayKey(y);
+            const cur = alive ? (st.count || 0) : 0;
+            const dq = (p.daily && p.daily.date === today && Array.isArray(p.daily.quests)) ? p.daily.quests : [];
+            const done = dq.filter(q => q.completed).length;
+            return `<div class="p-2 rounded-lg bg-[#0b1324] border border-[#203858] text-[11px]">
+              <p class="font-bold text-white truncate">${esc(p.name)} <span class="text-[#D9BE96] font-normal">${esc(p.class || "")}</span></p>
+              <p class="text-[#D9BE96] mt-0.5">🔥 Streak <b class="text-[#fdba74]">${cur}</b> hari • terbaik ${st.best || 0}</p>
+              <p class="text-[#D9BE96]">🎯 Misi hari ini: <b class="text-white">${done}/3</b> selesai</p>
+            </div>`;
+          }).join("")}</div>`;
+      }
+
       function renderHistoryRows() {
         const tbody = document.getElementById("historyTableBody");
         const empty = document.getElementById("historyEmptyMsg");
@@ -17416,6 +17450,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         tbody.innerHTML = "";
 
         const data = StorageManager.getData();
+        renderStreakSummary(data);
         const filtered = (data.history || []).filter(h => {
           if (!h) return false;
           if (!currentQuery) return true;
@@ -17442,7 +17477,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
             <td class="p-3 text-[#D9BE96]">${esc(h.mode)}${h.gameMode === "coop" ? ' <span class="text-[9px] text-[#93c5fd]">(Co-op)</span>' : ""}</td>
             <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full font-bold font-mono text-[11px] ${
               passed ? 'bg-[#247B69]/30 text-[#6ee7b7] border border-[#247B69]/40' : 'bg-[#D5A94F]/30 text-[#D5A94F] border border-[#D5A94F]/40'
-            }" title="KKM ${kkm}">${esc(h.score)}</span></td>
+            }" title="KKM ${kkm}">${esc(h.score)}</span>${(Number(h.maxCombo) >= 2 || h.endedByLives) ? `<span class="block mt-1 text-[9px] font-bold whitespace-nowrap">${Number(h.maxCombo) >= 2 ? `<span class="text-[#fdba74]" title="Combo terbaik">🔥x${esc(h.maxCombo)}</span>` : ""}${h.endedByLives ? ` <span class="text-rose-300" title="Ujian berakhir karena nyawa habis">💔 nyawa habis</span>` : (h.livesMax ? ` <span class="text-[#fda4af]" title="Sisa nyawa">❤️${esc(h.livesLeft)}/${esc(h.livesMax)}</span>` : "")}</span>` : ""}</td>
             <td class="p-3 text-center">
               <button type="button" data-hist-id="${esc(h.id)}" class="hist-detail-btn px-2.5 py-1 bg-[#203858] hover:bg-[#2c4c78] text-[#D9BE96] rounded-lg text-[10px] font-bold">
                 Detail
@@ -17631,9 +17666,9 @@ Silakan berikan perangkat kepada ${p.name}.`);
         }
 
         const c = QBUtil.csvCell;
-        const rows = [["ID Sesi", "Waktu", "Nama Siswa", "Kelas", "Mata Pelajaran", "Gedung", "Bab", "Mode", "Mode Game", "Skor", "KKM", "Status", "Total Soal", "Benar", "Salah", "Tidak Dijawab", "Koin", "XP", "Durasi (detik)"].map(c).join(",")];
+        const rows = [["ID Sesi", "Waktu", "Nama Siswa", "Kelas", "Mata Pelajaran", "Gedung", "Bab", "Mode", "Mode Game", "Skor", "KKM", "Status", "Total Soal", "Benar", "Salah", "Tidak Dijawab", "Koin", "XP", "Durasi (detik)", "Combo Terbaik", "Sisa Nyawa", "Nyawa Habis"].map(c).join(",")];
         data.history.filter(Boolean).forEach(h => {
-          rows.push([h.id, h.timestamp, h.playerName, h.playerClass, h.subjectName || "Ilmu Tajwid", h.buildingName, h.chapter || "", h.mode, h.gameMode || "", h.score, h.kkm !== undefined ? h.kkm : "", h.status || "", h.totalQuestions, h.correctCount, h.wrongCount !== undefined ? h.wrongCount : "", h.unansweredCount || 0, h.earnedCoins || 0, h.earnedXp || 0, h.durationSec || ""].map(c).join(","));
+          rows.push([h.id, h.timestamp, h.playerName, h.playerClass, h.subjectName || "Ilmu Tajwid", h.buildingName, h.chapter || "", h.mode, h.gameMode || "", h.score, h.kkm !== undefined ? h.kkm : "", h.status || "", h.totalQuestions, h.correctCount, h.wrongCount !== undefined ? h.wrongCount : "", h.unansweredCount || 0, h.earnedCoins || 0, h.earnedXp || 0, h.durationSec || "", h.maxCombo || 0, h.livesMax ? h.livesLeft : "", h.endedByLives ? "Ya" : (h.livesMax ? "Tidak" : "")].map(c).join(","));
         });
         QBUtil.downloadFile("\uFEFF" + rows.join("\r\n"), `Rekap_Nilai_Tuntasia_City_${new Date().toISOString().slice(0,10)}.csv`, "text/csv;charset=utf-8;");
       }
