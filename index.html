@@ -1029,6 +1029,44 @@
     .qb-pwa-st.warn { background: rgba(180,83,9,.2); border: 1px solid rgba(251,191,36,.45); color: #fde68a; }
     .qb-pwa-st i, .qb-pwa-ok i { margin-top: 2px; }
     .qb-pwa-note { font-size: 11px; color: #9fb0c8; margin-top: 10px; line-height: 1.45; }
+    /* ===== Lencana Prestasi (QBBadges) ===== */
+    .qb-badge-pop { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; text-align: left;
+      width: min(400px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 20px; color: #EDE3D0; cursor: pointer;
+      background: linear-gradient(160deg, #2a2148, #101D38); border: 2px solid #facc15; box-shadow: 0 16px 40px rgba(0,0,0,.5), 0 0 24px rgba(250,204,21,.35); }
+    .qb-badge-pop.show { animation: qbBadgeIn .55s cubic-bezier(.2,1.6,.4,1); }
+    @keyframes qbBadgeIn { from { opacity: 0; transform: translateX(-50%) translateY(-30px) scale(.8); } to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } }
+    .qb-bp-medal, .qb-bd-medal { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff;
+      background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--bc) 55%, #fff), var(--bc) 60%, color-mix(in srgb, var(--bc) 70%, #000));
+      border: 3px solid #fde68a; box-shadow: 0 0 0 3px rgba(16,29,56,.8), 0 6px 14px rgba(0,0,0,.4); text-shadow: 0 2px 2px rgba(0,0,0,.35); }
+    .qb-badge-pop .qb-bp-medal { animation: qbBadgeSpin 1s ease-out .15s; }
+    @keyframes qbBadgeSpin { from { transform: rotateY(0) scale(.6); } to { transform: rotateY(720deg) scale(1); } }
+    .qb-bp-txt { display: flex; flex-direction: column; min-width: 0; }
+    .qb-bp-txt small { font-size: 10px; font-weight: 900; letter-spacing: .08em; color: #facc15; }
+    .qb-bp-txt b { font-family: 'Fredoka', sans-serif; font-size: 18px; color: #fff; line-height: 1.15; }
+    .qb-bp-txt span { font-size: 12px; color: #D9BE96; }
+    .qb-bd-card { position: relative; width: 100%; max-width: 760px; border-radius: 24px; padding: 18px; color: #EDE3D0; margin: auto;
+      background: linear-gradient(160deg, #1B2D55, #101D38); border: 2px solid rgba(250,204,21,.55); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .qb-bd-head { display: flex; gap: 14px; align-items: center; padding-right: 34px; margin-bottom: 12px; }
+    .qb-bd-head h3 { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 21px; color: #fff; }
+    .qb-bd-head p { font-size: 12px; color: #D9BE96; } .qb-bd-head p b { color: #facc15; }
+    .qb-bd-head > div:last-child { flex: 1; min-width: 0; }
+    .qb-bd-big { width: 56px; height: 56px; border-radius: 18px; background: #facc15; color: #101D38; font-size: 28px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -4px 0 rgba(0,0,0,.18); flex: 0 0 auto; }
+    .qb-bd-bar, .qb-bd-prog { position: relative; height: 8px; border-radius: 8px; background: rgba(237,227,208,.15); overflow: hidden; margin-top: 6px; }
+    .qb-bd-bar i, .qb-bd-prog i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #f59e0b, #facc15); border-radius: 8px; }
+    .qb-bd-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .qb-bd-tabs button { font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #203858; color: #D9BE96; }
+    .qb-bd-tabs button.on { background: #facc15; color: #101D38; }
+    .qb-bd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .qb-bd-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 12px 10px; border-radius: 18px; background: rgba(11,19,36,.75); border: 1px solid #203858; }
+    .qb-bd-item.got { border-color: color-mix(in srgb, var(--bc) 60%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--bc) 16%, #0b1324), #0b1324); }
+    .qb-bd-item.lock .qb-bd-medal { background: #2b3a55; border-color: #46597a; color: #8a9bb8; box-shadow: none; text-shadow: none; }
+    .qb-bd-name { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 14px; color: #fff; margin-top: 4px; }
+    .qb-bd-item.lock .qb-bd-name { color: #b8c4d8; }
+    .qb-bd-how { font-size: 11px; line-height: 1.35; color: #9fb0c8; }
+    .qb-bd-date { font-size: 10.5px; font-weight: 800; color: #6ee7b7; margin-top: 2px; }
+    .qb-bd-prog { width: 100%; height: 14px; margin-top: 4px; }
+    .qb-bd-prog span { position: relative; display: block; font-size: 9.5px; font-weight: 900; line-height: 14px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+    @media (max-width: 480px) { .qb-bd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .qb-bd-card { padding: 14px; } .qb-bd-medal { width: 46px; height: 46px; font-size: 19px; } }
 </style>
 </head>
 <body class="relative min-h-screen bg-[#0b1324] text-[#EDE3D0] overflow-x-hidden">
@@ -1820,6 +1858,10 @@
               <button onclick="GameApp.openQuestBoard(); GameApp.toggleMobileSoloMenu(false);" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#203858] text-[#6ee7b7] text-xs font-bold flex items-center gap-2.5">
                 <i class="fa-solid fa-scroll w-4 text-center"></i>
                 <span>Papan Misi</span>
+              </button>
+              <button onclick="QBBadges.open(); GameApp.toggleMobileSoloMenu(false);" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#203858] text-[#facc15] text-xs font-bold flex items-center gap-2.5">
+                <i class="fa-solid fa-medal w-4 text-center"></i>
+                <span>Lencana</span>
               </button>
               <button onclick="GameApp.openWardrobe(); GameApp.toggleMobileSoloMenu(false);" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#203858] text-[#D5A94F] text-xs font-bold flex items-center gap-2.5">
                 <i class="fa-solid fa-shirt w-4 text-center"></i>
@@ -8777,7 +8819,7 @@ ${errMsg}`);
       const perfGov = { t0: 0, frames: 0, low: 0, high: 0 };
       let sceneCovered = false, coverTick = 0;
       const COVER_IDS = ["modalBuildingSession", "modalWardrobe", "modalQuestBoard", "modalCityMap", "modalOrnamentShop", "modalSettings",
-        "modalPauseMenu", "modalTeacherDashboard", "modalTeacherPin", "modalMyHistory", "modalTeacherGuidance", "modalSwitchPlayer", "modalSyncQueue", "modalLariKilat", "modalPwaInstall"];
+        "modalPauseMenu", "modalTeacherDashboard", "modalTeacherPin", "modalMyHistory", "modalTeacherGuidance", "modalSwitchPlayer", "modalSyncQueue", "modalLariKilat", "modalPwaInstall", "modalBadges"];
       function applyPixelRatio(target) {
         if (!renderer) return;
         if (Number.isFinite(target) && target > 0) basePixelRatio = target;
@@ -12079,7 +12121,7 @@ ${errMsg}`);
           "modalSettings", "modalTeacherGuidance", "modalAuditDetail",
           "modalSwitchPlayer", "modalMultiTouchTest", "modalStartupDiagnostics", "modalQbPreview",
           "modalGrandFinale", "modalFinaleProgress", "modalOnlineJoin", "modalSyncQueue", "modalVerify",
-          "modalPauseMenu", "modalReplayConfirm", "modalMyHistory", "modalLariKilat", "modalPwaInstall"
+          "modalPauseMenu", "modalReplayConfirm", "modalMyHistory", "modalLariKilat", "modalPwaInstall", "modalBadges"
         ];
         for (let i = 0; i < openModals.length; i++) {
           const el = document.getElementById(openModals[i]);
@@ -14002,6 +14044,7 @@ ${errMsg}`);
 
         p.coins -= cost;
         p.inventory.push(itemId);
+        p.boughtCount = (Number(p.boughtCount) || 0) + 1;
         if (!p.equipped) p.equipped = {};
         p.equipped[category] = itemId;
 
@@ -15493,6 +15536,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         if (typeof GrandFinale !== "undefined" && GrandFinale.handleEscape()) return;
         const closers = [
           ["modalReplayConfirm", () => ReplayManager.closeConfirm()],
+          ["modalBadges", () => QBBadges.close()],
           ["modalMyHistory", () => MyHistory.close()],
           ["modalPauseMenu", () => PauseMenu.close()],
           ["modalVerify", () => OnlineUI.closeVerify()],
@@ -17690,7 +17734,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
         const players = (data.players || []).filter(p => p && p.name);
         if (!players.length) { box.classList.add("hidden"); return; }
         box.classList.remove("hidden");
-        box.innerHTML = `<p class="text-[11px] font-black tracking-wider text-[#fdba74] mb-2"><i class="fa-solid fa-fire"></i> STREAK & MISI HARIAN MURID (perangkat ini)</p>
+        box.innerHTML = `<p class="text-[11px] font-black tracking-wider text-[#fdba74] mb-2"><i class="fa-solid fa-fire"></i> STREAK, MISI HARIAN & LENCANA MURID (perangkat ini)</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">${players.map(p => {
             const st = p.streak || {};
             const y = new Date(); y.setDate(y.getDate() - 1);
@@ -17702,6 +17746,7 @@ Silakan berikan perangkat kepada ${p.name}.`);
               <p class="font-bold text-white truncate">${esc(p.name)} <span class="text-[#D9BE96] font-normal">${esc(p.class || "")}</span></p>
               <p class="text-[#D9BE96] mt-0.5">🔥 Streak <b class="text-[#fdba74]">${cur}</b> hari • terbaik ${st.best || 0}</p>
               <p class="text-[#D9BE96]">🎯 Misi hari ini: <b class="text-white">${done}/3</b> selesai</p>
+              <p class="text-[#D9BE96]">🏅 Lencana: <b class="text-[#facc15]">${QBBadges.countOf(p)}/${QBBadges.total()}</b></p>
             </div>`;
           }).join("")}</div>`;
       }
@@ -24419,6 +24464,7 @@ module.exports = QRCode;
         } else {
           info.innerHTML = `${esc(p.name || "Pemain")} • ${esc(p.class || "-")} • Level ${esc(p.level || 1)} • <i class="fa-solid fa-coins text-[#F5C542]"></i> ${esc(p.coins || 0)} • Putaran ${round}`;
         }
+        try { document.querySelectorAll("#modalPauseMenu [data-badge-count]").forEach(el => { el.textContent = `${QBBadges.countOf(p)}/${QBBadges.total()}`; }); } catch (e) {}
         document.querySelectorAll("#modalPauseMenu [data-solo-only]").forEach(b => b.classList.toggle("hidden", coop));
         document.querySelectorAll("#modalPauseMenu [data-coop-only]").forEach(b => b.classList.toggle("hidden", !coop));
         const fs = document.getElementById("pauseFsLabel");
@@ -25116,6 +25162,199 @@ module.exports = QRCode;
     if (typeof window !== "undefined") window.QBCoach = QBCoach;
 
     /* =======================================================================
+       MODULE 34: LENCANA PRESTASI (QBBadges)
+       Dihitung otomatis dari data pemain (riwayat, combo, streak, koin, dll).
+       Lencana baru: simpan di p.badges {id: waktu}, +10 koin, tampilkan popup.
+       ======================================================================= */
+    const QBBadges = (() => {
+      const esc = (v) => QBUtil.escapeHtml(v);
+      const REWARD = 10;
+      const LARI = "Mini-Game Lari Kilat";
+      let timer = null, queue = [], showing = false, viewIdx = 0;
+      const sk = () => { try { return QBWorld.isSekolah(); } catch (e) { return false; } };
+      function histOf(d, p) {
+        return (d.history || []).filter(h => h && h.playerId === p.id && (h.playerName || h.studentName) === p.name);
+      }
+      function ctxOf(d, p) {
+        const H = histOf(d, p);
+        const quizH = H.filter(h => h.mode !== LARI && h.status !== "MINI-GAME");
+        let nB = 5; try { nB = ContentManager.listBuildings().length || 5; } catch (e) {}
+        let nNpc = 7; try { nNpc = NPC_DATA.length || 7; } catch (e) {}
+        const passed = Array.isArray(p.challengeRewardedBuildings) ? new Set(p.challengeRewardedBuildings).size : 0;
+        const maxC = H.reduce((m, h) => Math.max(m, Number(h.maxCombo) || 0), 0);
+        const correct = H.reduce((s, h) => s + (Number(h.correctCount) || 0), 0);
+        const best = Math.max((p.streak && p.streak.best) || 0, (p.streak && p.streak.count) || 0);
+        return { p, H, quizH, nB, nNpc, passed, maxC, correct, best };
+      }
+      const DEFS = [
+        { id: "first", icon: "fa-shoe-prints", color: "#34d399", name: "Langkah Pertama", how: () => "Jawab benar 1 soal di gedung mana saja.", prog: c => [Math.min(1, c.correct), 1] },
+        { id: "combo5", icon: "fa-fire", color: "#fb923c", name: "Combo Hebat", how: () => "Raih combo x5 dalam satu permainan.", prog: c => [c.maxC, 5] },
+        { id: "combo10", icon: "fa-fire-flame-curved", color: "#ef4444", name: "Combo Legendaris", how: () => "Raih combo x10 dalam satu permainan.", prog: c => [c.maxC, 10] },
+        { id: "perfect", icon: "fa-star", color: "#facc15", name: "Nilai Sempurna", how: () => "Dapat nilai 100 di latihan atau ujian (minimal 5 soal).", prog: c => [c.quizH.some(h => Number(h.score) >= 100 && (Number(h.totalQuestions) || 0) >= 5) ? 1 : 0, 1] },
+        { id: "pass1", icon: "fa-award", color: "#38bdf8", name: "Tuntas Pertama", how: () => "Lulus ujian di satu gedung.", prog: c => [Math.min(1, c.passed), 1] },
+        { id: "passAll", icon: "fa-crown", color: "#D5A94F", name: "Penakluk Kota", how: c => `Lulus ujian di semua ${c.nB} gedung.`, prog: c => [c.passed, c.nB] },
+        { id: "quiz10", icon: "fa-book-open-reader", color: "#a78bfa", name: "Rajin Berlatih", how: () => "Selesaikan 10 latihan atau ujian.", prog: c => [c.quizH.length, 10] },
+        { id: "streak3", icon: "fa-calendar-check", color: "#f97316", name: "Api Semangat", how: () => "Selesaikan misi harian 3 hari berturut-turut.", prog: c => [c.best, 3] },
+        { id: "streak7", icon: "fa-calendar-days", color: "#dc2626", name: "Pantang Menyerah", how: () => "Selesaikan misi harian 7 hari berturut-turut.", prog: c => [c.best, 7] },
+        { id: "daily", icon: "fa-bullseye", color: "#22c55e", name: "Misi Tuntas", how: () => "Klaim semua misi harian dalam satu hari.", prog: c => [c.p.daily && c.p.daily.bonusClaimed ? 1 : 0, 1] },
+        { id: "lari", icon: "fa-person-running", color: "#fb923c", name: "Pelari Pemula", how: () => "Selesaikan satu putaran Lari Kilat di Arena.", prog: c => [c.H.some(h => h.mode === LARI) ? 1 : 0, 1] },
+        { id: "lari10", icon: "fa-bolt", color: "#eab308", name: "Kilat Sempurna", how: () => "Jawab 10 dari 10 soal benar di Lari Kilat.", prog: c => [(c.p.minigame && c.p.minigame.best) || 0, 10] },
+        { id: "books", icon: "fa-book", color: "#14b8a6", name: () => sk() ? "Pemburu Buku" : "Pemburu Kitab", how: () => `Temukan 5 ${sk() ? "buku" : "kitab"} tersembunyi di kota.`, prog: c => [(c.p.booksFound || []).length, 5] },
+        { id: "npc", icon: "fa-handshake", color: "#ec4899", name: "Sahabat Warga", how: c => `Bantu ${c.nNpc} warga dengan menjawab kuis mereka.`, prog: c => [(c.p.npcTriviaRewarded || []).length, c.nNpc] },
+        { id: "style", icon: "fa-shirt", color: "#8b5cf6", name: "Gaya Keren", how: () => "Beli satu barang di Lemari Gaya.", prog: c => [(c.p.boughtCount || 0) > 0 ? 1 : 0, 1] },
+        { id: "level5", icon: "fa-ranking-star", color: "#60a5fa", name: "Bintang Kelas", how: () => "Capai Level 5.", prog: c => [Number(c.p.level) || 1, 5] },
+        { id: "coins500", icon: "fa-coins", color: "#f5c542", name: "Saudagar Koin", how: () => "Kumpulkan 500 koin sekaligus.", prog: c => [Number(c.p.coins) || 0, 500] }
+      ];
+      const nameOf = (b) => typeof b.name === "function" ? b.name() : b.name;
+      function countOf(p) { return p && p.badges ? DEFS.filter(b => p.badges[b.id]).length : 0; }
+
+      // Periksa semua pemain bernama; simpan lencana baru.
+      // Memakai snapshot baca-saja (peekData) dan hanya menghitung ulang bila data berubah, agar ringan.
+      let lastSig = "";
+      function sigOf(d, idxs) {
+        return (d.history || []).length + "|" + idxs.map(i => {
+          const p = d.players[i]; if (!p) return "";
+          return [p.name, p.coins, p.level, (p.booksFound || []).length, (p.npcTriviaRewarded || []).length, (p.challengeRewardedBuildings || []).length,
+            p.minigame ? p.minigame.best : 0, p.boughtCount || 0, p.daily ? p.daily.bonusClaimed : 0, p.streak ? p.streak.best : 0, countOf(p)].join(",");
+        }).join(";");
+      }
+      function check(force) {
+        let d; try { d = StorageManager.peekData(); } catch (e) { return []; }
+        const n = d.gameMode === "coop" ? Math.max(2, Math.min(4, d.coopPlayerCount || 2)) : 1;
+        const idxs = d.gameMode === "coop" ? Array.from({ length: n }, (_, i) => i) : [d.activePlayerIndex || 0];
+        const sig = sigOf(d, idxs);
+        if (!force && sig === lastSig) return [];
+        lastSig = sig;
+        const found = [];
+        idxs.forEach(i => {
+          const p = d.players[i];
+          if (!p || !p.name) return;
+          const have = p.badges || {};
+          const c = ctxOf(d, p);
+          DEFS.forEach(b => { if (!have[b.id]) { const [cur, max] = b.prog(c); if (cur >= max) found.push({ b, idx: i, who: p.name }); } });
+        });
+        if (!found.length) return [];
+        const w = StorageManager.getData();
+        const fresh = [];
+        found.forEach(f => {
+          const p = w.players[f.idx];
+          if (!p) return;
+          if (!p.badges || typeof p.badges !== "object") p.badges = {};
+          if (p.badges[f.b.id]) return;
+          p.badges[f.b.id] = Date.now();
+          p.coins = (Number(p.coins) || 0) + REWARD;
+          fresh.push(f);
+        });
+        if (fresh.length) {
+          StorageManager.setData(w);
+          try { GameApp.updateHudStats(); } catch (e) {}
+          announce(fresh, w.gameMode === "coop");
+        }
+        return fresh.map(f => f.b.id);
+      }
+
+      // ---------- popup lencana baru ----------
+      function announce(list, coop) {
+        if (list.length > 3) {
+          queue.push({ many: list.length, who: coop ? "" : list[0].who, idx: list[0].idx });
+        } else list.forEach(f => queue.push(Object.assign({ coop }, f)));
+        if (!showing) next();
+      }
+      function next() {
+        const it = queue.shift();
+        const el = ensurePop();
+        if (!it) { showing = false; el.classList.add("hidden"); return; }
+        showing = true;
+        let html;
+        if (it.many) {
+          html = `<div class="qb-bp-medal" style="--bc:#D5A94F"><i class="fa-solid fa-medal"></i></div>
+            <div class="qb-bp-txt"><small>LENCANA BARU!</small><b>${it.many} lencana sekaligus</b><span>+${it.many * REWARD} koin • ketuk untuk melihat</span></div>`;
+        } else {
+          html = `<div class="qb-bp-medal" style="--bc:${it.b.color}"><i class="fa-solid ${it.b.icon}"></i></div>
+            <div class="qb-bp-txt"><small>LENCANA BARU!${it.coop ? ` • ${esc(it.who)}` : ""}</small><b>${esc(nameOf(it.b))}</b><span>${esc((() => { const pd = StorageManager.peekData(); return it.b.how(ctxOf(pd, pd.players[it.idx] || pd.players[0])); })())} • +${REWARD} koin</span></div>`;
+        }
+        el.innerHTML = html;
+        el.dataset.idx = it.idx || 0;
+        el.classList.remove("hidden", "show"); void el.offsetWidth; el.classList.add("show");
+        try { GameAudio.playLevelUp(); } catch (e) {}
+        clearTimeout(el._t);
+        el._t = setTimeout(next, 3600);
+      }
+      function ensurePop() {
+        let el = document.getElementById("qbBadgePop");
+        if (!el) {
+          el = document.createElement("button");
+          el.type = "button"; el.id = "qbBadgePop"; el.className = "qb-badge-pop hidden";
+          el.setAttribute("aria-live", "polite");
+          el.addEventListener("click", () => { clearTimeout(el._t); queue = []; showing = false; el.classList.add("hidden"); open(Number(el.dataset.idx) || 0); });
+          document.body.appendChild(el);
+        }
+        return el;
+      }
+
+      // ---------- koleksi lencana ----------
+      function ensureModal() {
+        if (document.getElementById("modalBadges")) return;
+        const m = document.createElement("div");
+        m.id = "modalBadges";
+        m.className = "fixed inset-0 z-[66] bg-[#0b1324]/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto hidden";
+        m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "badgesTitle");
+        m.innerHTML = `<div class="qb-bd-card"><button type="button" class="qb-pwa-x" onclick="QBBadges.close()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button><div id="badgesBody"></div></div>`;
+        m.addEventListener("click", (e) => { if (e.target === m) close(); });
+        document.body.appendChild(m);
+      }
+      function render() {
+        const body = document.getElementById("badgesBody"); if (!body) return;
+        const d = StorageManager.getData();
+        const coop = d.gameMode === "coop";
+        const n = coop ? Math.max(2, Math.min(4, d.coopPlayerCount || 2)) : 1;
+        const p = d.players[viewIdx] || d.players[0];
+        const c = ctxOf(d, p);
+        const got = countOf(p);
+        const tabs = coop ? `<div class="qb-bd-tabs">${Array.from({ length: n }, (_, i) => d.players[i] && d.players[i].name ? `<button type="button" class="${i === viewIdx ? "on" : ""}" onclick="QBBadges.open(${i})">${esc(d.players[i].name)}</button>` : "").join("")}</div>` : "";
+        const fmt = (t) => { try { return new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
+        body.innerHTML = `
+          <div class="qb-bd-head"><div class="qb-bd-big"><i class="fa-solid fa-medal"></i></div>
+            <div><h3 id="badgesTitle">Lencana Prestasi</h3><p>${esc(p.name || "Pemain")} • <b>${got}</b> dari ${DEFS.length} lencana</p>
+            <div class="qb-bd-bar"><i style="width:${Math.round(got / DEFS.length * 100)}%"></i></div></div></div>
+          ${tabs}
+          <div class="qb-bd-grid">${DEFS.map(b => {
+            const t = p.badges && p.badges[b.id];
+            const [cur, max] = b.prog(c);
+            const showProg = !t && max > 1;
+            return `<div class="qb-bd-item ${t ? "got" : "lock"}" style="--bc:${b.color}">
+              <div class="qb-bd-medal"><i class="fa-solid ${t ? b.icon : "fa-lock"}"></i></div>
+              <p class="qb-bd-name">${esc(nameOf(b))}</p>
+              <p class="qb-bd-how">${esc(b.how(c))}</p>
+              ${t ? `<p class="qb-bd-date"><i class="fa-solid fa-check"></i> ${fmt(t)}</p>` : showProg ? `<div class="qb-bd-prog"><i style="width:${Math.min(100, Math.round(cur / max * 100))}%"></i><span>${Math.min(cur, max)}/${max}</span></div>` : ""}
+            </div>`;
+          }).join("")}</div>
+          <p class="qb-pwa-note">Setiap lencana baru memberi +${REWARD} koin. Lencana tersimpan di perangkat ini dan terlihat di laporan guru.</p>`;
+      }
+      function open(idx) {
+        check(true);
+        const pop = document.getElementById("qbBadgePop");
+        if (pop) { clearTimeout(pop._t); pop.classList.add("hidden"); }
+        queue = []; showing = false;
+        const d = StorageManager.getData();
+        viewIdx = Number.isInteger(idx) ? idx : (d.gameMode === "coop" ? 0 : (d.activePlayerIndex || 0));
+        ensureModal();
+        render();
+        document.getElementById("modalBadges").classList.remove("hidden");
+        try { GameAudio.playClick(); } catch (e) {}
+      }
+      function close() { const m = document.getElementById("modalBadges"); if (m) m.classList.add("hidden"); }
+      function inGame() { const hud = document.getElementById("gameHudContainer"); return hud && !hud.classList.contains("hidden"); }
+      function init() {
+        if (timer) return;
+        try { const oc = DailyQuests.claim; DailyQuests.claim = function () { const r = oc.apply(this, arguments); setTimeout(() => check(true), 50); return r; }; } catch (e) {}
+        timer = setInterval(() => { if (inGame()) { try { check(); } catch (e) { console.warn("QBBadges", e); } } }, 1500);
+      }
+      return { init, check, open, close, countOf, total: () => DEFS.length, defs: DEFS };
+    })();
+    if (typeof window !== "undefined") window.QBBadges = QBBadges;
+
+    /* =======================================================================
        MODULE 20: PLATFORM BOOT — urutan aman saat aplikasi dibuka
        1) Bila LocalStorage kosong/rusak, coba pulihkan dari salinan IndexedDB
           SEBELUM GameApp membaca data (tidak pernah menghapus data lama).
@@ -25149,6 +25388,7 @@ module.exports = QRCode;
         try { GrandFinale.init(); } catch (e) { console.warn("GrandFinale.init", e); }
         try { PwaManager.init(); } catch (e) { console.warn("PwaManager.init", e); }
         try { QBCoach.init(); } catch (e) { console.warn("QBCoach.init", e); }
+        try { QBBadges.init(); } catch (e) { console.warn("QBBadges.init", e); }
         try { NetStatus.render(); } catch (e) {}
         (async () => {
           try { await BackendConfig.loadDeploymentFile(); } catch (e) {}
@@ -27237,6 +27477,7 @@ module.exports = QRCode;
         <button type="button" class="qb-pause-btn" data-coop-only onclick="PauseMenu.action('team')"><i class="fa-solid fa-users"></i><span>Status Tim</span></button>
         <button type="button" class="qb-pause-btn finale" data-solo-only onclick="PauseMenu.action('finale')"><i class="fa-solid fa-crown"></i><span id="pauseFinaleLabel">Grand Finale</span></button>
         <button type="button" class="qb-pause-btn" onclick="PauseMenu.action('history')"><i class="fa-solid fa-chart-column"></i><span>Riwayatku</span></button>
+        <button type="button" class="qb-pause-btn badge" onclick="PauseMenu.close(); QBBadges.open()"><i class="fa-solid fa-medal"></i><span>Lencana <b data-badge-count></b></span></button>
         <button type="button" class="qb-pause-btn" onclick="PauseMenu.action('settings')"><i class="fa-solid fa-gear"></i><span>Pengaturan</span></button>
         <button type="button" class="qb-pause-btn" onclick="PauseMenu.action('fullscreen')"><i class="fa-solid fa-expand"></i><span id="pauseFsLabel">Layar Penuh</span></button>
         <button type="button" class="qb-pause-btn" data-music-toggle onclick="BgMusic.toggle()"><i class="fa-solid fa-music"></i><span data-music-label>Musik</span></button>
