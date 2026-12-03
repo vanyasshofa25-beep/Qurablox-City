@@ -943,6 +943,43 @@
     #sessionContentArea > *, [id^="vpSessionModal_P"] > *:not(:first-child) { zoom: var(--qb-text-zoom); }
     .qb-tool-btn { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-width: 2.25rem; height: 2.25rem; padding: 0 .55rem; border-radius: .75rem; background: #203858; color: #F3E5AB; font-weight: 900; font-size: 12px; border: 1px solid rgba(213,169,79,.4); }
     .qb-tool-btn:hover { background: #2c4c78; color: #fff; }
+    /* QBTrans: tombol, menu bahasa & panel terjemahan (ringkas, tidak menutupi teks asli) */
+    /* HP: alat baca (A−, A+, Baca, Terjemah) pindah ke baris kedua agar judul gedung tidak terhimpit */
+    @media (max-width: 600px) {
+      #sessionHeaderRow { flex-wrap: wrap; row-gap: .6rem; }
+      #sessionHeaderRow > .qb-sess-title { flex: 1 1 0; }
+      #sessionHeaderRow > .qb-read-tools { order: 3; width: 100%; justify-content: flex-end; }
+    }
+    .qb-tool-btn.qb-trans.is-on { background: #247B69; color: #fff; }
+    .qb-tr-cur:empty { display: none; }
+    .qb-tr-cur { font-size: 10px; font-weight: 900; padding: 0 .3rem; border-radius: .4rem; background: rgba(255,255,255,.18); }
+    .qb-tr-menu { position: fixed; z-index: 2147482000; width: 220px; max-width: calc(100vw - 16px); padding: .45rem; border-radius: 1rem; background: #101D38; border: 1px solid rgba(213,169,79,.55); box-shadow: 0 14px 34px rgba(3,8,20,.55); }
+    .qb-tr-menu-t { font-size: 11px; font-weight: 700; color: #D9BE96; margin: .15rem .35rem .4rem; }
+    .qb-tr-menu button { display: flex; align-items: center; gap: .55rem; width: 100%; padding: .55rem .6rem; border-radius: .7rem; font-size: 13px; font-weight: 800; color: #F3E5AB; text-align: left; }
+    .qb-tr-menu button:hover, .qb-tr-menu button.on { background: #203858; color: #fff; }
+    .qb-tr-menu button small { font-weight: 600; color: #D9BE96; }
+    .qb-tr-menu button.off { color: #fca5a5; font-size: 12px; }
+    .qb-tr-code { display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.4rem; border-radius: .45rem; background: #247B69; color: #fff; font-size: 10px; font-weight: 900; }
+    .qb-tr-panel { margin: .25rem 0 .5rem; padding: .6rem .75rem .7rem; border-radius: 1rem; background: rgba(36,123,105,.14); border: 1px solid rgba(110,231,183,.38); color: #EDE3D0; font-size: 13px; line-height: 1.6; max-height: 38vh; overflow-y: auto; overscroll-behavior: contain; }
+    .qb-tr-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; position: sticky; top: -.6rem; margin: -.6rem -.75rem .2rem; padding: .5rem .75rem .35rem; background: #13363a; border-radius: 1rem 1rem 0 0; z-index: 1; }
+    .qb-tr-title { font-size: 12px; font-weight: 800; color: #6ee7b7; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .qb-tr-title b { color: #fff; }
+    .qb-tr-actions { display: inline-flex; gap: .35rem; flex-shrink: 0; }
+    .qb-tr-btn { display: inline-flex; align-items: center; gap: .3rem; height: 1.9rem; min-width: 1.9rem; justify-content: center; padding: 0 .55rem; border-radius: .6rem; background: #203858; color: #F3E5AB; font-size: 11px; font-weight: 800; }
+    .qb-tr-btn:hover, .qb-tr-btn.is-on { background: #247B69; color: #fff; }
+    .qb-tr-note { font-size: 10.5px; color: #9fd8c4; margin: 0 0 .35rem; direction: ltr; text-align: left; }
+    .qb-tr-body p { margin: .3rem 0; }
+    .qb-tr-body .qb-tr-q, .qb-tr-body .qb-tr-fbt { font-weight: 800; color: #fff; }
+    .qb-tr-opt { display: flex; gap: .45rem; align-items: baseline; }
+    .qb-tr-key { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; border-radius: .4rem; background: #203858; color: #F3E5AB; font-size: 11px; font-weight: 900; }
+    .qb-tr-term { color: #F3E5AB; font-weight: 800; }
+    .qb-tr-lit { font-style: italic; color: #F3E5AB; unicode-bidi: isolate; }
+    .qb-tr-ar { font-family: 'Scheherazade New', 'Amiri', serif; font-size: 1.25em; color: #F3E5AB; unicode-bidi: isolate; direction: rtl; padding: 0 .15rem; }
+    .qb-tr-panel[dir="rtl"] .qb-tr-body { font-family: 'Scheherazade New', 'Amiri', 'Plus Jakarta Sans', serif; font-size: 16px; line-height: 1.9; text-align: right; }
+    .qb-tr-panel[dir="rtl"] .qb-tr-head { direction: ltr; }
+    .qb-tr-loading, .qb-tr-err { color: #D9BE96; font-size: 12px; }
+    .qb-tr-retry { margin-top: .4rem; }
+    @media (max-width: 480px) { .qb-tr-btn-l { display: none; } .qb-tr-panel { max-height: 34vh; font-size: 12.5px; } }
     .qb-speak.is-on { background: linear-gradient(135deg, #f97316, #f59e0b); color: #fff; border-color: transparent; animation: qbSpeakPulse 1.2s ease-in-out infinite; }
     @keyframes qbSpeakPulse { 50% { box-shadow: 0 0 0 5px rgba(249,115,22,.25); } }
     /* HP miring: jendela materi/soal memenuhi layar dengan kepala ringkas agar isi mudah di-scroll */
@@ -3142,8 +3179,8 @@
       <div id="sessionAccentBar" class="qb-modal-accent mb-4"></div>
 
       <!-- Session Header -->
-      <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#D5A94F]/20">
-        <div class="flex items-start gap-3 min-w-0">
+      <div id="sessionHeaderRow" class="flex items-start justify-between gap-3 pb-4 border-b border-[#D5A94F]/20">
+        <div class="qb-sess-title flex items-start gap-3 min-w-0">
           <div id="sessionBuildingIcon" class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl text-white shadow-lg flex-shrink-0" style="background: linear-gradient(135deg,#247B69,#155E63);">
             <i class="fa-solid fa-book-open"></i>
           </div>
@@ -3160,6 +3197,7 @@
           <button type="button" class="qb-tool-btn" onclick="QBRead.zoom(-1)" title="Perkecil tulisan" aria-label="Perkecil tulisan">A−</button>
           <button type="button" class="qb-tool-btn" onclick="QBRead.zoom(1)" title="Perbesar tulisan" aria-label="Perbesar tulisan">A+</button>
           <button type="button" id="qbSpeakBtn" class="qb-tool-btn qb-speak" onclick="QBRead.toggleSpeak()" title="Bacakan soal / materi" aria-label="Bacakan soal atau materi"><i class="fa-solid fa-volume-high"></i><span class="hidden sm:inline">Baca</span></button>
+          <button type="button" id="qbTransBtn" class="qb-tool-btn qb-trans" onclick="QBTrans.menu(this)" title="Terjemahkan materi / soal (English · العربية)" aria-label="Terjemahkan materi atau soal" aria-haspopup="menu"><i class="fa-solid fa-language"></i><span class="hidden sm:inline">Terjemah</span><span class="qb-tr-cur"></span></button>
         </div>
         <button onclick="GameApp.closeBuildingSession()" class="w-9 h-9 rounded-full bg-[#203858] text-[#D9BE96] hover:text-white hover:bg-[#2c4c78] flex items-center justify-center flex-shrink-0" title="Tutup &amp; kembali ke kota">
           <i class="fa-solid fa-xmark"></i>
@@ -6773,7 +6811,7 @@
       function cleanText(el) {
         if (!el) return "";
         const c = el.cloneNode(true);
-        c.querySelectorAll('[dir="rtl"], [lang="ar"], .font-arabic, .qb-arabic-box, .arabic-inline, button, i, script, style').forEach(x => x.remove());
+        c.querySelectorAll('[dir="rtl"], [lang="ar"], .font-arabic, .qb-arabic-box, .arabic-inline, .qb-tr-panel, button, i, script, style').forEach(x => x.remove());
         return (c.innerText || c.textContent || "").replace(/\s+\n/g, "\n").replace(/[ \t]+/g, " ").trim();
       }
       function currentText() {
@@ -6825,6 +6863,451 @@
       return { zoom, toggleSpeak, stop, speak, currentText, supported };
     })();
     if (typeof window !== "undefined") window.QBRead = QBRead;
+
+    /* =======================================================================
+       QBTrans — Terjemahan sesuai permintaan (English / العربية) untuk materi & soal
+       - Muncul hanya saat murid menekan tombol "Terjemah"; teks asli tidak diubah.
+       - Istilah tajwid, nama gedung & tulisan Arab dikunci agar makna tidak bergeser.
+       - Urutan mesin: simpanan perangkat → penerjemah bawaan Chrome (offline) → layanan daring.
+       ======================================================================= */
+    const QBTrans = (() => {
+      const LANGS = {
+        en: { label: "English", short: "EN", voice: /^en/i, voiceName: "bahasa Inggris" },
+        ar: { label: "العربية", short: "AR", voice: /^ar/i, voiceName: "bahasa Arab" }
+      };
+      const CACHE_KEY = "qb_tr_cache_v1";
+      const AR_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+      const AR_RUN = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\s\u064B-\u065F\u0670]*/g;
+      // [varian Indonesia..., English, العربية]
+      const GLOSSARY = [
+        [["hukum bacaan", "hukum tajwid"], "tajwid rule", "حكم التجويد"],
+        [["ilmu tajwid", "tajwid"], "Tajwid", "التجويد"],
+        [["alif lam qamariyyah", "alif lam qamariyah", "al qamariyyah", "al-qamariyyah"], "Alif Lam Qamariyyah", "اللام القمرية"],
+        [["alif lam syamsiyyah", "alif lam syamsiyah", "al syamsiyyah", "al-syamsiyyah"], "Alif Lam Shamsiyyah", "اللام الشمسية"],
+        [["alif lam ta'rif", "alif lam ma'rifah"], "Alif Lam Ta'rif (definite article)", "ال التعريف"],
+        [["huruf qamariyyah", "huruf qamariyah"], "Qamariyyah letters", "الحروف القمرية"],
+        [["huruf syamsiyyah", "huruf syamsiyah"], "Shamsiyyah letters", "الحروف الشمسية"],
+        [["qamariyyah", "qamariyah"], "Qamariyyah", "القمرية"],
+        [["syamsiyyah", "syamsiyah"], "Shamsiyyah", "الشمسية"],
+        [["alif lam"], "Alif Lam", "الألف واللام"],
+        [["idzhar halqi", "izhar halqi"], "Izhar Halqi", "الإظهار الحلقي"],
+        [["idzhar syafawi", "izhar syafawi"], "Izhar Shafawi", "الإظهار الشفوي"],
+        [["idzhar", "izhar"], "Izhar", "الإظهار"],
+        [["idgham bighunnah", "idgham bi ghunnah", "idgham bigunnah"], "Idgham with ghunnah", "الإدغام بغنة"],
+        [["idgham bilaghunnah", "idgham bila ghunnah", "idgham bilagunnah"], "Idgham without ghunnah", "الإدغام بلا غنة"],
+        [["idgham mimi", "idgham mitslain", "idgham mutamatsilain"], "Idgham Mithlayn", "إدغام المثلين"],
+        [["idgham"], "Idgham", "الإدغام"],
+        [["ikhfa syafawi", "ikhfa' syafawi"], "Ikhfa Shafawi", "الإخفاء الشفوي"],
+        [["ikhfa haqiqi", "ikhfa' haqiqi"], "Ikhfa Haqiqi", "الإخفاء الحقيقي"],
+        [["ikhfa'", "ikhfa"], "Ikhfa", "الإخفاء"],
+        [["iqlab"], "Iqlab", "الإقلاب"],
+        [["huruf qalqalah"], "Qalqalah letters", "حروف القلقلة"],
+        [["qalqalah sughra"], "Qalqalah Sughra", "القلقلة الصغرى"],
+        [["qalqalah kubra"], "Qalqalah Kubra", "القلقلة الكبرى"],
+        [["qalqalah"], "Qalqalah", "القلقلة"],
+        [["ghunnah", "gunnah"], "Ghunnah (nasal sound)", "الغنة"],
+        [["berdengung", "dengung"], "nasal sound (ghunnah)", "الغنة"],
+        [["mad thabi'i", "mad thobi'i", "mad tabi'i", "mad asli"], "Madd Tabi'i (natural prolongation)", "المد الطبيعي"],
+        [["mad wajib muttashil", "mad wajib"], "Madd Wajib Muttasil", "المد الواجب المتصل"],
+        [["mad jaiz munfashil", "mad jaiz"], "Madd Ja'iz Munfasil", "المد الجائز المنفصل"],
+        [["mad 'aridh lissukun", "mad aridh lissukun", "mad 'aridh"], "Madd 'Arid lis-Sukun", "المد العارض للسكون"],
+        [["mad 'iwadh", "mad iwadh"], "Madd 'Iwad", "مد العوض"],
+        [["mad lazim"], "Madd Lazim", "المد اللازم"],
+        [["mad far'i"], "Madd Far'i", "المد الفرعي"],
+        [["huruf mad"], "Madd letters", "حروف المد"],
+        [["nun mati", "nun sukun", "nun sakinah"], "Nun Sakinah (nun with sukun)", "النون الساكنة"],
+        [["mim mati", "mim sukun", "mim sakinah"], "Mim Sakinah (mim with sukun)", "الميم الساكنة"],
+        [["tanwin"], "Tanwin", "التنوين"],
+        [["sukun"], "Sukun", "السكون"],
+        [["bertasydid", "tasydid", "syaddah"], "Shaddah", "الشدة"],
+        [["berharakat", "harakat"], "harakah", "حركات"],
+        [["fathah", "fatha"], "Fathah", "الفتحة"],
+        [["kasrah"], "Kasrah", "الكسرة"],
+        [["dhammah", "dammah"], "Dammah", "الضمة"],
+        [["huruf halqi", "huruf halq"], "throat letters (huruf halqi)", "الحروف الحلقية"],
+        [["huruf isti'la", "huruf istila"], "Isti'la letters (heavy letters)", "حروف الاستعلاء"],
+        [["huruf istifal"], "Istifal letters (light letters)", "حروف الاستفال"],
+        [["huruf hijaiyah", "huruf hijaiyyah"], "Hijaiyah letters (Arabic alphabet)", "الحروف الهجائية"],
+        [["makharijul huruf", "makhraj"], "Makhraj (point of articulation)", "مخارج الحروف"],
+        [["tanda waqaf"], "Waqf sign", "علامة الوقف"],
+        [["waqaf lazim"], "Waqf Lazim", "الوقف اللازم"],
+        [["waqaf jaiz"], "Waqf Ja'iz", "الوقف الجائز"],
+        [["waqaf mu'anaqah", "waqaf muanaqah"], "Waqf Mu'anaqah", "وقف المعانقة"],
+        [["waqaf mamnu'", "waqaf mamnu"], "Waqf Mamnu'", "الوقف الممنوع"],
+        [["waqaf kafi"], "Waqf Kafi", "الوقف الكافي"],
+        [["waqaf"], "Waqf (stopping)", "الوقف"],
+        [["hamzah washal", "hamzah wasal"], "Hamzat al-Wasl", "همزة الوصل"],
+        [["hamzah qatha'", "hamzah qatha", "hamzah qath'i"], "Hamzat al-Qat'", "همزة القطع"],
+        [["washal", "wasal"], "Wasl (continuing)", "الوصل"],
+        [["tafkhim"], "Tafkhim (heavy pronunciation)", "التفخيم"],
+        [["tarqiq"], "Tarqiq (light pronunciation)", "الترقيق"],
+        [["bacaan gharib", "gharib"], "Gharib (rare readings)", "الغريب"],
+        [["imalah"], "Imalah", "الإمالة"],
+        [["isymam"], "Ishmam", "الإشمام"],
+        [["tashil", "tashiil"], "Tashil", "التسهيل"],
+        [["saktah"], "Saktah (brief pause)", "السكتة"],
+        [["naql"], "Naql", "النقل"],
+        [["lafaz allah", "lafadz allah", "lafal allah", "lafzul jalalah", "lafdzul jalalah"], "the word Allah (Lafz al-Jalalah)", "لفظ الجلالة"],
+        [["allah swt", "allah subhanahu wa ta'ala"], "Allah (Glorified and Exalted is He)", "الله سبحانه وتعالى"],
+        [["rasulullah saw", "nabi muhammad saw"], "Prophet Muhammad ﷺ", "النبي محمد ﷺ"],
+        [["al-qur'an", "al-quran", "al qur'an", "al quran", "alquran", "al-qur’an"], "the Qur'an", "القرآن"]
+      ];
+      // huruf hijaiyah: "huruf ra" → letter Ra (ر) / حرف الراء
+      [["alif", "ا", "الألف"], ["ba", "ب", "الباء"], ["ta", "ت", "التاء"], ["tsa", "ث", "الثاء"], ["jim", "ج", "الجيم"],
+       ["kha", "خ", "الخاء"], ["dal", "د", "الدال"], ["dzal", "ذ", "الذال"], ["ra", "ر", "الراء"], ["zai", "ز", "الزاي"],
+       ["sin", "س", "السين"], ["syin", "ش", "الشين"], ["shad", "ص", "الصاد"], ["dhad", "ض", "الضاد"], ["tha", "ط", "الطاء"],
+       ["zha", "ظ", "الظاء"], ["'ain", "ع", "العين"], ["ghain", "غ", "الغين"], ["fa", "ف", "الفاء"], ["qaf", "ق", "القاف"],
+       ["kaf", "ك", "الكاف"], ["lam", "ل", "اللام"], ["mim", "م", "الميم"], ["nun", "ن", "النون"], ["wau", "و", "الواو"],
+       ["ya", "ي", "الياء"], ["hamzah", "ء", "الهمزة"]].forEach(([lat, ch, nm]) => {
+        GLOSSARY.push([["huruf " + lat], `the letter ${lat.replace(/^'?./, c => c.toUpperCase())} (${ch})`, `حرف ${nm}`]);
+      });
+
+      let glossRe = null, glossMap = null, extraNames = [];
+      function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]"); }
+      function buildGloss() {
+        let names = [];
+        try { names = Object.values((typeof GAME_DATA !== "undefined" && GAME_DATA.buildings) || {}).map(b => b && b.name).filter(Boolean); } catch (e) {}
+        try { const t = (document.getElementById("sessionBuildingTitle") || {}).textContent; if (t) names.push(t.trim()); } catch (e) {}
+        const key = names.join("|");
+        if (glossRe && key === extraNames.join("|")) return;
+        extraNames = names;
+        glossMap = new Map();
+        const alts = [];
+        names.forEach(n => { glossMap.set(n.toLowerCase(), [n, n]); alts.push(n); });
+        let sk = false;
+        try { sk = typeof QBWorld !== "undefined" && QBWorld.isSekolah(); } catch (e) {}
+        // Kota Qurani: "hukum" berarti hukum bacaan (bukan hukum negara)
+        const list = sk ? GLOSSARY : GLOSSARY.concat([[["hukum"], "rule", "حكم"]]);
+        list.forEach(([vars, en, ar]) => vars.forEach(v => { if (!glossMap.has(v.toLowerCase())) { glossMap.set(v.toLowerCase().replace(/’/g, "'"), [en, ar]); alts.push(v); } }));
+        alts.sort((a, b) => b.length - a.length);
+        glossRe = new RegExp("(^|[^\\p{L}'])(" + alts.map(escRe).join("|") + ")(?=$|[^\\p{L}])", "giu");
+      }
+      function protectGloss(text, prot) {
+        buildGloss();
+        let out = text.replace(glossRe, (m, pre, term) => {
+          const g = glossMap.get(term.toLowerCase().replace(/’/g, "'"));
+          if (!g) return m;
+          const k = prot.push({ g, src: term }) - 1;
+          return `${pre}[[${k}]]`;
+        });
+        // Kota Qurani: bunyi/transliterasi dalam tanda kutip ('al-syamsu') dibiarkan apa adanya
+        let sk = false;
+        try { sk = typeof QBWorld !== "undefined" && QBWorld.isSekolah(); } catch (e) {}
+        if (!sk) out = out.replace(/(^|[\s(])(['‘"“][^'"‘’“”\n]{1,32}?['’"”])(?=$|[\s.,;:!?)])/g, (m, pre, lit) => `${pre}[[${prot.push({ lit }) - 1}]]`);
+        return out;
+      }
+
+      // ---- Ambil teks dari tampilan (tulisan Arab diganti penanda agar tidak ikut diterjemahkan) ----
+      function extractText(el, prot) {
+        if (!el) return "";
+        const c = el.cloneNode(true);
+        c.querySelectorAll('script, style, svg, .qb-tr-panel, i[class*="fa-"], button').forEach(x => x.remove());
+        c.querySelectorAll('[dir="rtl"], [lang="ar"], .font-arabic, .qb-arabic-box, .arabic-inline, .arabic-content').forEach(x => {
+          const t = (x.textContent || "").replace(/\s+/g, " ").trim();
+          if (!t) { x.remove(); return; }
+          const k = prot.push({ ar: t }) - 1;
+          x.replaceWith(document.createTextNode(` [[${k}]] `));
+        });
+        const host = document.createElement("div");
+        host.style.cssText = "position:fixed;left:-10000px;top:0;width:640px;opacity:0;pointer-events:none;";
+        host.appendChild(c);
+        document.body.appendChild(host);
+        let txt = "";
+        try { txt = c.innerText || c.textContent || ""; } finally { host.remove(); }
+        // sisa huruf Arab lepas (di luar elemen berpenanda) juga dikunci
+        txt = txt.replace(AR_RUN, m => { const t = m.trim(); if (!t) return m; const k = prot.push({ ar: t }) - 1; return ` [[${k}]] `; });
+        return txt.replace(/[ \t]+/g, " ");
+      }
+      function visible(el) { return el && !el.classList.contains("hidden") && el.offsetParent !== null; }
+      function currentView() {
+        const prot = [];
+        const quiz = document.getElementById("sessionContent_quiz");
+        if (visible(quiz) && visible(document.getElementById("quizQuestionCardWrap"))) {
+          const segs = [];
+          const one = s => s.replace(/\s*\n+\s*/g, " ").trim();
+          segs.push({ kind: "q", text: one(extractText(document.getElementById("quizQuestionText"), prot)) });
+          const snip = document.getElementById("quizArabicSnippet");
+          if (visible(snip) && (snip.textContent || "").trim()) { const k = prot.push({ ar: snip.textContent.replace(/\s+/g, " ").trim() }) - 1; segs.push({ kind: "ar", text: `[[${k}]]` }); }
+          document.querySelectorAll("#quizOptionsContainer button").forEach(b => {
+            const key = (b.getAttribute("data-key") || "").trim();
+            const label = one(extractText(b.querySelector(".flex-1") || b, prot)).replace(/^[A-E]\s*[.)]?\s+/, "");
+            if (label) segs.push({ kind: "opt", prefix: key, text: label });
+          });
+          const fb = document.getElementById("quizFeedbackBox");
+          if (visible(fb)) {
+            const t1 = one(extractText(document.getElementById("quizFeedbackTitle"), prot));
+            const t2 = one(extractText(document.getElementById("quizFeedbackExplanation"), prot));
+            if (t1) segs.push({ kind: "fbt", text: t1 });
+            if (t2) segs.push({ kind: "fb", text: t2 });
+          }
+          return { view: "quiz", anchor: document.getElementById("quizQuestionCardWrap"), segs, prot };
+        }
+        const mat = document.getElementById("sessionContent_materi");
+        const body = document.getElementById("sessionMateriBody");
+        if (visible(mat) && body) {
+          const segs = extractText(body, prot).split(/\n+/).map(s => s.trim()).filter(Boolean).map(t => ({ kind: "p", text: t }));
+          return { view: "materi", anchor: body, segs, prot };
+        }
+        return null;
+      }
+
+      // ---- Mesin terjemahan ----
+      let cache = {};
+      try { cache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}") || {}; } catch (e) { cache = {}; }
+      function saveCache() {
+        try {
+          let keys = Object.keys(cache);
+          let size = keys.reduce((n, k) => n + (cache[k] || "").length, 0);
+          while (size > 350000 && keys.length) { const k = keys.shift(); size -= (cache[k] || "").length; delete cache[k]; }
+          localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+        } catch (e) {}
+      }
+      function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + s.length; }
+      const builtins = {};
+      const withTimeout = (pr, ms) => Promise.race([pr, new Promise(res => setTimeout(() => res(null), ms))]);
+      async function viaBuiltin(text, tl) {
+        try {
+          if (builtins[tl] === false || typeof Translator === "undefined" || !Translator.availability) return null;
+          if (!builtins[tl]) {
+            const a = await withTimeout(Translator.availability({ sourceLanguage: "id", targetLanguage: tl }), 2500);
+            if (a !== "available") { builtins[tl] = false; return null; } // hanya bila model sudah ada di perangkat (offline)
+            builtins[tl] = await withTimeout(Translator.create({ sourceLanguage: "id", targetLanguage: tl }), 4000);
+            if (!builtins[tl]) { builtins[tl] = false; return null; }
+          }
+          return await withTimeout(builtins[tl].translate(text), 8000);
+        } catch (e) { builtins[tl] = false; return null; }
+      }
+      async function viaOnline(text, tl) {
+        const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctl ? setTimeout(() => ctl.abort(), 12000) : null;
+        try {
+          const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=id&tl=" + tl + "&dt=t&q=" + encodeURIComponent(text);
+          const r = await fetch(url, { credentials: "omit", signal: ctl ? ctl.signal : undefined });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const d = await r.json();
+          return (d && d[0] || []).map(x => (x && x[0]) || "").join("");
+        } finally { if (timer) clearTimeout(timer); }
+      }
+      async function translateChunk(text, tl) {
+        const key = tl + "|" + hash(text);
+        if (cache[key]) return cache[key];
+        let out = await viaBuiltin(text, tl);
+        if (!out) {
+          if (typeof navigator !== "undefined" && navigator.onLine === false) throw new Error("offline");
+          out = await viaOnline(text, tl);
+        }
+        if (out) { cache[key] = out; saveCache(); }
+        return out;
+      }
+      const needsMt = t => /\p{L}{2,}/u.test(t.replace(/\[\[\s*\d+\s*\]\]/g, ""));
+      async function translateSegs(segs, prot, tl) {
+        const lines = segs.map(s => protectGloss(s.text, prot));
+        const todo = lines.map((l, i) => needsMt(l) ? i : -1).filter(i => i >= 0);
+        const out = lines.slice();
+        let chunk = [], len = 0;
+        const flush = async () => {
+          if (!chunk.length) return;
+          const res = (await translateChunk(chunk.map(i => lines[i]).join("\n"), tl)) || "";
+          const parts = res.split(/\n/);
+          if (parts.length === chunk.length) chunk.forEach((i, k) => { out[i] = parts[k]; });
+          else for (const i of chunk) out[i] = await translateChunk(lines[i], tl); // jumlah baris berubah → per baris
+          chunk = []; len = 0;
+        };
+        for (const i of todo) {
+          if (len + lines[i].length > 1200) await flush();
+          chunk.push(i); len += lines[i].length + 1;
+        }
+        await flush();
+        return out;
+      }
+
+      // ---- Tampilan panel ----
+      const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      function restore(str, prot, tl) {
+        return esc(str).replace(/\[\[\s*(\d+)\s*\]\]/g, (m, n, off, all) => {
+          const p = prot[+n];
+          if (!p) return "";
+          if (p.ar) return `<span class="qb-tr-ar" dir="rtl" lang="ar">${esc(p.ar)}</span>`;
+          if (p.lit) return `<span class="qb-tr-lit" dir="ltr">${esc(p.lit)}</span>`;
+          let term = tl === "ar" ? p.g[1] : p.g[0];
+          // sudah di dalam kurung → tanpa keterangan tambahan agar tidak "((…))"
+          if (/\(\s*$/.test(all.slice(Math.max(0, off - 3), off))) term = term.replace(/\s*\([^)]*\)\s*$/, "");
+          return `<b class="qb-tr-term">${esc(term)}</b>`;
+        }).replace(/\s{2,}/g, " ").trim();
+      }
+      let state = { lang: null, sig: "", busy: false, timer: null, speaking: false };
+      function panel() { return document.getElementById("qbTrPanel"); }
+      function ensurePanel(v) {
+        let p = panel();
+        if (!p) {
+          p = document.createElement("div");
+          p.id = "qbTrPanel";
+          p.className = "qb-tr-panel";
+          p.setAttribute("aria-live", "polite");
+        }
+        // materi: di atas isi materi; soal: di bawah kartu soal (pilihan jawaban tidak terdorong)
+        if (v.view === "materi") { if (p.nextElementSibling !== v.anchor) v.anchor.parentNode.insertBefore(p, v.anchor); }
+        else if (p.previousElementSibling !== v.anchor) v.anchor.parentNode.insertBefore(p, v.anchor.nextSibling);
+        return p;
+      }
+      function header(tl) {
+        const L = LANGS[tl];
+        return `<div class="qb-tr-head">
+          <span class="qb-tr-title"><i class="fa-solid fa-language"></i> Terjemahan · <b>${L.label}</b></span>
+          <span class="qb-tr-actions">
+            <button type="button" class="qb-tr-btn" data-tr-speak title="Dengarkan terjemahan" aria-label="Dengarkan terjemahan"><i class="fa-solid fa-volume-high"></i><span class="qb-tr-btn-l">Dengar</span></button>
+            <button type="button" class="qb-tr-btn" data-tr-close title="Tutup terjemahan" aria-label="Tutup terjemahan"><i class="fa-solid fa-xmark"></i></button>
+          </span>
+        </div>
+        <p class="qb-tr-note">Terjemahan otomatis. Istilah tajwid &amp; tulisan Arab tidak diubah — teks asli tetap menjadi acuan.</p>`;
+      }
+      function wire(p) {
+        const s = p.querySelector("[data-tr-speak]"); if (s) s.onclick = e => { e.stopPropagation(); toggleSpeak(); };
+        const c = p.querySelector("[data-tr-close]"); if (c) c.onclick = e => { e.stopPropagation(); close(); };
+        const r = p.querySelector("[data-tr-retry]"); if (r) r.onclick = e => { e.stopPropagation(); render(true); };
+      }
+      async function render(force) {
+        if (!state.lang || state.busy) return;
+        const v = currentView();
+        if (!v) { const p = panel(); if (p) p.remove(); state.sig = ""; return; }
+        const sig = v.view + "|" + state.lang + "|" + v.segs.map(s => s.text).join("\n");
+        if (!force && sig === state.sig && panel()) return;
+        state.sig = sig;
+        stopSpeak();
+        const tl = state.lang;
+        const p = ensurePanel(v);
+        p.setAttribute("dir", tl === "ar" ? "rtl" : "ltr");
+        p.setAttribute("lang", tl);
+        p.innerHTML = header(tl) + `<div class="qb-tr-body qb-tr-loading"><i class="fa-solid fa-spinner fa-spin"></i> Menerjemahkan…</div>`;
+        wire(p);
+        state.busy = true;
+        try {
+          const out = await translateSegs(v.segs, v.prot, tl);
+          if (state.sig !== sig || !state.lang) return;
+          const html = v.segs.map((s, i) => {
+            const t = restore(out[i] || s.text, v.prot, tl);
+            if (s.kind === "q") return `<p class="qb-tr-q">${t}</p>`;
+            if (s.kind === "ar") return `<p class="qb-tr-arline">${t}</p>`;
+            if (s.kind === "opt") return `<p class="qb-tr-opt"><span class="qb-tr-key">${esc(s.prefix || "")}</span>${t}</p>`;
+            if (s.kind === "fbt") return `<p class="qb-tr-fbt">${t}</p>`;
+            return `<p>${t}</p>`;
+          }).join("");
+          p.innerHTML = header(tl) + `<div class="qb-tr-body">${html}</div>`;
+          wire(p);
+          // pertama kali dibuka: pastikan panel terlihat (tanpa menggeser bila sudah tampak)
+          if (state.reveal) { state.reveal = false; try { p.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }
+        } catch (e) {
+          if (state.sig !== sig) return;
+          const off = (e && e.message === "offline") || (typeof navigator !== "undefined" && navigator.onLine === false);
+          p.innerHTML = header(tl) + `<div class="qb-tr-body qb-tr-err"><i class="fa-solid fa-wifi"></i> ${off
+            ? "Terjemahan membutuhkan internet saat pertama kali. Bagian yang sudah pernah diterjemahkan bisa dibuka lagi tanpa internet."
+            : "Terjemahan belum berhasil."} <button type="button" class="qb-tr-btn qb-tr-retry" data-tr-retry><i class="fa-solid fa-rotate-right"></i> Coba lagi</button></div>`;
+          wire(p);
+          // tidak dicoba ulang otomatis (hemat kuota/baterai); murid menekan "Coba lagi" atau isi berganti
+        } finally { state.busy = false; }
+      }
+      function watch() {
+        clearInterval(state.timer);
+        state.timer = setInterval(() => {
+          const m = document.getElementById("modalBuildingSession");
+          if (!m || m.classList.contains("hidden")) { close(); return; }
+          if (!state.busy) render(false);
+        }, 700);
+      }
+      function open(tl) {
+        if (!LANGS[tl]) return;
+        hideMenu();
+        state.lang = tl; state.sig = ""; state.reveal = true;
+        const v = currentView();
+        if (!v) { try { QBNotice.show({ title: "Terjemahan", body: "Buka materi atau soal dulu, lalu tekan Terjemah.", kind: "info", icon: "fa-language" }); } catch (e) {} state.lang = null; return; }
+        render(true);
+        watch();
+        updateBtn();
+      }
+      function close() {
+        clearInterval(state.timer); state.timer = null;
+        stopSpeak();
+        state.lang = null; state.sig = "";
+        const p = panel(); if (p) p.remove();
+        hideMenu(); updateBtn();
+      }
+      function updateBtn() {
+        const b = document.getElementById("qbTransBtn");
+        if (b) { b.classList.toggle("is-on", !!state.lang); const s = b.querySelector(".qb-tr-cur"); if (s) s.textContent = state.lang ? LANGS[state.lang].short : ""; }
+      }
+
+      // ---- Menu pilihan bahasa ----
+      function hideMenu() { const m = document.getElementById("qbTrMenu"); if (m) m.remove(); document.removeEventListener("pointerdown", outside, true); }
+      function outside(e) { const m = document.getElementById("qbTrMenu"); if (m && !m.contains(e.target) && !(e.target.closest && e.target.closest("#qbTransBtn"))) hideMenu(); }
+      function menu(btn) {
+        if (document.getElementById("qbTrMenu")) { hideMenu(); return; }
+        const m = document.createElement("div");
+        m.id = "qbTrMenu";
+        m.className = "qb-tr-menu";
+        m.setAttribute("role", "menu");
+        m.innerHTML = `<p class="qb-tr-menu-t">Terjemahkan materi / soal ke:</p>`
+          + Object.keys(LANGS).map(k => `<button type="button" role="menuitem" data-tl="${k}" class="${state.lang === k ? "on" : ""}"><span class="qb-tr-code">${LANGS[k].short}</span>${LANGS[k].label}${k === "ar" ? " <small>(Arab)</small>" : ""}</button>`).join("")
+          + (state.lang ? `<button type="button" role="menuitem" data-tl="off" class="off"><i class="fa-solid fa-xmark"></i> Tutup terjemahan</button>` : "");
+        document.body.appendChild(m);
+        m.querySelectorAll("button").forEach(b => b.onclick = () => { const t = b.getAttribute("data-tl"); if (t === "off") close(); else open(t); });
+        const r = (btn || document.getElementById("qbTransBtn")).getBoundingClientRect();
+        const w = m.offsetWidth;
+        m.style.top = Math.round(r.bottom + 6) + "px";
+        m.style.left = Math.round(Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w))) + "px";
+        setTimeout(() => document.addEventListener("pointerdown", outside, true), 0);
+      }
+
+      // ---- Suara terjemahan ----
+      function setSpeakBtn(on) { state.speaking = on; const b = document.querySelector("#qbTrPanel [data-tr-speak]"); if (b) b.classList.toggle("is-on", on); }
+      function stopSpeak() { if (state.speaking) { try { window.speechSynthesis.cancel(); } catch (e) {} } setSpeakBtn(false); }
+      function getVoices() {
+        return new Promise(res => {
+          const s = window.speechSynthesis; let v = s.getVoices() || [];
+          if (v.length) return res(v);
+          const t = setTimeout(() => res(s.getVoices() || []), 1200);
+          s.addEventListener && s.addEventListener("voiceschanged", () => { clearTimeout(t); res(s.getVoices() || []); }, { once: true });
+        });
+      }
+      async function toggleSpeak() {
+        if (state.speaking) { stopSpeak(); return; }
+        const tl = state.lang, p = panel();
+        if (!tl || !p) return;
+        if (!(typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined")) {
+          try { QBNotice.show({ title: "Suara belum didukung", body: "Perangkat/browser ini belum mendukung pembaca suara.", kind: "warn" }); } catch (e) {} return;
+        }
+        const body = p.querySelector(".qb-tr-body");
+        if (!body || body.classList.contains("qb-tr-loading") || body.classList.contains("qb-tr-err")) return;
+        const voices = await getVoices();
+        const L = LANGS[tl];
+        const voice = voices.find(v => L.voice.test(v.lang) && /google|natural|online/i.test(v.name)) || voices.find(v => L.voice.test(v.lang)) || null;
+        if (!voice) {
+          try { QBNotice.show({ title: `Suara ${L.voiceName} belum terpasang`, body: `Tulisan terjemahan tetap bisa dibaca. Pasang suara ${L.voiceName} di pengaturan perangkat (Text-to-Speech) untuk mendengarkannya.`, kind: "warn", icon: "fa-volume-xmark", ms: 7000 }); } catch (e) {}
+          return;
+        }
+        try { if (typeof QBRead !== "undefined") QBRead.stop(); } catch (e) {}
+        const blocks = Array.from(body.querySelectorAll("p")).map(x => {
+          let t = (x.textContent || "").trim();
+          if (tl !== "ar") t = t.replace(AR_RUN, " ").replace(/\s{2,}/g, " ").trim();
+          return t;
+        }).filter(t => /\p{L}/u.test(t));
+        const parts = [];
+        blocks.forEach(b => b.split(/(?<=[.!?؟])\s+/).forEach(s => { s = s.trim(); if (s) parts.push(s); }));
+        if (!parts.length) return;
+        const synth = window.speechSynthesis;
+        synth.cancel();
+        setSpeakBtn(true);
+        parts.forEach((t, i) => {
+          const u = new SpeechSynthesisUtterance(t);
+          u.lang = voice.lang; u.voice = voice; u.rate = 0.92;
+          if (i === parts.length - 1) { u.onend = () => setSpeakBtn(false); u.onerror = () => setSpeakBtn(false); }
+          synth.speak(u);
+        });
+        try { BgMusic.setDuck && BgMusic.setDuck(0.2); } catch (e) {}
+      }
+
+      return { menu, open, close, isOpen: () => !!state.lang, _currentView: currentView, _protect: protectGloss };
+    })();
+    if (typeof window !== "undefined") window.QBTrans = QBTrans;
 
     /* =======================================================================
        MODULE 4: QUESTS DATA (MAIN & SIDE MISSIONS)
