@@ -667,12 +667,33 @@
 
     /* ===== v5: Grand Finale, sertifikat, online, status sinkronisasi ===== */
     .qb-net-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem; border-radius: 999px; font-size: 10px; font-weight: 700; background: rgba(16,29,56,.88); border: 1px solid rgba(213,169,79,.35); color: #EDE3D0; backdrop-filter: blur(8px); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .qb-net-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: 12px; color: #EDE3D0; }
     .qb-net-pill:hover { border-color: rgba(213,169,79,.7); }
     .qb-net-dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; box-shadow: 0 0 0 2px rgba(255,255,255,.08); }
     .gf-hud-btn { position: relative; border-color: rgba(245,197,66,.55) !important; color: #F5C542 !important; }
     .gf-hud-btn em { font-style: normal; font-size: 9px; font-weight: 800; margin-left: .15rem; color: #EDE3D0; opacity: .85; }
     .gf-hud-btn.is-ready { animation: gfPulse 1.6s ease-in-out infinite; background: linear-gradient(135deg, rgba(245,197,66,.35), rgba(36,123,105,.35)) !important; }
     @keyframes gfPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(245,197,66,.55); } 50% { box-shadow: 0 0 0 8px rgba(245,197,66,0); } }
+    /* ===================== Notifikasi ringkas (pengganti alert) ===================== */
+    #qbNotices { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 50%; transform: translateX(-50%); z-index: 2147483000; width: min(360px, calc(100vw - 20px)); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+    .qb-nt { pointer-events: auto; display: flex; align-items: center; gap: 9px; padding: 7px 8px 7px 10px; border-radius: 14px; background: rgba(16,29,56,.95); border: 1px solid rgba(213,169,79,.55); box-shadow: 0 8px 22px rgba(0,0,0,.4); color: #EDE3D0; font-size: 12px; line-height: 1.35; backdrop-filter: blur(6px); cursor: pointer; animation: qbNtIn .28s cubic-bezier(.2,1.3,.4,1); }
+    .qb-nt.out { animation: qbNtOut .22s ease-in forwards; }
+    .qb-nt > i { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 13px; background: rgba(213,169,79,.18); color: #F5C542; }
+    .qb-nt.ok { border-color: rgba(78,205,196,.6); } .qb-nt.ok > i { background: rgba(36,123,105,.35); color: #6ee7b7; }
+    .qb-nt.warn { border-color: rgba(251,191,36,.6); } .qb-nt.warn > i { background: rgba(180,83,9,.3); color: #fbbf24; }
+    .qb-nt.err { border-color: rgba(251,113,133,.6); } .qb-nt.err > i { background: rgba(136,19,55,.4); color: #fda4af; }
+    .qb-nt-txt { flex: 1 1 auto; min-width: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+    .qb-nt-txt b { color: #fff; font-weight: 800; }
+    .qb-nt-txt span { display: block; color: #D9BE96; font-size: 11px; }
+    .qb-nt-act { flex: 0 0 auto; padding: 5px 10px; border-radius: 10px; background: #D5A94F; color: #101D38; font-weight: 800; font-size: 11px; }
+    .qb-book-toast { padding: 8px 14px 8px 8px; max-width: min(340px, calc(100vw - 20px)); }
+    #hudBookToast { width: max-content; max-width: calc(100vw - 20px); }
+    @media (max-width: 480px), (max-height: 480px) { .qb-book-toast-sub { display: none; } }
+    .qb-nt-x { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 999px; color: #94a3b8; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+    @keyframes qbNtIn { from { opacity: 0; transform: translateY(-12px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes qbNtOut { to { opacity: 0; transform: translateY(-8px) scale(.96); } }
+    @media (prefers-reduced-motion: reduce) { .qb-nt, .qb-nt.out { animation: none; } }
+    body.gf-active #qbNotices { visibility: hidden; }
     #finaleToast { position: fixed; left: 50%; top: 5.5rem; transform: translateX(-50%); z-index: 65; display: flex; align-items: center; gap: .75rem; padding: .7rem .9rem; border-radius: 1rem; background: linear-gradient(135deg, #101D38, #1B2D55); border: 1px solid rgba(245,197,66,.7); color: #EDE3D0; box-shadow: 0 18px 40px rgba(0,0,0,.45); width: max-content; max-width: min(460px, calc(100vw - 2rem)); }
     #finaleToast > i { color: #F5C542; font-size: 1.4rem; }
     #finaleToast b { display: block; color: #fff; font-size: 13px; }
@@ -799,7 +820,9 @@
     .gf-replay .gf-btn span { display: inline !important; }
 
     /* HUD: label tombol disembunyikan di layar < 1280px kecuali tombol Menu; hint tur 360° tidak tampil saat bermain */
-    @media (max-width: 1279px) { #hudSoloMasterContainer .qb-hud-btn:not(.qb-hud-menu) > span { display: none; } }
+    @media (max-width: 1439px) { #hudSoloMasterContainer .qb-hud-btn:not(.qb-hud-menu) > span { display: none; } }
+    #hudPlayerClass { white-space: nowrap; }
+    [id^="vpPlayerClass_"] { white-space: nowrap; flex-shrink: 0; margin-left: 4px; }
     .qb-hud-menu > span { display: inline !important; }
     @media (max-width: 420px) { .qb-hud-menu { padding-left: .55rem !important; padding-right: .55rem !important; font-size: 11px !important; gap: .3rem !important; } }
     #showcaseHint.hidden { display: none !important; }
@@ -823,6 +846,21 @@
        HP (tegak & miring) • Tablet • Laptop • Smartboard (1080p, 2K, 4K) */
     :root { --qbz: 1; }
     /* Co-op: bilah alat tengah dipindah ke garis pemisah bila layar dibagi atas-bawah */
+    .qb-vp-narrow > div:first-child { padding: 4px; gap: 4px; }
+    .qb-vp-narrow [id^="btnPlayerMenu_"] { padding: .35rem .5rem !important; }
+    .qb-vp-narrow [id^="btnPlayerMenu_"] > span, .qb-vp-narrow [id^="chevronPlayerMenu_"] { display: none !important; }
+    .qb-vp-narrow [id^="btnPlayerMenu_"] + div { right: 0; }
+    .qb-vp-narrow > div:first-child > div:last-child { margin-right: 0 !important; }
+    .qb-vp-narrow > div:first-child > div:first-child { min-width: 0; flex: 0 1 auto; }
+    .qb-vp-narrow [id^="vpPlayerName_"] { max-width: 56px !important; }
+    .qb-vp-narrow [id^="vpAvatarBox_"] { display: none !important; }
+    .qb-vp-narrow > div:last-child { padding: 4px !important; }
+    .qb-vp-narrow [id^="vpPrompt_"] { position: absolute; left: 50%; bottom: calc(100% + 2px); margin: 0 !important; translate: -50% 0; max-width: calc(100% - 8px); }
+    .qb-vp-narrow > div:first-child > div:first-child [id^="vpBooksCount_"] { font-size: 9px; }
+    #splitScreenCenterMenu.qb-center-compact > button:not(:first-child):not(:last-child) { display: none; }
+    #splitScreenCenterMenu.qb-center-compact { padding: .2rem .35rem; }
+    #splitScreenCenterMenu.qb-center-mini > button:not(:last-child) { display: none; }
+    #splitScreenCenterMenu.qb-center-mini { padding: .15rem; top: .25rem; }
     #splitScreenCenterMenu.qb-center-mid { top: 50% !important; transform: translate(-50%, -50%) !important; }
     /* Petunjuk keyboard Co-op di bawah bilah tengah (tidak menutupi tombol AKSI/LOMPAT P1 di bawah) */
     #splitScreenControlsHint { bottom: auto !important; top: 2.6rem; }
@@ -1014,19 +1052,24 @@
     .qb-pwa-note { font-size: 11px; color: #9fb0c8; margin-top: 10px; line-height: 1.45; }
     /* ===== Lencana Prestasi (QBBadges) ===== */
     .qb-badge-pop { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; text-align: left;
-      width: min(400px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 20px; color: #EDE3D0; cursor: pointer;
+      width: min(340px, calc(100vw - 20px)); padding: 7px 12px 7px 8px; border-radius: 16px; color: #EDE3D0; cursor: pointer; gap: 10px;
       background: linear-gradient(160deg, #2a2148, #101D38); border: 2px solid #facc15; box-shadow: 0 16px 40px rgba(0,0,0,.5), 0 0 24px rgba(250,204,21,.35); }
     .qb-badge-pop.show { animation: qbBadgeIn .55s cubic-bezier(.2,1.6,.4,1); }
     @keyframes qbBadgeIn { from { opacity: 0; transform: translateX(-50%) translateY(-30px) scale(.8); } to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } }
     .qb-bp-medal, .qb-bd-medal { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff;
       background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--bc) 55%, #fff), var(--bc) 60%, color-mix(in srgb, var(--bc) 70%, #000));
       border: 3px solid #fde68a; box-shadow: 0 0 0 3px rgba(16,29,56,.8), 0 6px 14px rgba(0,0,0,.4); text-shadow: 0 2px 2px rgba(0,0,0,.35); }
-    .qb-badge-pop .qb-bp-medal { animation: qbBadgeSpin 1s ease-out .15s; }
+    .qb-badge-pop .qb-bp-medal { animation: qbBadgeSpin 1s ease-out .15s; width: 38px; height: 38px; font-size: 16px; border-width: 2px; }
     @keyframes qbBadgeSpin { from { transform: rotateY(0) scale(.6); } to { transform: rotateY(720deg) scale(1); } }
     .qb-bp-txt { display: flex; flex-direction: column; min-width: 0; }
     .qb-bp-txt small { font-size: 10px; font-weight: 900; letter-spacing: .08em; color: #facc15; }
     .qb-bp-txt b { font-family: 'Fredoka', sans-serif; font-size: 18px; color: #fff; line-height: 1.15; }
     .qb-bp-txt span { font-size: 12px; color: #D9BE96; }
+    #qbNotices .qb-badge-pop { position: relative; top: auto; left: auto; transform: none; width: 100%; pointer-events: auto; }
+    #qbNotices .qb-badge-pop.show { animation: qbNtIn .35s cubic-bezier(.2,1.3,.4,1); }
+    #qbNotices .qb-badge-pop.hidden { display: none; }
+    .qb-badge-pop .qb-bp-txt b { font-size: 15px; }
+    .qb-badge-pop .qb-bp-txt span { font-size: 11px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .qb-bd-card { position: relative; width: 100%; max-width: 760px; border-radius: 24px; padding: 18px; color: #EDE3D0; margin: auto;
       background: linear-gradient(160deg, #1B2D55, #101D38); border: 2px solid rgba(250,204,21,.55); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
     .qb-bd-head { display: flex; gap: 14px; align-items: center; padding-right: 34px; margin-bottom: 12px; }
@@ -2555,17 +2598,17 @@
 
     <!-- Book Collection In-Game Toast Banner (Pop-up without alert) -->
     <div id="hudBookToast" class="absolute top-16 sm:top-20 left-1/2 -translate-x-1/2 pointer-events-none transition-all duration-500 opacity-0 transform -translate-y-6 z-50">
-      <div class="glass-navy px-5 sm:px-6 py-3.5 sm:py-4 rounded-3xl border-2 border-[#D5A94F] shadow-2xl flex items-center gap-3 sm:gap-4 bg-gradient-to-r from-[#101D38]/95 via-[#0b1324]/95 to-[#247B69]/40 backdrop-blur-md">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#D5A94F] to-[#f5c05f] text-[#101D38] flex items-center justify-center text-xl sm:text-2xl shadow-lg animate-bounce">
+      <div class="qb-book-toast glass-navy rounded-2xl border border-[#D5A94F] shadow-2xl flex items-center gap-2.5 bg-gradient-to-r from-[#101D38]/95 via-[#0b1324]/95 to-[#247B69]/40 backdrop-blur-md">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#D5A94F] to-[#f5c05f] text-[#101D38] flex items-center justify-center text-base shadow-lg">
           <i class="fa-solid fa-book-quran"></i>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#D5A94F] text-[#101D38] uppercase tracking-wider">KITAB TAJWID DITEMUKAN!</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#D5A94F] text-[#101D38] uppercase tracking-wider">KITAB ILMU DITEMUKAN!</span>
             <span id="hudBookToastProgress" class="text-xs font-mono font-bold text-[#6ee7b7] bg-[#247B69]/30 px-2 py-0.5 rounded-full border border-[#247B69]/50">1/5</span>
           </div>
-          <h4 id="hudBookToastTitle" class="font-display text-sm sm:text-base font-bold text-white mt-1">Juz Amma & Kaidah Idzhar</h4>
-          <p class="text-[10px] sm:text-[11px] text-[#D9BE96]">Tersimpan dalam koleksi. Kumpulkan kelima kitab untuk klaim hadiah!</p>
+          <h4 id="hudBookToastTitle" class="font-display text-sm font-bold text-white mt-0.5">Juz Amma & Kaidah Idzhar</h4>
+          <p class="qb-book-toast-sub text-[10px] text-[#D9BE96]">Tersimpan di koleksi. Kumpulkan semua kitab untuk hadiah!</p>
         </div>
       </div>
     </div>
@@ -2757,9 +2800,9 @@
     <div class="glass-navy max-w-5xl w-full rounded-3xl p-5 sm:p-8 border-[#D5A94F]/40 shadow-2xl relative my-6 flex flex-col max-h-[92vh]">
       
       <!-- Modal Header -->
-      <div class="flex items-center justify-between pb-4 border-b border-[#203858]">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-[#D5A94F]/20 text-[#D5A94F] flex items-center justify-center text-lg shadow">
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-[#203858]">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-[#D5A94F]/20 text-[#D5A94F] flex items-center justify-center text-lg shadow">
             <i class="fa-solid fa-chalkboard-user"></i>
           </div>
           <div>
@@ -2767,7 +2810,7 @@
             <p class="text-[11px] text-[#D9BE96]">Pusat pengelolaan gedung, mapel, materi, bank soal acak, ujian, rekap nilai &amp; backup — <span id="tsActivePackLabel" class="text-[#D5A94F] font-bold">Ilmu Tajwid</span></p>
           </div>
         </div>
-        <button onclick="TeacherAndSync.closeTeacherDashboard()" class="w-8 h-8 rounded-full bg-[#203858] text-[#D9BE96] hover:text-white flex items-center justify-center">
+        <button onclick="TeacherAndSync.closeTeacherDashboard()" class="w-8 h-8 shrink-0 rounded-full bg-[#203858] text-[#D9BE96] hover:text-white flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -3510,7 +3553,7 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <div class="flex items-center gap-3 mb-5">
+      <div class="flex items-center gap-3 mb-5" style="padding-right:2.25rem">
         <div class="w-10 h-10 rounded-xl bg-[#D5A94F]/20 text-[#D5A94F] flex items-center justify-center text-xl shadow">
           <i class="fa-solid fa-store"></i>
         </div>
@@ -3922,6 +3965,75 @@
   </div>
 
   <script>
+    /* =======================================================================
+       QBNotice: notifikasi kecil di atas layar, tidak menghalangi permainan.
+       Menggantikan jendela alert() bawaan browser yang menutup layar dan
+       harus ditekan OK. Ketuk notifikasi untuk menutupnya.
+       ======================================================================= */
+    const QBNotice = (() => {
+      const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      function kindOf(t) {
+        if (/gagal|tidak dapat|tidak valid|error|penuh|ditolak/i.test(t)) return "err";
+        if (/mohon|belum|tidak (cukup|mencukupi|boleh)|harus|pilih file|maksimal|peringatan|selesaikan|sedang aktif/i.test(t)) return "warn";
+        if (/berhasil|alhamdulillah|mabruk|selamat|tersimpan|disimpan|terpasang|dikembalikan/i.test(t)) return "ok";
+        return "info";
+      }
+      const ICON = { ok: "fa-circle-check", warn: "fa-triangle-exclamation", err: "fa-circle-xmark", info: "fa-circle-info" };
+      function box() {
+        let b = document.getElementById("qbNotices");
+        if (!b && document.body) {
+          b = document.createElement("div");
+          b.id = "qbNotices"; b.setAttribute("role", "status"); b.setAttribute("aria-live", "polite");
+          document.body.appendChild(b);
+        }
+        return b;
+      }
+      function hide(el) {
+        if (!el || el._gone) return; el._gone = true; clearTimeout(el._t);
+        el.classList.add("out"); setTimeout(() => { try { el.remove(); } catch (e) {} }, 230);
+      }
+      // show("teks") atau show({ title, body, html, kind, icon, ms, action: { label, fn } })
+      function show(arg) {
+        const o = typeof arg === "string" ? { text: arg } : (arg || {});
+        const b = box();
+        if (!b) { try { console.log("[Notif]", o.text || o.title || ""); } catch (e) {} return null; }
+        let title = o.title, body = o.body;
+        if (o.text != null && title == null) {
+          const lines = String(o.text).split(/\n+/).map(s => s.trim()).filter(Boolean);
+          title = lines.shift() || ""; body = lines.join(" ");
+          // Kalimat pertama jadi judul tebal, sisanya keterangan kecil
+          const m = !body && title.length > 48 ? title.match(/^(.{8,80}?[!.?:])\s+(.+)$/) : null;
+          if (m) { title = m[1]; body = m[2]; }
+        }
+        const plain = (o.html ? String(o.html).replace(/<[^>]+>/g, " ") : (title || "") + " " + (body || "")).trim();
+        const kind = o.kind || kindOf(plain);
+        const el = document.createElement("div");
+        el.className = "qb-nt " + kind;
+        const txt = o.html != null ? String(o.html) : `<b>${esc(title)}</b>${body ? `<span>${esc(body)}</span>` : ""}`;
+        el.innerHTML = `<i class="fa-solid ${o.icon || ICON[kind]}"></i><div class="qb-nt-txt">${txt}</div>` +
+          (o.action ? `<button type="button" class="qb-nt-act">${esc(o.action.label)}</button>` : "") +
+          `<button type="button" class="qb-nt-x" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>`;
+        el.addEventListener("click", (e) => {
+          if (o.action && e.target.closest(".qb-nt-act")) { try { o.action.fn(); } catch (err) {} }
+          hide(el);
+        });
+        b.appendChild(el);
+        const items = Array.from(b.querySelectorAll(".qb-nt")).filter(x => !x._gone);
+        const MAX = (window.innerWidth || 800) < 600 ? 2 : 3;
+        if (items.length > MAX) items.slice(0, items.length - MAX).forEach(hide);
+        const ms = o.ms || Math.min(7000, 2600 + plain.length * 40);
+        el._t = setTimeout(() => hide(el), ms);
+        return el;
+      }
+      function clear() { const b = document.getElementById("qbNotices"); if (b) Array.from(b.querySelectorAll(".qb-nt")).forEach(hide); }
+      return { show, clear, hide, box };
+    })();
+    if (typeof window !== "undefined") {
+      window.QBNotice = QBNotice;
+      // Jendela alert bawaan browser menutup layar & menghentikan permainan → ganti notifikasi kecil
+      window.alert = function (msg) { try { QBNotice.show(String(msg == null ? "" : msg)); } catch (e) {} };
+    }
+
     /* =======================================================================
        MODULE 0: NATIVE WEB AUDIO API SYNTHESIZER
        Pure browser-native sound generation - zero external audio asset dependencies!
@@ -12269,6 +12381,15 @@ ${errMsg}`);
         const badge = createPlayerOverheadBadge(playerIdx, name, isCoop);
         const topY = (mesh.userData && Number.isFinite(mesh.userData.topY)) ? mesh.userData.topY : 6.2;
         badge.position.set(0, topY + 1.0, 0);
+        // Mode solo di HP tegak: kamera dekat sehingga papan nama sendiri bertumpuk dengan
+        // kartu pemain & penunjuk arah di atas layar → disembunyikan (nama sudah ada di kartu).
+        if (!isCoop) {
+          badge.onBeforeRender = function () {
+            const w = window.innerWidth || 800, hh = window.innerHeight || 600;
+            const hide = w < 600 && hh > w;
+            if (this.material.opacity !== (hide ? 0 : 1)) this.material.opacity = hide ? 0 : 1;
+          };
+        }
         mesh.add(badge);
         mesh.userData.badgeY = topY + 1.0;
         return badge;
@@ -16029,6 +16150,8 @@ Silakan berikan perangkat kepada ${p.name}.`);
             vpEl.style.top = `${Math.round(vp.domY)}px`;
             vpEl.style.width = `${Math.round(vp.domW)}px`;
             vpEl.style.height = `${Math.round(vp.domH)}px`;
+            // Layar pemain sempit (mis. 4 pemain di HP): bilah atas diringkas agar tidak bertumpuk
+            vpEl.classList.toggle("qb-vp-narrow", vp.domW < 340);
           } else {
             vpEl.classList.add("hidden");
           }
@@ -16039,6 +16162,10 @@ Silakan berikan perangkat kepada ${p.name}.`);
           const center = document.getElementById("splitScreenCenterMenu");
           const stacked = count === 2 && canvasW < canvasH;
           if (center) center.classList.toggle("qb-center-mid", stacked);
+          // 3–4 pemain di layar sempit: sisakan tombol Tim & Menu saja (pengaturan ada di Menu)
+          if (center) center.classList.toggle("qb-center-compact", count >= 3 && canvasW < 1100);
+          // Sangat sempit (4 pemain di HP): cukup satu tombol Menu (Status Tim ada di dalam Menu)
+          if (center) center.classList.toggle("qb-center-mini", count >= 3 && canvasW < 700);
           const qbz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--qbz")) || 1;
           const half = (center && !stacked) ? Math.ceil(center.getBoundingClientRect().width / 2) + 10 : 0;
           for (let i = 0; i < 4; i++) {
@@ -16963,6 +17090,17 @@ Silakan berikan perangkat kepada ${p.name}.`);
 
           const iconEl = document.getElementById("npcDialogIcon");
           if (iconEl) iconEl.className = `fa-solid ${roleIcon}`;
+          // Foto warga: potret 3D seperti kartu karakter (cadangan: ikon peran)
+          try {
+            const av = document.getElementById("npcDialogAvatar");
+            if (av) {
+              const g = app.gender || npc.gender || "putra";
+              const c = app.nameplateColor || "#247B69";
+              const url = (typeof AvatarIcons !== "undefined" && AvatarIcons.snapshot) ? AvatarIcons.snapshot({ gender: g, skinColor: app.skinColor || 0xfed7aa, eyeColor: app.eyeColor, equipped: app.equipped || {} }, ["#fef3c7", c]) : null;
+              av.style.overflow = "hidden";
+              av.innerHTML = url ? `<img src="${url}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block">` : `<i class="fa-solid ${roleIcon} text-[#D5A94F]"></i>`;
+            }
+          } catch (avErr) {}
 
           const alreadyRewarded = (p.npcTriviaRewarded || []).includes(npc.id);
           const banner = document.getElementById("npcReviewBanner");
@@ -17924,6 +18062,8 @@ Silakan berikan perangkat kepada ${p.name}.`);
       function renderSoloResult(r) {
         document.getElementById("sessionContent_quiz").classList.add("hidden");
         document.getElementById("sessionContent_result").classList.remove("hidden");
+        // Tampilkan hasil dari atas (judul & skor), bukan dari posisi gulir soal terakhir
+        try { let sc = document.getElementById("sessionContent_result").parentElement; while (sc && sc !== document.body) { if (sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sc).overflowY)) { sc.scrollTop = 0; break; } sc = sc.parentElement; } } catch (e) {}
         const resTitle = document.getElementById("resultTitle");
         const resIcon = document.getElementById("resultIcon");
         const badge = document.getElementById("resultStatusBadge");
@@ -23747,11 +23887,8 @@ module.exports = QRCode;
         if (!t) return;
         const d = StorageManager.getData();
         const p = d.players[playerIdx];
-        t.innerHTML = `<i class="fa-solid fa-crown"></i><div><b>Grand Finale terbuka!</b><span>${esc(p && p.name ? p.name : "")} telah memenuhi semua syarat.</span></div><button type="button">Buka</button>`;
-        t.querySelector("button").addEventListener("click", () => { t.classList.add("hidden"); openProgress(playerIdx); });
-        t.classList.remove("hidden");
-        clearTimeout(showUnlockToast.timer);
-        showUnlockToast.timer = setTimeout(() => t.classList.add("hidden"), 9000);
+        QBNotice.show({ title: "Grand Finale terbuka!", body: `${p && p.name ? p.name : ""} telah memenuhi semua syarat.`, kind: "ok", icon: "fa-crown", ms: 8000,
+          action: { label: "Buka", fn: () => openProgress(playerIdx) } });
         try { GameAudio.playLevelUp(); } catch (e) {}
       }
 
@@ -25726,7 +25863,9 @@ module.exports = QRCode;
           el.type = "button"; el.id = "qbBadgePop"; el.className = "qb-badge-pop hidden";
           el.setAttribute("aria-live", "polite");
           el.addEventListener("click", () => { clearTimeout(el._t); queue = []; showing = false; el.classList.add("hidden"); open(Number(el.dataset.idx) || 0); });
-          document.body.appendChild(el);
+          // Masuk ke tumpukan notifikasi supaya tidak saling menimpa dengan notifikasi lain
+          let host = null; try { host = QBNotice.box(); } catch (e) {}
+          if (host) host.insertBefore(el, host.firstChild); else document.body.appendChild(el);
         }
         return el;
       }
@@ -27614,12 +27753,7 @@ module.exports = QRCode;
         return report;
       }
       function systemToast(html, ms) {
-        const t = document.getElementById("finaleToast");
-        if (!t) return;
-        t.innerHTML = `<i class="fa-solid fa-circle-info"></i><div>${html}</div><button type="button">OK</button>`;
-        t.querySelector("button").addEventListener("click", () => t.classList.add("hidden"));
-        t.classList.remove("hidden");
-        setTimeout(() => t.classList.add("hidden"), ms || 7000);
+        try { QBNotice.show({ html: String(html), kind: "info", ms: Math.min(ms || 5000, 7000) }); } catch (e) {}
       }
       function afterInit(pre) {
         try { QBWorld.applyLabels(); } catch (e) { console.warn("QBWorld.applyLabels", e); }
@@ -30131,7 +30265,7 @@ module.exports = QRCode;
     <div class="glass-navy max-w-lg w-full rounded-3xl p-5 sm:p-6 border border-[#D5A94F]/40 shadow-2xl relative">
       <button type="button" onclick="OnlineUI.closeSyncModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#203858] text-[#D9BE96] hover:text-white flex items-center justify-center" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
       <h3 class="font-display text-lg font-bold text-white mb-1"><i class="fa-solid fa-arrows-rotate text-[#6ee7b7]"></i> Status Sinkronisasi</h3>
-      <div class="mb-2" data-net-status></div>
+      <div class="mb-2 qb-net-line" data-net-status></div>
       <div id="syncQueueBody"></div>
     </div>
   </div>
