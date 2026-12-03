@@ -28949,8 +28949,8 @@ module.exports = QRCode;
        ======================================================================= */
     /* =======================================================================
        HERO CHARS: 6 karakter resmi versi mini di sekeliling logo beranda.
-       Kota Qurani memakai gambar karakter karya guru; Kota Sekolah memakai
-       potret 3D berseragam sekolah supaya sama dengan yang dipilih di game.
+       Visual sama di Kota Qurani & Kota Sekolah: gambar karakter karya guru
+       dengan nama resmi dan warna bingkai khas masing-masing.
        Ketuk karakter → langsung terpilih dan jendela persiapan terbuka.
        ======================================================================= */
     const HeroChars = (() => {
@@ -28967,6 +28967,11 @@ module.exports = QRCode;
         raja_blox: [-0.82, -0.57], pangeran_qurani: [-1, 0], kesatria_tajwid: [-0.82, 0.57],
         putri_anggun: [0.82, -0.57], ratu_cahaya: [1, 0], putri_bintang: [0.82, 0.57]
       };
+      // Warna bingkai khas tiap karakter (sama di semua dunia)
+      const RING = {
+        raja_blox: "#d4a017", pangeran_qurani: "#15803d", kesatria_tajwid: "#1e3a8a",
+        putri_anggun: "#ec4899", ratu_cahaya: "#7c3aed", putri_bintang: "#14b8a6"
+      };
       function pick(av, name) {
         try { if (typeof GameAudio !== "undefined" && GameAudio.playClick) GameAudio.playClick(); } catch (e) {}
         try { GameApp.selectAvatar(av.id, name); } catch (e) {}
@@ -28976,10 +28981,7 @@ module.exports = QRCode;
         const box = document.querySelector("[data-hero-brand]");
         if (!box || typeof AVATARS_DATA === "undefined" || typeof QBWorld === "undefined") return;
         box.querySelectorAll(".qb-mini").forEach(n => n.remove());
-        const sekolah = QBWorld.isSekolah();
-        const later = [];
         AVATARS_DATA.slice(0, 6).forEach((av, i) => {
-          const ci = QBWorld.charInfo(av);
           const p = POS[av.id] || [0, 0];
           const b = document.createElement("button");
           b.type = "button";
@@ -28987,22 +28989,17 @@ module.exports = QRCode;
           b.style.setProperty("--cx", p[0]);
           b.style.setProperty("--cy", p[1]);
           b.style.setProperty("--d", (i * 0.37).toFixed(2) + "s");
-          b.style.setProperty("--ring", (ci.theme && ci.theme[1]) || "#D5A94F");
-          b.setAttribute("data-name", ci.name);
-          b.setAttribute("aria-label", "Pilih karakter " + ci.name);
+          b.style.setProperty("--ring", RING[av.id] || "#D5A94F");
+          b.setAttribute("data-name", av.name);
+          b.setAttribute("aria-label", "Pilih karakter " + av.name);
           const inner = document.createElement("span");
           inner.className = "qb-mini-in";
-          if (!sekolah && ART[av.id]) inner.innerHTML = `<img src="${ART[av.id]}" alt="" draggable="false">`;
-          else later.push([inner, av]);
+          if (ART[av.id]) inner.innerHTML = `<img src="${ART[av.id]}" alt="" draggable="false">`;
           b.appendChild(inner);
-          b.addEventListener("click", () => pick(av, ci.name));
+          // Nama di jendela persiapan tetap mengikuti dunia aktif
+          b.addEventListener("click", () => pick(av, QBWorld.charInfo(av).name));
           box.appendChild(b);
         });
-        if (later.length) {
-          // Potret 3D dibuat saat browser senggang supaya beranda tetap cepat tampil
-          const run = () => later.forEach(([el, av]) => { try { el.innerHTML = AvatarIcons.html(av); } catch (e) {} });
-          if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 1500 }); else setTimeout(run, 400);
-        }
       }
       return { render };
     })();
