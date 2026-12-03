@@ -9355,7 +9355,9 @@ ${errMsg}`);
         perfGov.t0 = now; perfGov.frames = 0;
         if (fps < 38) {
           perfGov.high = 0;
-          if (++perfGov.low >= 2 && perfScale > 0.6) { perfScale = Math.max(0.6, perfScale * 0.8); perfGov.low = 0; applyPixelRatio(); }
+          // layar besar (smartboard): resolusi tidak diturunkan di bawah 70% agar tulisan & objek tetap jelas
+          const floor = Math.min(window.innerWidth || 0, window.innerHeight || 0) >= 900 ? 0.7 : 0.6;
+          if (++perfGov.low >= 2 && perfScale > floor) { perfScale = Math.max(floor, perfScale * 0.8); perfGov.low = 0; applyPixelRatio(); }
         } else if (fps > 56) {
           perfGov.low = 0;
           if (++perfGov.high >= 5 && perfScale < 1) { perfScale = Math.min(1, perfScale / 0.8); perfGov.high = 0; applyPixelRatio(); }
@@ -9410,9 +9412,12 @@ ${errMsg}`);
 
         // Try primary renderer config (compatible r128 baseline)
         try {
+          // Layar sentuh besar (smartboard/papan interaktif, sisi terpendek ≥ 900px) tetap memakai
+          // antialias agar tepi objek tidak bergerigi saat dilihat dari jauh.
+          const bigTouch = isTouchDev && Math.min(w, h) >= 900;
           renderer = new THREE.WebGLRenderer({
             canvas: canvas,
-            antialias: !isTouchDev,
+            antialias: !isTouchDev || bigTouch,
             powerPreference: isTouchDev ? "default" : "high-performance"
           });
           startupDiagnostics.webglStatus = "ACQUIRED (PRIMARY)";
@@ -9462,7 +9467,7 @@ ${errMsg}`);
         // Tone mapping & encoding (safe r128 check)
         if (THREE.ACESFilmicToneMapping !== undefined) {
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.04;
+          renderer.toneMappingExposure = IS_SEKOLAH ? 0.96 : 1.04; // Kota Sekolah: palet terang → sedikit diredam agar tidak pudar
         }
         if (THREE.sRGBEncoding !== undefined) {
           renderer.outputEncoding = THREE.sRGBEncoding;
@@ -9501,7 +9506,7 @@ ${errMsg}`);
 
         // 4. Balanced Natural Arabian Lighting
         if (THREE.HemisphereLight) {
-          const hemiLight = new THREE.HemisphereLight(0xd6f0ff, 0xf0dcb8, 0.85);
+          const hemiLight = new THREE.HemisphereLight(0xd6f0ff, 0xf0dcb8, IS_SEKOLAH ? 0.78 : 0.85);
           hemiLight.position.set(0, 120, 0);
           scene.add(hemiLight);
         } else {
@@ -9509,7 +9514,7 @@ ${errMsg}`);
           scene.add(ambientLight);
         }
 
-        const sunLight = new THREE.DirectionalLight(0xfff1d6, 1.12);
+        const sunLight = new THREE.DirectionalLight(0xfff1d6, IS_SEKOLAH ? 1.03 : 1.12);
         sunLight.position.set(75, 135, 65);
         sunLight.castShadow = true;
         if (sunLight.shadow) sunLight.shadow.bias = -0.0004;
@@ -9544,6 +9549,7 @@ ${errMsg}`);
         try { buildMemoriPavilion(); } catch (memErr) { console.warn("Paviliun Memori notice", memErr); }
         try { buildBalonPark(); } catch (balErr) { console.warn("Taman Balon notice", balErr); }
         try { buildCityGateAndDecor(); } catch (decorErr) { console.warn("QURABLOX: decor build notice", decorErr); }
+        if (IS_SEKOLAH) { try { gradeSekolahColors(scene); } catch (gradeErr) { console.warn("Sekolah color grade notice", gradeErr); } }
         buildInteractiveNpcs();
         buildScatteredTajwidBooks();
         migrateLegacyOrnaments();
@@ -9605,6 +9611,24 @@ ${errMsg}`);
         srgbTex(tex);
         tex.needsUpdate = true;
         return tex;
+      }
+
+      // Kota Sekolah: palet putih/abu/biru/hijau pastel tampak pudar setelah tone mapping (terutama di
+      // smartboard). Warna material kota digeser 70% ke ruang linear agar lebih tegas & jelas, tanpa
+      // mengubah tekstur, papan nama (MeshBasic), maupun karakter.
+      const gradedMats = new WeakSet();
+      function gradeSekolahColors(root) {
+        if (!root) return;
+        const tmp = new THREE.Color();
+        root.traverse(o => {
+          if (!o.isMesh || !o.material) return;
+          (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
+            if (!m || !m.color || m.isMeshBasicMaterial || gradedMats.has(m)) return;
+            gradedMats.add(m);
+            tmp.copy(m.color).convertSRGBToLinear();
+            m.color.lerp(tmp, 0.7);
+          });
+        });
       }
 
       function speckle(ctx, w, h, count, colors, minR, maxR) {
